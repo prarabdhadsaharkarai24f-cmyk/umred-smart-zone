@@ -1,0 +1,249 @@
+{
+  "zoneInfo": {
+    "name": "Umred Model Smart Zone",
+    "areaSqKm": 1.0,
+    "district": "Nagpur District, Maharashtra",
+    "sectors": [
+      "Nagpur Road / Bypass Corridor",
+      "Balaji Town Residential",
+      "Giradkar Layout"
+    ],
+    "lastUpdated": "2026-12-27T08:30:00Z"
+  },
+  "metrics": {
+    "zoneHealthScore": 94.2,
+    "activeFaults": 3,
+    "energySavedTodayKwh": 412.5,
+    "waterTankLevelAvgPct": 78.4,
+    "grievanceResolutionRatePct": 91.6
+  },
+  "nodes": {
+    "streetlights": [
+      {
+        "id": "SL-01",
+        "name": "Nagpur Road Junction 1",
+        "sector": "Nagpur Road / Bypass",
+        "status": "active",
+        "brightness": 80,
+        "powerWatts": 120,
+        "energySavedPct": 25,
+        "fault": false,
+        "lastPing": "2 mins ago"
+      },
+      {
+        "id": "SL-02",
+        "name": "Nagpur Road Bypass Overpass",
+        "sector": "Nagpur Road / Bypass",
+        "status": "active",
+        "brightness": 100,
+        "powerWatts": 150,
+        "energySavedPct": 10,
+        "fault": false,
+        "lastPing": "1 min ago"
+      },
+      {
+        "id": "SL-03",
+        "name": "Nagpur Road Fuel Station Approach",
+        "sector": "Nagpur Road / Bypass",
+        "status": "active",
+        "brightness": 60,
+        "powerWatts": 90,
+        "energySavedPct": 40,
+        "fault": false,
+        "lastPing": "Just now"
+      },
+      {
+        "id": "SL-04",
+        "name": "Balaji Town Main Gate",
+        "sector": "Balaji Town",
+        "status": "active",
+        "brightness": 70,
+        "powerWatts": 100,
+        "energySavedPct": 30,
+        "fault": false,
+        "lastPing": "3 mins ago"
+      },
+      {
+        "id": "SL-05",
+        "name": "Balaji Town Central Square",
+        "sector": "Balaji Town",
+        "status": "warning",
+        "brightness": 0,
+        "powerWatts": 0,
+        "energySavedPct": 100,
+        "fault": true,
+        "faultReason": "Driver Unit Overheated",
+        "lastPing": "12 mins ago"
+      },
+      {
+        "id": "SL-06",
+        "name": "Balaji Town Park Avenue",
+        "sector": "Balaji Town",
+        "status": "active",
+        "brightness": 80,
+        "powerWatts": 110,
+        "energySavedPct": 25,
+        "fault": false,
+        "lastPing": "1 min ago"
+      },
+      {
+        "id": "SL-07",
+        "name": "Giradkar Layout North",
+        "sector": "Giradkar Layout",
+        "status": "active",
+        "brightness": 75,
+        "powerWatts": 105,
+        "energySavedPct": 28,
+        "fault": false,
+        "lastPing": "4 mins ago"
+      },
+      {
+        "id": "SL-08",
+        "name": "Giradkar Layout Community Hall",
+        "sector": "Giradkar Layout",
+        "status": "inactive",
+        "brightness": 0,
+        "powerWatts": 0,
+        "energySavedPct": 100,
+        "fault": true,
+        "faultReason": "Solar Panel DC Fuse Blown",
+        "lastPing": "25 mins ago"
+      }
+    ],
+    "sensors": [
+      {
+        "id": "SENS-TANK-01",
+        "name": "Balaji Town Overhead Tank",
+        "type": "water-tank",
+        "sector": "Balaji Town",
+        "value": 82.5,
+        "unit": "%",
+        "status": "normal",
+        "lastReading": "1 min ago"
+      },
+      {
+        "id": "SENS-TANK-02",
+        "name": "Giradkar Layout Booster Sump",
+        "type": "water-tank",
+        "sector": "Giradkar Layout",
+        "value": 45.0,
+        "unit": "%",
+        "status": "normal",
+        "lastReading": "3 mins ago"
+      },
+      {
+        "id": "SENS-DRAIN-01",
+        "name": "Nagpur Road Culvert Drain",
+        "type": "drain",
+        "sector": "Nagpur Road / Bypass",
+        "value": 22.0,
+        "unit": "% capacity",
+        "status": "normal",
+        "lastReading": "Just now"
+      },
+      {
+        "id": "SENS-DRAIN-02",
+        "name": "Balaji Town Stormwater Silt Trap",
+        "type": "drain",
+        "sector": "Balaji Town",
+        "value": 88.5,
+        "unit": "% capacity",
+        "status": "warning",
+        "alert": "High silt level detected - cleaning recommended",
+        "lastReading": "5 mins ago"
+      }
+    ],
+    "aqiBoard": {
+      "id": "AQI-UMR-01",
+      "location": "Umred Bus Stand & Bypass Junction",
+      "aqi": 142,
+      "category": "Moderate",
+      "pm25": 52.4,
+      "pm10": 118.2,
+      "temperatureC": 26.5,
+      "humidityPct": 58,
+      "status": "online",
+      "lastUpdated": "Just now"
+    },
+    "garbageVans": [
+      {
+        "id": "VAN-101",
+        "vehicleNumber": "MH-40-EV-1021",
+        "driverName": "Ramesh Borkar",
+        "route": "Nagpur Road Commercial & Bypass",
+        "status": "on-route",
+        "binLoadPct": 68,
+        "location": "Near Bypass Fuel Station",
+        "lat": 20.8542,
+        "lng": 79.3512,
+        "lastPing": "1 min ago"
+      },
+      {
+        "id": "VAN-102",
+        "vehicleNumber": "MH-40-EV-1025",
+        "driverName": "Suresh Meshram",
+        "route": "Balaji Town & Giradkar Layout",
+        "status": "on-route",
+        "binLoadPct": 85,
+        "location": "Balaji Town Ward 4 Lane 2",
+        "lat": 20.8510,
+        "lng": 79.3585,
+        "lastPing": "2 mins ago"
+      }
+    ]
+  },
+  "tickets": [
+    {
+      "id": "UMR-2026-8491",
+      "category": "Streetlight",
+      "department": "Electrical",
+      "title": "LED fixture flickering on Nagpur Road near bypass junction",
+      "location": "Nagpur Road / Bypass",
+      "citizenName": "Anil Deshmukh",
+      "phone": "+91 98230 55111",
+      "status": "In Progress",
+      "priority": "Medium",
+      "date": "2026-12-26T14:20:00Z",
+      "notes": "Field technician dispatched from Substation 2."
+    },
+    {
+      "id": "UMR-2026-8488",
+      "category": "Drainage",
+      "department": "Water/Drainage",
+      "title": "Blocked stormwater drain near Balaji Town park corner",
+      "location": "Balaji Town",
+      "citizenName": "Sunita Patil",
+      "phone": "+91 94221 88990",
+      "status": "Open",
+      "priority": "High",
+      "date": "2026-12-26T11:05:00Z",
+      "notes": "Pending JCB suction unit assignment."
+    },
+    {
+      "id": "UMR-2026-8475",
+      "category": "Garbage",
+      "department": "Sanitation",
+      "title": "Overflowing community bin behind Giradkar Layout hall",
+      "location": "Giradkar Layout",
+      "citizenName": "Vijay Raut",
+      "phone": "+91 97654 33221",
+      "status": "Resolved",
+      "priority": "Low",
+      "date": "2026-12-25T16:40:00Z",
+      "notes": "Cleared by EV Van #102 at 08:30 AM today."
+    },
+    {
+      "id": "UMR-2026-8462",
+      "category": "Road Patch",
+      "department": "Roads & Civil",
+      "title": "Pothole developed after water pipeline repair",
+      "location": "Nagpur Road / Bypass",
+      "citizenName": "Prakash Umredkar",
+      "phone": "+91 98901 22334",
+      "status": "Resolved",
+      "priority": "Medium",
+      "date": "2026-12-24T09:15:00Z",
+      "notes": "Cold-mix asphalt patch applied successfully."
+    }
+  ]
+}

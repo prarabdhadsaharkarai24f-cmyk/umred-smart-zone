@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Umred Model Smart Zone | Command Center</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-badge">Pilot 1 km²</span>
+      <div class="brand-title">
+        <h1>Umred Model Smart Zone</h1>
+        <p>Nagpur Road / Bypass &amp; Balaji Town Municipal Command Center</p>
+      </div>
+    </div>
+    <div class="header-controls">
+      <div style="display: flex; gap: 1rem; align-items: center; font-size: 0.85rem; background: var(--card-bg); padding: 0.4rem 0.8rem; border-radius: var(--radius); border: 1px solid var(--card-border);">
+        <div>Health: <strong id="header-health" style="color: var(--accent-emerald);">94.2%</strong></div>
+        <div style="border-left: 1px solid var(--card-border); padding-left: 0.75rem;">Faults: <strong id="header-faults" style="color: var(--accent-rose);">3</strong></div>
+        <div style="border-left: 1px solid var(--card-border); padding-left: 0.75rem;">Saved: <strong id="header-energy" style="color: var(--accent-blue);">412.5 kWh</strong></div>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="resetDemoData()" title="Reset demo data and tickets back to seed state">
+        🔄 Reset Demo Data
+      </button>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="view-tabs no-print">
+    <button class="tab-btn active" data-view="map">
+      🗺️ Pilot Corridor Map &amp; Nodes
+    </button>
+    <button class="tab-btn" data-view="portal">
+      💬 Citizen WhatsApp Portal
+    </button>
+    <button class="tab-btn" data-view="analytics">
+      📊 Executive Analytics &amp; SLA
+    </button>
+    <button class="tab-btn" data-view="report">
+      🖨️ Printable Municipal Report
+    </button>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="app-container">
+
+    <!-- View 1: Live Pilot Corridor Map & Node Controls -->
+    <section id="map-view" class="view-section active">
+      <div class="card-header">
+        <h2 class="card-title">🌐 Live Corridor Infrastructure &amp; Node Controls</h2>
+        <div class="sector-pills">
+          <button class="sector-pill active" data-sector="all">All Sectors (~1 km²)</button>
+          <button class="sector-pill" data-sector="Nagpur Road / Bypass">Nagpur Road / Bypass</button>
+          <button class="sector-pill" data-sector="Balaji Town">Balaji Town</button>
+          <button class="sector-pill" data-sector="Giradkar Layout">Giradkar Layout</button>
+        </div>
+      </div>
+
+      <div class="corridor-grid">
+        <!-- Node Grid Canvas -->
+        <div class="map-viewport">
+          <div class="map-header-bar">
+            <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">ACTIVE NODE STATUS &amp; TELEMETRY FEED</span>
+            <span style="font-size: 0.75rem; color: var(--accent-emerald);">● Real-Time IoT Polling Active</span>
+          </div>
+          <div id="node-grid-canvas" class="node-grid-canvas">
+            <!-- Dynamically populated by map.js -->
+          </div>
+          <div style="margin-top: 1rem; border-top: 1px solid #1e293b; padding-top: 0.75rem; font-size: 0.75rem; color: var(--text-muted);">
+            Tip: Click <strong>Simulate Fault</strong> or <strong>Dimmer</strong> on any node card to test real-time operator overrides. Changes persist in localStorage.
+          </div>
+        </div>
+
+        <!-- Control Sidebar Summary -->
+        <div class="control-sidebar">
+          <div class="card" style="margin-bottom: 0;">
+            <h3 class="card-title" style="font-size: 0.95rem; margin-bottom: 0.75rem;">⚡ Corridor Pilot Summary</h3>
+            <div id="map-summary-stats" style="display: flex; flex-direction: column; gap: 0.5rem;">
+              <!-- Populated by map.js -->
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom: 0;">
+            <h3 class="card-title" style="font-size: 0.95rem; margin-bottom: 0.75rem;">💡 Municipal Pitch Highlights</h3>
+            <ul style="font-size: 0.825rem; color: var(--text-muted); padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem;">
+              <li>Zero license fees — built on open-source HTML/JS and optional lightweight SQLite backend.</li>
+              <li>Instantly readable on projector screens and municipal tablets during council pitches.</li>
+              <li>Fully standalone sample dataset works offline without external cloud dependencies.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 2: Citizen WhatsApp-Style Complaint Portal -->
+    <section id="portal-view" class="view-section">
+      <div class="card-header">
+        <h2 class="card-title">💬 Citizen WhatsApp-Style Complaint &amp; Grievance Portal</h2>
+        <span style="font-size: 0.8rem; color: var(--text-muted);">Mobile-Friendly Intake &amp; Auto-Routing</span>
+      </div>
+
+      <div class="portal-layout">
+        <!-- Intake Form -->
+        <div class="card">
+          <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+            📱 Submit New Citizen Issue
+          </h3>
+          <form id="citizen-complaint-form">
+            <div class="form-group">
+              <label class="form-label">Issue Category</label>
+              <div class="category-pills">
+                <button type="button" class="cat-pill selected" data-cat="Streetlight">Streetlight</button>
+                <button type="button" class="cat-pill" data-cat="Drainage">Drainage</button>
+                <button type="button" class="cat-pill" data-cat="Garbage">Garbage</button>
+                <button type="button" class="cat-pill" data-cat="Water Supply">Water Supply</button>
+                <button type="button" class="cat-pill" data-cat="Road Patch">Road Patch</button>
+              </div>
+              <input type="hidden" id="complaint-category" value="Streetlight">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="complaint-location">Location / Ward in Umred Pilot Zone *</label>
+              <select id="complaint-location" class="form-select" required>
+                <option value="Nagpur Road / Bypass">Nagpur Road / Bypass Corridor</option>
+                <option value="Balaji Town">Balaji Town (Ward 4 / Main Gate)</option>
+                <option value="Giradkar Layout">Giradkar Layout (Community Hall)</option>
+                <option value="Bus Stand Junction">Umred Bus Stand Junction</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="complaint-description">Issue Description *</label>
+              <textarea id="complaint-description" class="form-textarea" rows="3" placeholder="Describe the problem (e.g. LED flickering or drain blocked)..." required></textarea>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+              <div class="form-group">
+                <label class="form-label" for="citizen-name">Citizen Name *</label>
+                <input type="text" id="citizen-name" class="form-input" placeholder="e.g. Rajesh Sharma" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="citizen-phone">WhatsApp / Mobile Number *</label>
+                <input type="tel" id="citizen-phone" class="form-input" placeholder="+91 98230 XXXXX" required>
+              </div>
+            </div>
+
+            <button type="submit" class="btn" style="width: 100%; margin-top: 0.5rem;">
+              🚀 Submit Ticket &amp; Auto-Route to Department
+            </button>
+          </form>
+        </div>
+
+        <!-- Live Tickets Tracker -->
+        <div class="card">
+          <div class="card-header">
+            <h3 style="font-size: 1rem; font-weight: 600;">📋 Live Grievance Status Tracker</h3>
+            <span style="font-size: 0.75rem; color: var(--text-muted);">Auto-generates Ticket ID</span>
+          </div>
+          <div class="table-container" style="max-height: 420px; overflow-y: auto;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Ticket</th>
+                  <th>Description</th>
+                  <th>Dept</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="portal-tickets-tbody">
+                <!-- Populated by portal.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 3: Executive Analytics & SLA Alerts -->
+    <section id="analytics-view" class="view-section">
+      <div class="card-header">
+        <h2 class="card-title">📊 Executive Analytics &amp; SLA Breach Alerts</h2>
+        <div style="display: flex; gap: 0.75rem;">
+          <select id="analytics-dept-filter" class="form-select" style="width: auto;">
+            <option value="all">All Departments</option>
+            <option value="Electrical">Electrical</option>
+            <option value="Water/Drainage">Water/Drainage</option>
+            <option value="Sanitation">Sanitation</option>
+            <option value="Roads & Civil">Roads & Civil</option>
+          </select>
+          <input type="text" id="analytics-search" class="form-input" placeholder="Search tickets..." style="width: 200px;">
+        </div>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Zone Health Score</span>
+          <span id="analytics-health-score" class="stat-value">94.2%</span>
+          <span class="stat-footer">Optimized IoT Uptime</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Resolution Rate</span>
+          <span id="analytics-resolution-rate" class="stat-value">91.6%</span>
+          <span class="stat-footer">Within 24h SLA window</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Open Grievances</span>
+          <span id="analytics-open-tickets" class="stat-value">2</span>
+          <span class="stat-footer" style="color: var(--accent-amber);">Pending Field Action</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Pilot Area</span>
+          <span class="stat-value">1.0 km²</span>
+          <span class="stat-footer">Nagpur Rd &amp; Balaji Town</span>
+        </div>
+      </div>
+
+      <!-- Department Resolution Breakdown -->
+      <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 1.5rem;">
+        <div class="card">
+          <h3 class="card-title" style="font-size: 0.95rem; margin-bottom: 1rem;">🏢 Department SLA Performance</h3>
+          <div id="analytics-dept-breakdown">
+            <!-- Populated by analytics.js -->
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title" style="font-size: 0.95rem; margin-bottom: 1rem;">🔍 Filtered Grievance Ledger</h3>
+          <div class="table-container" style="max-height: 320px; overflow-y: auto;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Summary</th>
+                  <th>Department</th>
+                  <th>Status</th>
+                  <th>SLA Priority</th>
+                </tr>
+              </thead>
+              <tbody id="analytics-tickets-tbody">
+                <!-- Populated by analytics.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 4: One-Click Printable Municipal Report -->
+    <section id="report-view" class="view-section">
+      <div class="card-header no-print">
+        <h2 class="card-title">🖨️ One-Click Printable Municipal Report</h2>
+        <button class="btn" onclick="triggerPrintReport()">
+          🖨️ Print / Save as PDF for Municipal Council
+        </button>
+      </div>
+
+      <div id="printable-report-content" class="card">
+        <!-- Dynamically rendered printable report -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/portal.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/report.js"></script>
+</body>
+</html>
