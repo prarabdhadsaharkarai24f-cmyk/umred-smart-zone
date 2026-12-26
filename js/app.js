@@ -1,63 +1,105 @@
-/* Umred Smart Zone - Main Controller & State Management */
+/* Umred Smart Zone v2.0 - Main Controller & State Management */
 
 let appData = null;
+let currentMode = localStorage.getItem('umred_mode') || 'command';
 
-// Load Data (LocalStorage override or pilot-seed.json)
+// Load Data
 async function loadData() {
   const local = localStorage.getItem('umred_smart_zone_data');
   if (local) {
     try {
       appData = JSON.parse(local);
-      console.log('Loaded state from LocalStorage.');
       return;
-    } catch (e) {
-      console.error('Failed to parse localStorage data', e);
-    }
+    } catch (e) { console.error(e); }
   }
-
   try {
     const response = await fetch('data/pilot-seed.json');
     appData = await response.json();
     saveData();
-    console.log('Loaded initial pilot seed data.');
   } catch (err) {
     console.error('Failed to load pilot seed data:', err);
-    alert('Error loading pilot data. Please run via a local static server (e.g. python -m http.server).');
   }
 }
 
 function saveData() {
-  if (appData) {
-    localStorage.setItem('umred_smart_zone_data', JSON.stringify(appData));
-  }
+  if (appData) localStorage.setItem('umred_smart_zone_data', JSON.stringify(appData));
 }
 
 function resetDemoData() {
-  if (confirm('Reset all demo data and tickets back to the original Umred Pilot seed state?')) {
+  if (confirm('Reset all demo data back to seed state?')) {
     localStorage.removeItem('umred_smart_zone_data');
     location.reload();
   }
 }
 
+// Mode Toggle
+function setAppMode(mode) {
+  currentMode = mode;
+  localStorage.setItem('umred_mode', mode);
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`.mode-btn[data-mode="${mode}"]`).classList.add('active');
+
+  const citizenEl = document.getElementById('citizen-mode');
+  const commandEl = document.getElementById('command-mode');
+  const tabs = document.getElementById('command-tabs');
+
+  if (mode === 'citizen') {
+    citizenEl.style.display = 'block';
+    commandEl.style.display = 'none';
+    tabs.style.display = 'none';
+    renderCitizenMode();
+  } else {
+    citizenEl.style.display = 'none';
+    commandEl.style.display = 'block';
+    tabs.style.display = 'flex';
+    const activeTab = document.querySelector('.tab-btn.active');
+    if (activeTab) renderCurrentView(activeTab.getAttribute('data-view'));
+  }
+}
+
+function renderCitizenMode() {
+  const area = document.getElementById('citizen-action-area');
+  if (!area) return;
+  area.innerHTML = `
+    <div style="text-align:center; padding:2rem; color:var(--text-muted);">
+      <p style="font-size:1.1rem;" data-i18n="citizenSubtitle">Your neighborhood, now smarter.</p>
+      <p style="font-size:0.85rem; margin-top:0.5rem;">Tap a button above to get started.</p>
+    </div>
+  `;
+  applyTranslations();
+}
+
+function citizenQuickAction(action) {
+  const area = document.getElementById('citizen-action-area');
+  if (!area) return;
+  if (action === 'report') {
+    area.innerHTML = `<p style="color:var(--text-muted); font-size:0.9rem;">Switch to <strong>Command Center → Citizen Portal</strong> tab to submit a detailed report with voice, photo, and instant auto-triage.</p>`;
+  } else if (action === 'track') {
+    const tickets = appData.tickets.slice(0, 5);
+    area.innerHTML = `<h4 style="margin-bottom:0.75rem;">Recent Tickets</h4>` + tickets.map(t =>
+      `<div style="padding:0.5rem; border-bottom:1px solid var(--card-border); font-size:0.85rem;"><strong>${t.id}</strong> — ${t.title} <span class="badge ${t.status==='Resolved'?'badge-resolved':t.status==='In Progress'?'badge-progress':'badge-open'}">${t.status}</span></div>`
+    ).join('');
+  } else if (action === 'van') {
+    const vans = appData.nodes.garbageVans;
+    area.innerHTML = `<h4 style="margin-bottom:0.75rem;">🚛 Live Garbage Van ETA</h4>` + vans.map(v =>
+      `<div style="padding:0.5rem; border-bottom:1px solid var(--card-border); font-size:0.85rem;"><strong>${v.vehicleNumber}</strong> — ${v.driverName}<br/>📍 ${v.location} | Bin: ${v.binLoadPct}% | ETA: ~${Math.floor(Math.random()*12)+3} min</div>`
+    ).join('');
+  } else if (action === 'aqi') {
+    const a = appData.nodes.aqiBoard;
+    area.innerHTML = `<h4 style="margin-bottom:0.75rem;">🌬️ Area Air Quality</h4><div style="font-size:2rem; font-weight:700; color:var(--accent-amber);">${a.aqi}</div><div style="color:var(--text-muted);">${a.category} — ${a.location}</div><div style="font-size:0.85rem; margin-top:0.5rem;">PM2.5: ${a.pm25} µg/m³ | Temp: ${a.temperatureC}°C | Humidity: ${a.humidityPct}%</div>`;
+  }
+  applyTranslations();
+}
+
 // Tab Switching
 function initTabs() {
-  const tabs = document.querySelectorAll('.tab-btn');
-  tabs.forEach(btn => {
+  document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      const targetView = btn.getAttribute('data-view');
-
-      tabs.forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
       btn.classList.add('active');
-
-      document.querySelectorAll('.view-section').forEach(sec => {
-        sec.classList.remove('active');
-      });
-
-      const activeSec = document.getElementById(`${targetView}-view`);
-      if (activeSec) {
-        activeSec.classList.add('active');
-        renderCurrentView(targetView);
-      }
+      document.querySelectorAll('#command-mode .view-section').forEach(sec => sec.classList.remove('active'));
+      const activeSec = document.getElementById(`${btn.getAttribute('data-view')}-view`);
+      if (activeSec) { activeSec.classList.add('active'); renderCurrentView(btn.getAttribute('data-view')); }
     });
   });
 }
@@ -76,18 +118,34 @@ function updateHeaderMetrics() {
   document.getElementById('header-energy').textContent = `${appData.metrics.energySavedTodayKwh} kWh`;
 }
 
-// Initialization on DOM load
+// Kiosk Mode
+let kioskInterval = null;
+function toggleKioskMode() {
+  document.body.classList.toggle('kiosk-mode');
+  if (document.body.classList.contains('kiosk-mode')) {
+    kioskInterval = setInterval(() => {
+      const tabs = ['map','analytics'];
+      const current = document.querySelector('.tab-btn.active')?.getAttribute('data-view') || 'map';
+      const next = tabs[(tabs.indexOf(current)+1) % tabs.length];
+      document.querySelector(`.tab-btn[data-view="${next}"]`)?.click();
+    }, 8000);
+  } else {
+    clearInterval(kioskInterval);
+  }
+}
+
+// Init
 document.addEventListener('DOMContentLoaded', async () => {
   await loadData();
   initTabs();
   updateHeaderMetrics();
-
-  // Initialize all view submodules
   initMapView();
   initPortalView();
   initAnalyticsView();
   initReportView();
-
-  // Initial render for default active tab (Map)
-  renderMapView();
+  setAppMode(currentMode);
+  if (currentMode === 'command') renderMapView();
+  // Apply saved language
+  const savedLang = localStorage.getItem('umred_lang') || 'en';
+  if (typeof setLanguage === 'function') setLanguage(savedLang);
 });
