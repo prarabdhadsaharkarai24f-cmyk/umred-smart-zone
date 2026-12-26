@@ -60,6 +60,46 @@
         </div>
       </div>
 
+      <!-- Compact SVG Schematic Corridor Map -->
+      <div class="card" style="background: #0b0f19; border-color: var(--card-border); padding: 1rem; margin-bottom: 1.5rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+          <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase;">Umred Pilot Schematic Map (~1 km² Corridor)</span>
+          <span style="font-size: 0.75rem; color: var(--accent-blue);">Interactive: Click any pin to locate &amp; inspect node</span>
+        </div>
+        <div style="width: 100%; overflow-x: auto;">
+          <svg viewBox="0 0 900 240" style="width: 100%; min-width: 750px; height: auto; display: block;" id="corridor-svg-map">
+            <!-- Background Zone Grid Lines -->
+            <rect x="10" y="10" width="880" height="220" rx="8" fill="#111827" stroke="#1e293b" stroke-width="1.5"/>
+
+            <!-- Roads / Corridors -->
+            <!-- Nagpur Road / Bypass (Horizontal) -->
+            <path d="M 50 120 L 850 120" stroke="#334155" stroke-width="24" stroke-linecap="round"/>
+            <path d="M 50 120 L 850 120" stroke="#38bdf8" stroke-width="3" stroke-dasharray="8 6" opacity="0.6"/>
+
+            <!-- Balaji Town Connector (Vertical Left) -->
+            <path d="M 300 30 L 300 210" stroke="#334155" stroke-width="16" stroke-linecap="round"/>
+
+            <!-- Giradkar Layout Connector (Vertical Right) -->
+            <path d="M 650 30 L 650 210" stroke="#334155" stroke-width="16" stroke-linecap="round"/>
+
+            <!-- Sector Labels -->
+            <text x="70" y="45" fill="#94a3b8" font-size="11" font-weight="700">NAGPUR ROAD / BYPASS CORRIDOR</text>
+            <text x="320" y="45" fill="#94a3b8" font-size="11" font-weight="700">BALAJI TOWN SECTOR</text>
+            <text x="670" y="45" fill="#94a3b8" font-size="11" font-weight="700">GIRADKAR LAYOUT</text>
+
+            <!-- Interactive Node Pins Group (Rendered dynamically by map.js) -->
+            <g id="svg-pins-group">
+              <!-- Populated via renderSvgPins() -->
+            </g>
+          </svg>
+        </div>
+        <div style="display: flex; gap: 1.5rem; justify-content: center; margin-top: 0.75rem; font-size: 0.75rem; color: var(--text-muted);">
+          <span style="display: flex; align-items: center; gap: 0.35rem;"><span class="node-status-dot dot-active"></span> Normal Operation</span>
+          <span style="display: flex; align-items: center; gap: 0.35rem;"><span class="node-status-dot dot-warning"></span> Warning / Alert</span>
+          <span style="display: flex; align-items: center; gap: 0.35rem;"><span class="node-status-dot dot-fault"></span> Active Fault</span>
+        </div>
+      </div>
+
       <div class="corridor-grid">
         <!-- Node Grid Canvas -->
         <div class="map-viewport">

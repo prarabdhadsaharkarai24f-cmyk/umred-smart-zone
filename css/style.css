@@ -1,3 +1,22 @@
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
 :root {
   --bg-color: #0f172a;
   --card-bg: #1e293b;
@@ -267,7 +286,7 @@ main.app-container {
   background: #0b0f19;
   border: 1px solid var(--card-border);
   border-radius: var(--radius);
-  padding: 1.5rem;
+  padding: 1.25rem;
   position: relative;
   min-height: 480px;
   display: flex;
@@ -335,6 +354,15 @@ main.app-container {
 .node-item-card.has-fault {
   border-color: var(--accent-rose);
   background: rgba(244, 63, 94, 0.05);
+}
+
+.node-item-card.highlight-flash {
+  animation: highlightPulse 1.5s ease;
+}
+
+@keyframes highlightPulse {
+  0% { border-color: var(--accent-blue); box-shadow: 0 0 15px rgba(56, 189, 248, 0.6); }
+  100% { border-color: var(--card-border); box-shadow: none; }
 }
 
 .node-status-dot {

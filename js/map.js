@@ -34,6 +34,7 @@ function renderMapView() {
   // Render Streetlights
   filteredLights.forEach(sl => {
     const card = document.createElement('div');
+    card.id = `node-card-${sl.id}`;
     card.className = `node-item-card ${sl.fault ? 'has-fault' : ''}`;
 
     let dotClass = 'dot-active';
@@ -74,6 +75,7 @@ function renderMapView() {
 
   filteredSensors.forEach(sens => {
     const card = document.createElement('div');
+    card.id = `node-card-${sens.id}`;
     card.className = `node-item-card ${sens.status === 'warning' ? 'has-fault' : ''}`;
     let dotClass = sens.status === 'warning' ? 'dot-warning' : 'dot-active';
 
@@ -102,6 +104,7 @@ function renderMapView() {
   // Render AQI Board
   if (currentSectorFilter === 'all' || currentSectorFilter === 'Nagpur Road / Bypass') {
     const aqiCard = document.createElement('div');
+    aqiCard.id = `node-card-${aqiBoard.id}`;
     aqiCard.className = 'node-item-card';
     aqiCard.innerHTML = `
       <div style="display: flex; justify-content: space-between; align-items: flex-start;">
@@ -125,6 +128,7 @@ function renderMapView() {
   // Render Garbage Vans
   garbageVans.forEach(van => {
     const card = document.createElement('div');
+    card.id = `node-card-${van.id}`;
     card.className = 'node-item-card';
     card.innerHTML = `
       <div style="display: flex; justify-content: space-between; align-items: flex-start;">
@@ -147,6 +151,107 @@ function renderMapView() {
   });
 
   renderMapSummary();
+  renderSvgPins();
+}
+
+function renderSvgPins() {
+  const pinsGroup = document.getElementById('svg-pins-group');
+  if (!pinsGroup || !appData) return;
+
+  pinsGroup.innerHTML = '';
+
+  // Coordinates mapping for SVG corridor schematic (width 900, height 240)
+  // Streetlights along Nagpur Road (Y=120) and Balaji Town (X=300), Giradkar Layout (X=650)
+  const pinCoords = {
+    "SL-01": { x: 120, y: 100, label: "SL-01" },
+    "SL-02": { x: 200, y: 100, label: "SL-02" },
+    "SL-03": { x: 270, y: 100, label: "SL-03" },
+    "SL-04": { x: 300, y: 70, label: "SL-04" },
+    "SL-05": { x: 300, y: 130, label: "SL-05" },
+    "SL-06": { x: 300, y: 180, label: "SL-06" },
+    "SL-07": { x: 650, y: 80, label: "SL-07" },
+    "SL-08": { x: 650, y: 150, label: "SL-08" },
+    "SENS-TANK-01": { x: 380, y: 190, label: "Tank-01" },
+    "SENS-TANK-02": { x: 730, y: 190, label: "Tank-02" },
+    "SENS-DRAIN-01": { x: 450, y: 100, label: "Drain-01" },
+    "SENS-DRAIN-02": { x: 400, y: 140, label: "Silt-02" },
+    "AQI-UMR-01": { x: 520, y: 100, label: "AQI-01" },
+    "VAN-101": { x: 160, y: 150, label: "Van-101" },
+    "VAN-102": { x: 580, y: 150, label: "Van-102" }
+  };
+
+  // Combine all nodes
+  const allNodes = [];
+  appData.nodes.streetlights.forEach(s => allNodes.push({ ...s, type: 'light' }));
+  appData.nodes.sensors.forEach(s => allNodes.push({ ...s, type: 'sensor' }));
+  allNodes.push({ ...appData.nodes.aqiBoard, type: 'aqi' });
+  appData.nodes.garbageVans.forEach(v => allNodes.push({ ...v, type: 'van' }));
+
+  allNodes.forEach(node => {
+    const coords = pinCoords[node.id] || { x: 450, y: 120, label: node.id };
+
+    let color = '#10b981'; // Green
+    if (node.fault || node.status === 'warning') {
+      color = '#f43f5e'; // Red
+    } else if (node.status === 'inactive') {
+      color = '#94a3b8'; // Muted
+    }
+
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.style.cursor = 'pointer';
+    g.setAttribute('onclick', `focusNodeCard('${node.id}')`);
+
+    // Outer glow ring
+    const circleGlow = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    circleGlow.setAttribute('cx', coords.x);
+    circleGlow.setAttribute('cy', coords.y);
+    circleGlow.setAttribute('r', '10');
+    circleGlow.setAttribute('fill', color);
+    circleGlow.setAttribute('opacity', '0.3');
+
+    // Inner solid pin circle
+    const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    circle.setAttribute('cx', coords.x);
+    circle.setAttribute('cy', coords.y);
+    circle.setAttribute('r', '6');
+    circle.setAttribute('fill', color);
+    circle.setAttribute('stroke', '#ffffff');
+    circle.setAttribute('stroke-width', '1.5');
+
+    // Label tag
+    const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    text.setAttribute('x', coords.x);
+    text.setAttribute('y', coords.y - 14);
+    text.setAttribute('fill', '#f8fafc');
+    text.setAttribute('font-size', '9');
+    text.setAttribute('font-weight', '600');
+    text.setAttribute('text-anchor', 'middle');
+    text.textContent = coords.label;
+
+    g.appendChild(circleGlow);
+    g.appendChild(circle);
+    g.appendChild(text);
+    pinsGroup.appendChild(g);
+  });
+}
+
+function focusNodeCard(id) {
+  // If sector filter is active, reset it to 'all' so the node card is guaranteed visible
+  if (currentSectorFilter !== 'all') {
+    currentSectorFilter = 'all';
+    document.querySelectorAll('.sector-pill').forEach(p => p.classList.remove('active'));
+    document.querySelector('.sector-pill[data-sector="all"]').classList.add('active');
+    renderMapView();
+  }
+
+  const card = document.getElementById(`node-card-${id}`);
+  if (card) {
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    card.classList.add('highlight-flash');
+    setTimeout(() => {
+      card.classList.remove('highlight-flash');
+    }, 1500);
+  }
 }
 
 function renderMapSummary() {
@@ -183,7 +288,6 @@ function toggleLightFault(id) {
     sl.powerWatts = sl.fault ? 0 : 120;
     sl.faultReason = sl.fault ? 'Simulated Manual Override Fault' : null;
 
-    // Recalculate active faults count
     recalculateFaults();
     saveData();
     renderMapView();
