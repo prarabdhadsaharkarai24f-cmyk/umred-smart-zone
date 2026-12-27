@@ -24,6 +24,23 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
+/* Leakproof button reset — kills default browser button pills everywhere */
+button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"] {
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  box-sizing: border-box;
+  outline: none;
+}
+
 body {
   font-family: var(--font-sans);
   background-color: var(--bg-color);
@@ -352,6 +369,134 @@ table.data-table th { background: rgba(15, 23, 42, 0.8); color: var(--text-muted
   transition: transform 0.1s ease, border-color 0.2s ease;
 }
 .luxury-tile:active { transform: scale(0.97); }
+
+/* ===== Citizen Quick-Action Tiles (Liquid Glass) ===== */
+.citizen-hero {
+  margin-top: 16px;
+  margin-bottom: 24px;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+.citizen-hero h2 {
+  margin: 0 0 6px;
+  font-size: clamp(1.35rem, 5vw, 1.7rem);
+  font-weight: 700;
+  color: #F8FAFC;
+  letter-spacing: -0.01em;
+}
+.citizen-hero p {
+  margin: 0;
+  font-size: clamp(0.88rem, 2vw, 1rem);
+  color: rgba(248, 250, 252, 0.72);
+  line-height: 1.45;
+}
+
+.citizen-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.citizen-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 92px;
+  padding: 14px 14px 13px;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.03) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 24px rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.citizen-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(229, 192, 123, 0.38);
+}
+.citizen-card:active {
+  transform: scale(0.96);
+  transition-duration: 0.05s;
+}
+
+.citizen-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+  flex: 0 0 auto;
+}
+
+.citizen-label {
+  color: #F8FAFC;
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: normal;
+}
+
+/* Per-tile accent badges */
+.citizen-card:nth-child(1) .citizen-icon {
+  background: rgba(229, 192, 123, 0.16);
+  border: 1px solid rgba(229, 192, 123, 0.38);
+  color: #E5C07B;
+}
+.citizen-card:nth-child(2) .citizen-icon {
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.36);
+  color: #38BDF8;
+}
+.citizen-card:nth-child(3) .citizen-icon {
+  background: rgba(45, 212, 191, 0.16);
+  border: 1px solid rgba(45, 212, 191, 0.38);
+  color: #2DD4BF;
+}
+.citizen-card:nth-child(4) .citizen-icon {
+  background: rgba(251, 191, 36, 0.14);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  color: #FBBF24;
+}
+
+@media (min-width: 640px) {
+  .citizen-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .citizen-card {
+    transition: none;
+  }
+  .citizen-card:hover {
+    transform: none;
+  }
+  .citizen-card:active {
+    transform: none;
+  }
+}
+
+/* Fallback for browsers without backdrop-filter */
+@supports not (backdrop-filter: blur(1px)) {
+  .citizen-card {
+    background: rgba(15, 23, 42, 0.92);
+  }
+}
 
 /* Bottom nav padding for mobile */
 @media (max-width: 768px) {
