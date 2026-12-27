@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Umred Model Smart Zone | Command Center</title>
-  <link rel="stylesheet" href="css/style.css?v=header-redesign1">
+  <link rel="stylesheet" href="css/style.css?v=umred-art2">
 </head>
 <body>
   <div id="splash-screen" style="position:fixed;inset:0;z-index:99999;background:#050911;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:opacity 0.4s ease, transform 0.4s ease;">
@@ -95,37 +95,84 @@
   <!-- App Header -->
   <header class="app-header no-print">
     <div class="header-heritage-bg" aria-hidden="true">
-      <svg viewBox="0 0 1440 200" preserveAspectRatio="none" width="100%" height="100%">
+      <svg viewBox="0 0 1440 220" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
         <defs>
-          <radialGradient id="hg-mask" cx="50%" cy="50%" r="70%">
-            <stop offset="0%" stop-color="#fff" stop-opacity="0.35"/>
-            <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
-          </radialGradient>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+            <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
         </defs>
-        <!-- Umred Fort ramparts (left) -->
-        <g stroke="rgba(229,192,123,0.35)" stroke-width="1.2" fill="none" opacity="0.9">
-          <path d="M40 180 L40 120 L70 120 L70 95 L100 95 L100 120 L130 120 L130 180" />
-          <path d="M60 120 L60 105 L80 105 L80 120" />
-          <rect x="48" y="130" width="14" height="20" fill="rgba(229,192,123,0.18)"/>
-          <circle cx="85" cy="105" r="3" fill="rgba(229,192,123,0.6)"/>
+
+        <!-- Left Side: Umred Fort History -->
+        <g class="fort-art" stroke="#E5C07B" stroke-width="1.5" fill="none" opacity="0.8">
+          <path d="M-50 220 L-50 140 L0 140 L0 110 L40 110 L40 140 L90 140 L90 100 L130 100 L130 140 L180 140 L180 80 L230 80 L230 140 L280 140 L280 220" />
+          <path d="M30 110 L30 125 M110 100 L110 115 M205 80 L205 100" stroke-opacity="0.5"/>
+          <path d="M50 220 Q120 180 200 220" stroke-dasharray="4 4" stroke-opacity="0.3" />
+          <!-- Arched Gate -->
+          <path d="M100 220 L100 190 Q115 175 130 190 L130 220" fill="rgba(229,192,123,0.1)"/>
+          <!-- Flickering Lanterns -->
+          <circle cx="15" cy="120" r="2" fill="#E5C07B" filter="url(#glow)">
+            <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite" />
+          </circle>
+          <circle cx="250" cy="90" r="2" fill="#E5C07B" filter="url(#glow)">
+            <animate attributeName="opacity" values="1;0.4;1" dur="2.5s" repeatCount="indefinite" />
+          </circle>
         </g>
-        <!-- Karhandla forest treeline (right) -->
-        <g stroke="rgba(45,212,191,0.30)" stroke-width="1.2" fill="none" opacity="0.9">
-          <path d="M1200 180 Q1230 150 1260 165 T1320 150 T1380 160 T1440 145" />
-          <path d="M1220 180 L1220 160 L1235 145 L1250 160 L1250 180" />
-          <path d="M1280 180 L1280 155 L1295 140 L1310 155 L1310 180" />
-          <path d="M1340 180 L1340 162 L1355 148 L1370 162 L1370 180" />
+
+        <!-- Right Side: Sanctuary Nature -->
+        <g class="sanctuary-art" stroke="#2DD4BF" stroke-width="1.5" fill="none" opacity="0.8">
+          <g transform="translate(1100,0)">
+            <path d="M0 220 Q50 160 100 220 M80 220 Q150 120 220 220 M180 220 Q250 170 320 220" stroke-opacity="0.4"/>
+            <!-- Bamboo Groves -->
+            <path d="M30 220 L35 150 M45 220 L40 140 M60 220 L65 160" stroke-width="2">
+              <animateTransform attributeName="transform" type="skewX" values="-1;1;-1" dur="4s" repeatCount="indefinite" />
+            </path>
+            <path d="M250 220 L245 130 M265 220 L270 145 M285 220 L280 165" stroke-width="2">
+              <animateTransform attributeName="transform" type="skewX" values="1;-1;1" dur="5s" repeatCount="indefinite" />
+            </path>
+            <!-- Swaying Foliage -->
+            <path d="M35 150 Q25 140 35 130 M40 140 Q50 130 40 120" stroke-opacity="0.6"/>
+            <path d="M245 130 Q255 120 245 110 M270 145 Q260 135 270 125" stroke-opacity="0.6"/>
+          </g>
         </g>
-        <!-- Smart-grid pulse nodes -->
-        <g class="pulse-nodes">
-          <circle cx="85" cy="105" r="2.5" fill="#E5C07B"><animate attributeName="opacity" values="0.4;1;0.4" dur="2.4s" repeatCount="indefinite"/></circle>
-          <circle cx="1295" cy="140" r="2.5" fill="#2DD4BF"><animate attributeName="opacity" values="0.4;1;0.4" dur="2.8s" repeatCount="indefinite"/></circle>
-          <circle cx="720" cy="100" r="2" fill="#FFFFFF"><animate attributeName="opacity" values="0.3;0.9;0.3" dur="3.2s" repeatCount="indefinite"/></circle>
+
+        <!-- Heritage Border (Diamond/Temple Motif) -->
+        <g class="border-motif" stroke="rgba(229,192,123,0.3)" stroke-width="1" fill="none">
+          <path d="M0 215 L1440 215" />
+          <path d="M0 215 L10 205 L20 215 L30 205 L40 215 L50 205 L60 215 L70 205 L80 215" stroke-dasharray="2 2" />
+          <!-- Repeated pattern across bottom -->
+          <path d="M200 215 L210 205 L220 215 M400 215 L410 205 L420 215 M600 215 L610 205 L620 215 M800 215 L810 205 L820 215 M1000 215 L1010 205 L1020 215 M1200 215 L1210 205 L1220 215" />
+        </g>
+
+        <!-- Ambient Motion Particles & Arcs -->
+        <g class="ambient-fx">
+          <path d="M300 80 Q720 -20 1140 80" stroke="url(#arcGradient)" stroke-width="1" opacity="0.2" fill="none" />
+          <linearGradient id="arcGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#E5C07B"/>
+            <stop offset="50%" stop-color="#FFFFFF"/>
+            <stop offset="100%" stop-color="#2DD4BF"/>
+          </linearGradient>
+
+          <!-- Golden Fireflies -->
+          <circle r="1" fill="#E5C07B">
+            <animateMotion path="M400 150 Q450 100 500 150 T600 150" dur="10s" repeatCount="indefinite" />
+            <animate attributeName="opacity" values="0;1;0" dur="10s" repeatCount="indefinite" />
+          </circle>
+          <circle r="1" fill="#2DD4BF">
+            <animateMotion path="M1000 140 Q950 90 900 140 T800 140" dur="12s" repeatCount="indefinite" />
+            <animate attributeName="opacity" values="0;1;0" dur="12s" repeatCount="indefinite" />
+          </circle>
         </g>
       </svg>
+      <div class="heritage-border-art"></div>
     </div>
     <div class="header-row-utility" style="position:relative; z-index:2;">
-      <div class="header-utility-left">
+      <div class="header-badges-row" style="margin-top:0; margin-bottom:12px;">
+        <span class="brand-badge">PILOT 1 KM²</span>
+        <div id="role-badge" class="role-badge"></div>
+        <button class="btn btn-secondary btn-sm" onclick="logout()">Switch / Logout</button>
+      </div>
+      <div class="header-utility-left" style="justify-content:center;">
         <div class="lang-toggle">
           <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
           <button class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">HI</button>
@@ -135,10 +182,6 @@
           📽️ <span data-i18n="kioskBtn">Present</span>
         </button>
       </div>
-      <button class="btn btn-secondary btn-sm reset-btn" onclick="resetDemoData()" title="Reset demo data" style="margin-left:auto;">
-        🔄 <span data-i18n="resetBtn">Reset</span>
-      </button>
-      <button class="btn btn-secondary btn-sm" onclick="logout()" style="margin-left:8px;">Switch / Logout</button>
     </div>
     <div class="header-row-title" style="position:relative; z-index:2; text-align:center;">
       <h1 data-i18n="title" class="header-hero-title">Umred Model Smart Zone</h1>
@@ -150,10 +193,6 @@
       <span class="metric-item">Faults: <strong id="header-faults" style="color:#FB7185;">3</strong></span>
       <span class="metric-divider"></span>
       <span class="metric-item">Saved: <strong id="header-energy" style="color:#38BDF8;">412.5 kWh</strong></span>
-    </div>
-    <div class="header-badges-row" style="position:relative; z-index:2;">
-      <span class="brand-badge">PILOT 1 KM²</span>
-      <div id="role-badge" class="role-badge"></div>
     </div>
     <div class="header-row-controls" style="position:relative; z-index:2; display:none;">
       <div class="mode-toggle-pill">
@@ -563,12 +602,12 @@
 
   </div>
   <!-- Scripts -->
-  <script src="js/i18n.js?v=header-redesign1"></script>
-  <script src="js/auth.js?v=header-redesign1"></script>
-  <script src="js/app.js?v=header-redesign1"></script>
-  <script src="js/map.js?v=header-redesign1"></script>
-  <script src="js/portal.js?v=header-redesign1"></script>
-  <script src="js/analytics.js?v=header-redesign1"></script>
-  <script src="js/report.js?v=header-redesign1"></script>
+  <script src="js/i18n.js?v=umred-art2"></script>
+  <script src="js/auth.js?v=umred-art2"></script>
+  <script src="js/app.js?v=umred-art2"></script>
+  <script src="js/map.js?v=umred-art2"></script>
+  <script src="js/portal.js?v=umred-art2"></script>
+  <script src="js/analytics.js?v=umred-art2"></script>
+  <script src="js/report.js?v=umred-art2"></script>
 </body>
 </html>

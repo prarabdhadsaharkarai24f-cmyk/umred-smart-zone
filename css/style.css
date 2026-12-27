@@ -367,19 +367,30 @@ table.data-table th { background: rgba(15, 23, 42, 0.8); color: var(--text-muted
   border-bottom: 1px solid rgba(229, 192, 123, 0.16);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
   align-items: stretch;
 }
 .header-heritage-bg {
   position: absolute; inset: 0; overflow: hidden; pointer-events: none;
-  z-index: 0; opacity: 0.22;
-  -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.7) 0%, transparent 75%);
-  mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.7) 0%, transparent 75%);
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
 }
-.header-heritage-bg svg { width: 100%; height: 100%; display: block; }
+.header-heritage-bg svg { width: 100%; height: 100%; display: block; opacity: 0.65; }
+.heritage-border-art {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 12px;
+  background: linear-gradient(90deg, transparent, rgba(229,192,123,0.2) 50%, transparent);
+  opacity: 0.4;
+}
 
+.header-row-utility {
+  display: flex; flex-direction: column; gap: 10px; align-items: center;
+}
 .header-utility-left {
-  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  display: flex; align-items: center; gap: 8px; justify-content: center;
+}
+.header-badges-row {
+  display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap;
 }
 
 .header-hero-title {
@@ -437,14 +448,6 @@ table.data-table th { background: rgba(15, 23, 42, 0.8); color: var(--text-muted
   background: rgba(255, 255, 255, 0.14);
   flex: 0 0 auto;
 }
-.header-badges-row {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  margin-top: 12px;
-  flex-wrap: wrap;
-}
 
 @media (max-width: 380px) {
   .metric-item { font-size: 0.76rem; padding: 0 9px; }
@@ -457,6 +460,3 @@ table.data-table th { background: rgba(15, 23, 42, 0.8); color: var(--text-muted
   .header-heritage-bg .pulse-nodes circle { animation: none; }
 }
 
-@media (min-width: 768px) {
-  .header-row-utility { flex-direction: row; align-items: center; }
-}
