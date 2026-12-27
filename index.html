@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Umred Model Smart Zone | Command Center</title>
-  <link rel="stylesheet" href="css/style.css?v=citizen-fix1">
+  <link rel="stylesheet" href="css/style.css?v=header-redesign1">
 </head>
 <body>
   <div id="splash-screen" style="position:fixed;inset:0;z-index:99999;background:#050911;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:opacity 0.4s ease, transform 0.4s ease;">
@@ -94,27 +94,38 @@
   <div id="app-shell" style="display:none;">
   <!-- App Header -->
   <header class="app-header no-print">
-    <div class="header-row-utility">
-      <span class="brand-badge">Pilot 1 km²</span>
-      <div class="header-role-cluster">
-        <div id="role-badge" class="role-badge"></div>
-        <button class="btn btn-secondary btn-sm" onclick="logout()">Switch / Logout</button>
-      </div>
+    <div class="header-heritage-bg" aria-hidden="true">
+      <svg viewBox="0 0 1440 200" preserveAspectRatio="none" width="100%" height="100%">
+        <defs>
+          <radialGradient id="hg-mask" cx="50%" cy="50%" r="70%">
+            <stop offset="0%" stop-color="#fff" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <!-- Umred Fort ramparts (left) -->
+        <g stroke="rgba(229,192,123,0.35)" stroke-width="1.2" fill="none" opacity="0.9">
+          <path d="M40 180 L40 120 L70 120 L70 95 L100 95 L100 120 L130 120 L130 180" />
+          <path d="M60 120 L60 105 L80 105 L80 120" />
+          <rect x="48" y="130" width="14" height="20" fill="rgba(229,192,123,0.18)"/>
+          <circle cx="85" cy="105" r="3" fill="rgba(229,192,123,0.6)"/>
+        </g>
+        <!-- Karhandla forest treeline (right) -->
+        <g stroke="rgba(45,212,191,0.30)" stroke-width="1.2" fill="none" opacity="0.9">
+          <path d="M1200 180 Q1230 150 1260 165 T1320 150 T1380 160 T1440 145" />
+          <path d="M1220 180 L1220 160 L1235 145 L1250 160 L1250 180" />
+          <path d="M1280 180 L1280 155 L1295 140 L1310 155 L1310 180" />
+          <path d="M1340 180 L1340 162 L1355 148 L1370 162 L1370 180" />
+        </g>
+        <!-- Smart-grid pulse nodes -->
+        <g class="pulse-nodes">
+          <circle cx="85" cy="105" r="2.5" fill="#E5C07B"><animate attributeName="opacity" values="0.4;1;0.4" dur="2.4s" repeatCount="indefinite"/></circle>
+          <circle cx="1295" cy="140" r="2.5" fill="#2DD4BF"><animate attributeName="opacity" values="0.4;1;0.4" dur="2.8s" repeatCount="indefinite"/></circle>
+          <circle cx="720" cy="100" r="2" fill="#FFFFFF"><animate attributeName="opacity" values="0.3;0.9;0.3" dur="3.2s" repeatCount="indefinite"/></circle>
+        </g>
+      </svg>
     </div>
-    <div class="header-row-title">
-      <h1 data-i18n="title">Umred Model Smart Zone</h1>
-      <p data-i18n="subtitle">Nagpur Road / Bypass &amp; Balaji Town</p>
-    </div>
-    <div class="header-row-controls">
-      <div class="mode-toggle-pill">
-        <button class="mode-btn active" data-mode="command" onclick="setAppMode('command')">
-          <span data-i18n="commandMode">Command Center</span>
-        </button>
-        <button class="mode-btn" data-mode="citizen" onclick="setAppMode('citizen')">
-          <span data-i18n="citizenMode">Citizen App</span>
-        </button>
-      </div>
-      <div class="header-action-row">
+    <div class="header-row-utility" style="position:relative; z-index:2;">
+      <div class="header-utility-left">
         <div class="lang-toggle">
           <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
           <button class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">HI</button>
@@ -124,15 +135,36 @@
           📽️ <span data-i18n="kioskBtn">Present</span>
         </button>
       </div>
+      <button class="btn btn-secondary btn-sm reset-btn" onclick="resetDemoData()" title="Reset demo data" style="margin-left:auto;">
+        🔄 <span data-i18n="resetBtn">Reset</span>
+      </button>
+      <button class="btn btn-secondary btn-sm" onclick="logout()" style="margin-left:8px;">Switch / Logout</button>
     </div>
-    <div class="header-metrics">
-      <div>Health: <strong id="header-health" style="color: var(--accent-emerald);">94.2%</strong></div>
-      <div style="border-left: 1px solid var(--card-border); padding-left: 0.75rem;">Faults: <strong id="header-faults" style="color: var(--accent-rose);">3</strong></div>
-      <div style="border-left: 1px solid var(--card-border); padding-left: 0.75rem;">Saved: <strong id="header-energy" style="color: var(--accent-blue);">412.5 kWh</strong></div>
+    <div class="header-row-title" style="position:relative; z-index:2; text-align:center;">
+      <h1 data-i18n="title" class="header-hero-title">Umred Model Smart Zone</h1>
+      <p data-i18n="subtitle" class="header-hero-sub">Nagpur Road / Bypass &amp; Balaji Town Municipal Command Center</p>
     </div>
-    <button class="btn btn-secondary btn-sm reset-btn" onclick="resetDemoData()" title="Reset demo data">
-      🔄 <span data-i18n="resetBtn">Reset</span>
-    </button>
+    <div class="header-metrics-strip" style="position:relative; z-index:2;">
+      <span class="metric-item">Health: <strong id="header-health" style="color:#34D399;">94.2%</strong></span>
+      <span class="metric-divider"></span>
+      <span class="metric-item">Faults: <strong id="header-faults" style="color:#FB7185;">3</strong></span>
+      <span class="metric-divider"></span>
+      <span class="metric-item">Saved: <strong id="header-energy" style="color:#38BDF8;">412.5 kWh</strong></span>
+    </div>
+    <div class="header-badges-row" style="position:relative; z-index:2;">
+      <span class="brand-badge">PILOT 1 KM²</span>
+      <div id="role-badge" class="role-badge"></div>
+    </div>
+    <div class="header-row-controls" style="position:relative; z-index:2; display:none;">
+      <div class="mode-toggle-pill">
+        <button class="mode-btn active" data-mode="command" onclick="setAppMode('command')">
+          <span data-i18n="commandMode">Command Center</span>
+        </button>
+        <button class="mode-btn" data-mode="citizen" onclick="setAppMode('citizen')">
+          <span data-i18n="citizenMode">Citizen App</span>
+        </button>
+      </div>
+    </div>
   </header>
 
   <!-- Navigation Tabs (Command Center only) -->
@@ -531,12 +563,12 @@
 
   </div>
   <!-- Scripts -->
-  <script src="js/i18n.js?v=citizen-fix1"></script>
-  <script src="js/auth.js?v=citizen-fix1"></script>
-  <script src="js/app.js?v=citizen-fix1"></script>
-  <script src="js/map.js?v=citizen-fix1"></script>
-  <script src="js/portal.js?v=citizen-fix1"></script>
-  <script src="js/analytics.js?v=citizen-fix1"></script>
-  <script src="js/report.js?v=citizen-fix1"></script>
+  <script src="js/i18n.js?v=header-redesign1"></script>
+  <script src="js/auth.js?v=header-redesign1"></script>
+  <script src="js/app.js?v=header-redesign1"></script>
+  <script src="js/map.js?v=header-redesign1"></script>
+  <script src="js/portal.js?v=header-redesign1"></script>
+  <script src="js/analytics.js?v=header-redesign1"></script>
+  <script src="js/report.js?v=header-redesign1"></script>
 </body>
 </html>
