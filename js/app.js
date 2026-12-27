@@ -72,64 +72,123 @@ function renderCitizenMode() {
   const tod = timeOfDayInfo();
   const pulse = getTownPulse();
   const stories = ['Water','Power','Van Live','AQI','Events','Local Deals'];
+  const activeAds = (appData.ads || []).filter(a => a.active);
+
+  const quickTiles = [
+    { key:'report', icon:'📝', title:'Report Issue', sub:'Voice + Photo', fn:"citizenQuickAction('report')" },
+    { key:'track',  icon:'🔍', title:'Track Ticket', sub:'By Ticket ID', fn:"citizenQuickAction('track')" },
+    { key:'van',    icon:'🚛', title:'Live Van ETA', sub:'Next Pickup', fn:"citizenQuickAction('van')" },
+    { key:'aqi',    icon:'🌬️', title:'Area AQI', sub:'Live Air', fn:"citizenQuickAction('aqi')" }
+  ];
+
+  const tColor = tod.label.includes('Morning') ? '#FBBF24' : tod.label.includes('Afternoon') ? '#38bdf8' : tod.label.includes('Evening') ? '#E5C07B' : '#2DD4BF';
   area.innerHTML = `
-    <div style="background:${tod.grad}; color:#fff; padding:0.9rem; border-radius:12px; margin-bottom:0.75rem; display:flex; justify-content:space-between; align-items:center;">
-      <div><div style="font-size:1.1rem; font-weight:700;">${tod.label}, Citizen</div><div style="font-size:0.8rem; opacity:0.9;">Umred Model Smart Zone</div></div>
-      <div style="text-align:center;"><svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="22" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="6"/><circle cx="28" cy="28" r="22" fill="none" stroke="${pulse.color}" stroke-width="6" stroke-dasharray="90 48" stroke-linecap="round" transform="rotate(-90 28 28)"></circle><text x="28" y="32" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">${pulse.status.split(' ')[0]}</text></svg><div style="font-size:0.7rem;">${pulse.status}</div></div>
+    <div class="glass-panel" style="padding:1rem 1rem 0.75rem; margin-bottom:0.75rem; display:flex; flex-direction:column; gap:0.6rem;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div style="font-size:1.05rem; font-weight:700; color:#F8FAFC;">${tod.label}, Umred</div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div style="display:inline-flex; gap:6px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:3px;">
+            <button onclick="setLanguage('en')" class="lang-chip${localStorage.getItem('umred_lang')==='en'?' active':''}" style="background:transparent;border:none;border-radius:8px;padding:4px 8px;color:${localStorage.getItem('umred_lang')==='en'?'#070C14':'rgba(248,250,252,0.72)'};font-weight:700;font-size:0.78rem;">EN</button>
+            <button onclick="setLanguage('hi')" class="lang-chip${localStorage.getItem('umred_lang')==='hi'?' active':''}" style="background:transparent;border:none;border-radius:8px;padding:4px 8px;color:${localStorage.getItem('umred_lang')==='hi'?'#070C14':'rgba(248,250,252,0.72)'};font-weight:700;font-size:0.78rem;">HI</button>
+            <button onclick="setLanguage('mr')" class="lang-chip${localStorage.getItem('umred_lang')==='mr'?' active':''}" style="background:transparent;border:none;border-radius:8px;padding:4px 8px;color:${localStorage.getItem('umred_lang')==='mr'?'#070C14':'rgba(248,250,252,0.72)'};font-weight:700;font-size:0.78rem;">MR</button>
+          </div>
+          <div style="width:8px;height:8px;background:${pulse.color==='#10b981'?'#2DD4BF':pulse.color};border-radius:50%;box-shadow:0 0 10px ${pulse.color};"></div>
+          <div style="font-size:0.7rem; color:#94a3b8;">${pulse.status}</div>
+          <button onclick="openNotifDrawer()" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);border-radius:10px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:#F8FAFC;cursor:pointer;">🔔</button>
+          <button onclick="logout()" style="background:none;border:none;color:rgba(248,250,252,0.68);font-size:0.8rem;">Switch Role</button>
+        </div>
+      </div>
+      <div style="font-size:1.55rem; font-weight:800; color:#F8FAFC; letter-spacing:-0.02em;">Umred Model Smart Zone</div>
+      <div style="font-size:0.8rem; color:rgba(248,250,252,0.7);">Nagpur Road / Bypass &amp; Balaji Town</div>
     </div>
-    <div style="display:flex; gap:0.6rem; overflow-x:auto; padding:0.5rem 0; margin-bottom:0.75rem;">
-      ${stories.map(s=>`<button onclick="openStory('${s}')" style="flex:0 0 auto; width:64px; height:64px; border-radius:50%; border:2px solid ${pulse.color}; background:var(--card-bg); color:var(--text-main); font-size:0.65rem; font-weight:600; cursor:pointer; box-shadow:0 0 12px ${pulse.color}55;">${s}</button>`).join('')}
+
+    <div style="display:flex; gap:8px; overflow-x:auto; padding:0 0.5rem; margin-bottom:0.75rem; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;">
+      ${stories.map(s=>`<button onclick="openStory('${s}')" style="flex:0 0 auto; width:72px; height:72px; border-radius:50%; border:1px solid rgba(255,255,255,0.14); background:rgba(255,255,255,0.06); color:#F8FAFC; font-size:0.68rem; font-weight:700; cursor:pointer; scroll-snap-align: start; display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px; position:relative; overflow:hidden; box-shadow:0 4px 16px rgba(0,0,0,0.35); backdrop-filter:blur(8px);"><div style="font-size:1.3rem;">${s==='Water'?'💧':s==='Power'?'⚡':s==='Van Live'?'🚛':s==='AQI'?'🌬️':s==='Events'?'📅':'🏷️'}</div><span style="font-size:0.6rem; letter-spacing:0.02em;">${s}</span></button>`).join('')}
     </div>
-    <div style="background:linear-gradient(90deg,#0ea5e9,#6366f1); color:#fff; padding:0.6rem 0.8rem; border-radius:8px; margin-bottom:0.75rem; font-size:0.85rem; display:flex; justify-content:space-between; align-items:center;">
-      <span>🔔 ${unread} new alerts today</span>
-      <button onclick="openNotifDrawer()" style="background:rgba(255,255,255,0.2); border:none; color:#fff; padding:0.25rem 0.6rem; border-radius:6px; cursor:pointer;">View</button>
+
+    <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:0.75rem;">
+      ${quickTiles.map(t=>`<button onclick="${t.fn}" class="luxury-tile" style="background:rgba(255,255,255,0.045);border:1px solid rgba(255,255,255,0.12);border-radius:18px;padding:14px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:8px;color:#F8FAFC;font-weight:600;font-size:0.92rem;text-align:left;cursor:pointer;position:relative;overflow:hidden;">
+        <div style="width:36px;height:36px;border-radius:10px;background:${tColor}22;border:1px solid ${tColor}40;display:flex;align-items:center;justify-content:center;font-size:1.3rem;">${t.icon}</div>
+        <div style="font-weight:700; letter-spacing:-0.01em;">${t.title}</div>
+        <div style="font-size:0.72rem; color:rgba(248,250,252,0.68);">${t.sub}</div>
+      </button>`).join('')}
     </div>
-    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:0.5rem; margin-bottom:0.75rem;">
-      <div class="card" style="padding:0.5rem; text-align:center;"><div style="font-size:0.7rem;">Water</div><strong>${timing.water||'—'}</strong></div>
-      <div class="card" style="padding:0.5rem; text-align:center;"><div style="font-size:0.7rem;">Garbage</div><strong>${timing.garbage||'—'}</strong></div>
-      <div class="card" style="padding:0.5rem; text-align:center;"><div style="font-size:0.7rem;">AQI</div><strong style="color:#f59e0b;">${appData.nodes.aqiBoard.aqi}</strong></div>
-      <div class="card" style="padding:0.5rem; text-align:center;"><div style="font-size:0.7rem;">Office</div><strong>Open</strong></div>
+
+    <div class="glass-panel" style="padding:0.85rem 1rem; margin-bottom:0.75rem;">
+      <div style="font-size:0.78rem; font-weight:700; letter-spacing:0.08em; color:rgba(248,250,252,0.7); text-transform:uppercase; margin-bottom:0.5rem;">Today at a Glance</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.10);border-radius:14px;padding:0.75rem;">
+          <div style="font-size:0.72rem;color:#2DD4BF;font-weight:700;">Water Timing</div>
+          <div style="font-size:0.82rem;font-weight:700;color:#F8FAFC;margin-top:2px;">${timing.water||'—'}</div>
+          <div style="font-size:0.7rem;color:rgba(248,250,252,0.6);margin-top:2px;">Sector: ${sector}</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.10);border-radius:14px;padding:0.75rem;">
+          <div style="font-size:0.72rem;color:#E5C07B;font-weight:700;">Power / Maintenance</div>
+          <div style="font-size:0.82rem;font-weight:700;color:#F8FAFC;margin-top:2px;">Stable</div>
+          <div style="font-size:0.7rem;color:rgba(248,250,252,0.6);margin-top:2px;">No outages today</div>
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
+        <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.10);border-radius:14px;padding:0.75rem;">
+          <div style="font-size:0.72rem;color:#2DD4BF;font-weight:700;">Office Hours</div>
+          <div style="font-size:0.82rem;font-weight:700;color:#F8FAFC;margin-top:2px;">Open till 2:00 PM</div>
+          <div style="font-size:0.7rem;color:rgba(248,250,252,0.6);margin-top:2px;">Nagar Parishad</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.10);border-radius:14px;padding:0.75rem;">
+          <div style="font-size:0.72rem;color:#E5C07B;font-weight:700;">Live AQI</div>
+          <div style="font-size:0.82rem;font-weight:700;color:#FBBF24;font-variant-numeric:tabular-nums;margin-top:2px;">${appData.nodes.aqiBoard.aqi}</div>
+          <div style="font-size:0.7rem;color:rgba(248,250,252,0.6);margin-top:2px;">${appData.nodes.aqiBoard.category}</div>
+        </div>
+      </div>
     </div>
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
-      <button class="citizen-card" onclick="citizenQuickAction('report')" style="padding:0.75rem;"><div class="citizen-icon">📝</div><div class="citizen-label">Report Issue</div></button>
-      <button class="citizen-card" onclick="citizenQuickAction('track')" style="padding:0.75rem;"><div class="citizen-icon">🔍</div><div class="citizen-label">Track Ticket</div></button>
-      <button class="citizen-card" onclick="citizenQuickAction('van')" style="padding:0.75rem;"><div class="citizen-icon">🚛</div><div class="citizen-label">Garbage Van</div></button>
-      <button class="citizen-card" onclick="citizenQuickAction('aqi')" style="padding:0.75rem;"><div class="citizen-icon">🌬️</div><div class="citizen-label">Area AQI</div></button>
+
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:0.75rem;">
+      <button class="btn btn-staff-luxury" onclick="openHelplineDrawer()" style="background:rgba(45,212,191,0.12);border:1px solid rgba(45,212,191,0.35);color:#2DD4BF;font-weight:600;padding:0.55rem 0.9rem;min-height:44px;border-radius:12px;font-size:0.82rem;">📞 Helplines</button>
+      <button class="btn btn-staff-luxury" onclick="openServicesModal()" style="background:rgba(229,192,123,0.12);border:1px solid rgba(229,192,123,0.35);color:#E5C07B;font-weight:600;padding:0.55rem 0.9rem;min-height:44px;border-radius:12px;font-size:0.82rem;">📄 Quick Services</button>
+      <button class="btn btn-staff-luxury" onclick="openWhatsAppOptIn()" style="background:linear-gradient(135deg,#E5C07B,#D9AE62);color:#070C14;font-weight:700;padding:0.55rem 0.9rem;min-height:44px;border-radius:12px;font-size:0.82rem;">💬 WhatsApp Alerts</button>
+      <button class="btn btn-staff-luxury" onclick="openCitizenCard()" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);color:#F8FAFC;font-weight:600;padding:0.55rem 0.9rem;min-height:44px;border-radius:12px;font-size:0.82rem;">🪪 Citizen Card</button>
     </div>
-    <div style="margin-top:0.75rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
-      <button class="btn btn-secondary btn-sm" onclick="openHelplineDrawer()">📞 Helplines</button>
-      <button class="btn btn-secondary btn-sm" onclick="openServicesModal()">📄 Quick Services</button>
-      <button class="btn btn-secondary btn-sm" onclick="openWhatsAppOptIn()">💬 Daily WhatsApp Alerts</button>
-      <button class="btn btn-secondary btn-sm" onclick="openCitizenCard()">🪪 Smart Citizen Card</button>
-    </div>
-    <div style="margin-top:1rem;">
-      <h4 style="margin-bottom:0.5rem;">Sector Leaderboard</h4>
+
+    <div style="margin:0.75rem 0 0.4rem;">
+      <h4 style="font-size:0.8rem;font-weight:700;color:rgba(248,250,252,0.85);">Sector Leaderboard</h4>
       ${['Nagpur Road / Bypass','Balaji Town','Giradkar Layout'].map(sec => {
         const secTickets = (appData.tickets||[]).filter(t=> (t.location||'').includes(sec.split(' ')[0]));
         const resolved = secTickets.filter(t=>t.status==='Resolved').length;
         const pct = secTickets.length ? Math.round(resolved/secTickets.length*100) : 100;
-        return `<div style="margin-bottom:0.5rem;"><div style="display:flex;justify-content:space-between;font-size:0.8rem;"><span>${sec}</span><span>${pct}%</span></div><div style="background:#0f172a;border-radius:4px;height:6px;"><div style="background:${pulse.color};width:${pct}%;height:100%;"></div></div></div>`;
+        return `<div style="margin-bottom:0.5rem;"><div style="display:flex;justify-content:space-between;font-size:0.78rem;color:#F8FAFC;"><span>${sec}</span><span style="font-variant-numeric:tabular-nums;color:#E5C07B;font-weight:700;">${pct}%</span></div><div style="background:rgba(255,255,255,0.08);border-radius:6px;height:6px;overflow:hidden;"><div style="background:linear-gradient(90deg,#E5C07B,#D9AE62);width:${pct}%;height:100%;"></div></div></div>`;
       }).join('')}
     </div>
-    <div style="margin-top:1rem;">
-      <h4 style="margin-bottom:0.5rem;">Before vs After Smart Umred</h4>
+
+    <div style="margin-top:0.75rem;">
+      <h4 style="font-size:0.8rem;font-weight:700;color:rgba(248,250,252,0.85);margin-bottom:0.5rem;">Before vs After Smart Umred</h4>
       <div id="ba-citizen"></div>
     </div>
-    <div style="margin-top:1rem;">
-      <h4 style="margin-bottom:0.5rem;">Sponsored</h4>
-      ${(appData.ads||[]).filter(a=>a.active).map(a=>`
-        <div class="card" style="margin-bottom:0.5rem; padding:0.75rem;">
-          <strong>${a.sponsor}</strong> — ${a.title}<br/>
-          <span style="font-size:0.85rem; color:var(--text-muted);">${a.offer} (${a.location})</span>
-          <div style="margin-top:0.5rem; display:flex; gap:0.5rem;">
-            <a class="btn btn-sm" href="tel:${a.call}">Call</a>
-            <a class="btn btn-secondary btn-sm" href="https://wa.me/${a.whatsapp}">WhatsApp</a>
-          </div>
-        </div>`).join('')}
+
+    <div style="margin-top:0.75rem;">
+      <h4 style="font-size:0.8rem;font-weight:700;color:rgba(248,250,252,0.85);margin-bottom:0.75rem;">Umred Spotlight — Sponsored</h4>
+      <div style="display:flex; gap:10px; overflow-x:auto; padding:0 0.5rem; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none;">
+        ${activeAds.map(a=>`
+          <div style="flex:0 0 auto; width:250px; scroll-snap-align: start; background:linear-gradient(135deg,#0a1324,#050911);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:0.6rem;overflow:hidden;position:relative;">
+            <div style="position:absolute;top:8px;left:8px;font-size:0.62rem;font-weight:800;letter-spacing:0.1em;color:#070C14;background:linear-gradient(135deg,#F3D99B,#D9AE62);padding:2px 8px;border-radius:6px;">SPONSORED</div>
+            <div style="height:90px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);margin-bottom:0.6rem;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">${a.type==='video'?'🎬':'📄'}</div>
+            <div style="font-weight:700;color:#F8FAFC;font-size:0.88rem;line-height:1.15;">${a.title}</div>
+            <div style="font-size:0.72rem;color:rgba(248,250,252,0.65);margin-top:3px;line-height:1.3;">${a.offer}</div>
+            <div style="font-size:0.68rem;color:#2DD4BF;font-weight:700;margin-top:4px;">${a.location}</div>
+            <div style="margin-top:0.6rem;display:flex;gap:6px;">
+              <a href="tel:${a.call}" class="btn btn-staff-luxury" style="flex:1;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);color:#F8FAFC;font-size:0.72rem;padding:6px 8px;border-radius:8px;text-align:center;">Call Now</a>
+              <a href="https://wa.me/${a.whatsapp}" class="btn btn-staff-luxury" style="flex:1;background:rgba(45,212,191,0.12);border:1px solid rgba(45,212,191,0.35);color:#2DD4BF;font-size:0.72rem;padding:6px 8px;border-radius:8px;text-align:center;">WhatsApp</a>
+            </div>
+          </div>`).join('')}
+      </div>
     </div>
   `;
   renderBeforeAfter('ba-citizen');
   applyTranslations();
+  document.querySelectorAll('.luxury-tile').forEach(btn => {
+    btn.addEventListener('touchstart', () => btn.style.transform = 'scale(0.97)', {passive:true});
+    btn.addEventListener('touchend', () => btn.style.transform = '', {passive:true});
+    btn.addEventListener('touchcancel', () => btn.style.transform = '', {passive:true});
+  });
 }
 function renderBeforeAfter(id) {
   const el = document.getElementById(id);
@@ -151,39 +210,36 @@ function openStory(key) {
   if (!storySlides.length) storySlides=[{title:key,text:'No updates yet'}];
   storyIdx=0;
   const overlay=document.createElement('div');
+  overlay.className='modal-overlay';
   overlay.id='story-overlay';
-  overlay.style.cssText='position:fixed;inset:0;background:#000;z-index:9999;display:flex;flex-direction:column;';
-  overlay.innerHTML=`<div style="padding:1rem;color:#fff;display:flex;justify-content:space-between;"><button onclick="closeStory()" style="background:none;border:none;color:#fff;font-size:1.2rem;cursor:pointer;">✕</button><a id="story-share" class="btn btn-sm" target="_blank">Share</a></div><div style="flex:1;display:flex;align-items:center;justify-content:center;padding:1rem;"><div id="story-card" style="background:linear-gradient(135deg,#0ea5e9,#8b5cf6);color:#fff;border-radius:16px;padding:2rem;max-width:360px;width:100%;text-align:center;min-height:260px;display:flex;flex-direction:column;justify-content:center;"></div></div><div style="padding:1rem;display:flex;gap:0.5rem;justify-content:center;"><button class="btn btn-secondary btn-sm" onclick="prevStory()">Prev</button><button class="btn btn-secondary btn-sm" onclick="nextStory()">Next</button></div>`;
+  overlay.style.display='flex';
+  overlay.innerHTML=`<div style="padding:1rem;color:#fff;display:flex;justify-content:space-between;align-items:flex-start;"><button onclick="closeStory()" style="background:none;border:none;color:#fff;font-size:1.2rem;cursor:pointer;">✕</button><a id="story-share" class="btn btn-sm" target="_blank" style="font-size:0.75rem;padding:4px 8px;">Share</a></div><div style="flex:1;display:flex;align-items:center;justify-content:center;padding:1rem;"><div id="story-card" style="background:linear-gradient(135deg,#E5C07B,#D9AE62);color:#070C14;border-radius:18px;padding:1.5rem;max-width:340px;width:100%;text-align:center;min-height:240px;display:flex;flex-direction:column;justify-content:center;font-weight:600;"></div></div><div style="padding:1rem;display:flex;gap:0.6rem;justify-content:center;"><button class="btn btn-secondary btn-sm" onclick="prevStory()" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.2);">Prev</button><button class="btn btn-secondary btn-sm" onclick="nextStory()" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.2);">Next</button></div>`;
   document.body.appendChild(overlay);
+  document.body.classList.add('modal-open');
   renderStory();
 }
 function renderStory() {
   const s=storySlides[storyIdx];
   const card=document.getElementById('story-card');
-  if (card) card.innerHTML=`<h2>${s.title}</h2><p style="margin-top:0.75rem;font-size:1rem;">${s.text}</p>`;
+  if (card) card.innerHTML=`<div style="font-size:1.2rem;font-weight:700;margin-bottom:0.5rem;">${s.title}</div><div style="font-size:0.9rem;opacity:0.95;">${s.text}</div>`;
   const share=document.getElementById('story-share');
   if (share) share.href=`https://wa.me/?text=${encodeURIComponent(s.title+': '+s.text)}`;
 }
 function nextStory(){ if(storyIdx<storySlides.length-1){storyIdx++;renderStory();} else closeStory(); }
 function prevStory(){ if(storyIdx>0){storyIdx--;renderStory();} }
-function closeStory(){ const o=document.getElementById('story-overlay'); if(o) o.remove(); }
+function closeStory(){ closeAllOverlays(); }
 function openCitizenCard() {
   const name=prompt('Enter your name')||'Umred Citizen';
   const sector=prompt('Sector (Nagpur Road / Bypass, Balaji Town, Giradkar Layout)','Balaji Town')||'Balaji Town';
   const pts=getPoints(); const badge=(getBadges()[0]||'New Resident');
   const div=document.createElement('div');
-  div.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:9999;display:flex;align-items:center;justify-content:center;';
-  div.innerHTML=`<div style="background:var(--card-bg);border:1px solid var(--card-border);border-radius:12px;padding:1rem;max-width:360px;width:90%;text-align:center;"><h3>Umred Smart Citizen Card</h3><canvas id="citizen-card-canvas" width="320" height="180" style="margin:0.75rem auto;display:block;border-radius:10px;"></canvas><div style="display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap;margin-top:0.75rem;"><button class="btn btn-sm" onclick="downloadCitizenCard()">Download</button><a class="btn btn-secondary btn-sm" href="https://wa.me/?text=${encodeURIComponent('My Umred Smart Citizen Card: '+name+' '+sector+' '+pts+' pts')}" target="_blank">Share on WhatsApp</a><button class="btn btn-secondary btn-sm" onclick="this.closest('div').parentElement.remove()">Close</button></div></div>`;
+  div.className='modal-overlay';
+  div.style.display='flex';
+  div.innerHTML=`<div style="background:var(--glass-bg-strong);border:1px solid var(--glass-border);border-radius:22px;padding:1.25rem;max-width:340px;width:92%;text-align:center;backdrop-filter:blur(24px);"><h3 style="color:#F8FAFC;margin-bottom:0.75rem;">Umred Smart Citizen Card</h3><canvas id="citizen-card-canvas" width="320" height="180" style="margin:0.75rem auto;display:block;border-radius:12px;border:1px solid rgba(255,255,255,0.12);"></canvas><div style="display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap;margin-top:0.75rem;"><button class="btn" onclick="downloadCitizenCard()" style="background:linear-gradient(135deg,#E5C07B,#D9AE62);color:#070C14;">Download</button><a class="btn btn-secondary" href="https://wa.me/?text=${encodeURIComponent('My Umred Smart Citizen Card: '+name+' '+sector+' '+pts+' pts')}" target="_blank">Share on WhatsApp</a><button class="btn btn-secondary" onclick="closeAllOverlays()">Close</button></div></div>`;
   document.body.appendChild(div);
+  document.body.classList.add('modal-open');
   const c=document.getElementById('citizen-card-canvas');
-  const ctx=c.getContext('2d');
-  const g=ctx.createLinearGradient(0,0,320,180); g.addColorStop(0,'#0ea5e9'); g.addColorStop(1,'#8b5cf6');
-  ctx.fillStyle=g; ctx.fillRect(0,0,320,180);
-  ctx.fillStyle='#fff'; ctx.font='bold 16px sans-serif'; ctx.fillText('UMRED SMART CITIZEN',16,28);
-  ctx.font='14px sans-serif'; ctx.fillText(name,16,60); ctx.fillText(sector,16,82); ctx.fillText('Points: '+pts,16,104); ctx.fillText('Badge: '+badge,16,126);
-  ctx.fillStyle='rgba(255,255,255,0.85)'; ctx.fillRect(230,40,70,70);
-  ctx.fillStyle='#0f172a';
-  for(let r=0;r<7;r++) for(let col=0;col<7;col++){ if((r*7+col+name.length)%3===0) ctx.fillRect(230+col*10,40+r*10,8,8); }
+  if(c){ const ctx=c.getContext('2d'); const g=ctx.createLinearGradient(0,0,320,180); g.addColorStop(0,'#2DD4BF'); g.addColorStop(1,'#050911'); ctx.fillStyle=g; ctx.fillRect(0,0,320,180); ctx.fillStyle='#fff'; ctx.font='bold 16px sans-serif'; ctx.fillText('UMRED SMART CITIZEN',16,28); ctx.font='14px sans-serif'; ctx.fillText(name,16,60); ctx.fillText(sector,16,82); ctx.fillText('Points: '+pts,16,104); ctx.fillText('Badge: '+badge,16,126); ctx.fillStyle='rgba(255,255,255,0.85)'; ctx.fillRect(230,40,70,70); ctx.fillStyle='#0f172a'; for(let r=0;r<7;r++) for(let col=0;col<7;col++){ if((r*7+col+name.length)%3===0) ctx.fillRect(230+col*10,40+r*10,8,8); } }
 }
 function downloadCitizenCard() {
   const c=document.getElementById('citizen-card-canvas');
@@ -192,31 +248,39 @@ function downloadCitizenCard() {
 }
 function openNotifDrawer() {
   const alerts = appData.dailyAlerts || [];
-  const html = alerts.map(a => `<div style="padding:0.6rem; border-bottom:1px solid var(--card-border);"><strong>${a.title}</strong> <span style="font-size:0.7rem; color:var(--text-muted);">${a.priority}</span><br/><span style="font-size:0.85rem;">${a.message}</span><br/><a style="font-size:0.75rem;" href="https://wa.me/?text=${encodeURIComponent(a.message)}" target="_blank">Share on WhatsApp</a></div>`).join('');
+  const html = alerts.map(a => `<div style="padding:0.75rem; border-bottom:1px solid var(--card-border); background:rgba(255,255,255,0.03);"><strong style="color:#E5C07B;">${a.title}</strong> <span style="font-size:0.7rem; color:#2DD4BF; border:1px solid rgba(45,212,191,0.3); padding:1px 6px; border-radius:6px;">${a.priority}</span><br/><span style="font-size:0.85rem; color:#F8FAFC;">${a.message}</span><br/><a style="font-size:0.75rem; color:#38bdf8;" href="https://wa.me/?text=${encodeURIComponent(a.message)}" target="_blank">Share on WhatsApp</a></div>`).join('');
   const div = document.createElement('div');
-  div.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:9999;display:flex;align-items:flex-start;justify-content:center;padding-top:4rem;';
-  div.innerHTML = `<div style="background:var(--card-bg);border:1px solid var(--card-border);border-radius:12px;max-width:420px;width:90%;max-height:70vh;overflow:auto;"><div style="padding:0.75rem;border-bottom:1px solid var(--card-border);display:flex;justify-content:space-between;"><strong>Notifications</strong><button onclick="this.closest('div').parentElement.remove()" style="background:none;border:none;color:var(--text-muted);cursor:pointer;">✕</button></div>${html}<div style="padding:0.75rem;"><button class="btn btn-secondary btn-sm" onclick="this.closest('div').parentElement.remove()">Mark all read</button></div></div>`;
+  div.className='modal-overlay';
+  div.style.display='flex';
+  div.innerHTML = `<div style="background:var(--glass-bg-strong);border:1px solid var(--glass-border);border-radius:22px;max-width:420px;width:92%;max-height:72vh;overflow:auto;-webkit-overflow-scrolling:touch;"><div style="padding:1rem 1.25rem;border-bottom:1px solid var(--glass-border);display:flex;justify-content:space-between;align-items:center;"><strong style="color:#F8FAFC;">Notifications</strong><button onclick="closeAllOverlays()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:1.2rem;">✕</button></div>${html}<div style="padding:1rem 1.25rem;"><button class="btn btn-secondary btn-sm" onclick="closeAllOverlays()" style="background:rgba(255,255,255,0.08);color:#2DD4BF;border-color:rgba(45,212,191,0.35);">Mark all read</button></div></div>`;
   document.body.appendChild(div);
+  document.body.classList.add('modal-open');
 }
 function openHelplineDrawer() {
-  const list = (appData.helplines||[]).map(h => `<a href="tel:${h.phone}" style="display:block;padding:0.6rem;border-bottom:1px solid var(--card-border);text-decoration:none;color:var(--text-main);"><strong>${h.name}</strong><br/><span style="color:var(--accent-blue);">${h.phone}</span></a>`).join('');
+  const list = (appData.helplines||[]).map(h => `<a href="tel:${h.phone}" style="display:block;padding:0.75rem; border-bottom:1px solid var(--glass-border); text-decoration:none; color:#F8FAFC; display:flex; justify-content:space-between; align-items:center;"><span><strong>${h.name}</strong></span><span style="color:#2DD4BF; font-weight:700; font-variant-numeric:tabular-nums;">${h.phone}</span></a>`).join('');
   const div = document.createElement('div');
-  div.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:9999;display:flex;align-items:center;justify-content:center;';
-  div.innerHTML = `<div style="background:var(--card-bg);border:1px solid var(--card-border);border-radius:12px;max-width:420px;width:90%;"><div style="padding:0.75rem;border-bottom:1px solid var(--card-border);display:flex;justify-content:space-between;"><strong>Emergency & Civic Helplines</strong><button onclick="this.closest('div').parentElement.remove()" style="background:none;border:none;color:var(--text-muted);cursor:pointer;">✕</button></div>${list}</div>`;
+  div.className='modal-overlay';
+  div.style.display='flex';
+  div.innerHTML = `<div style="background:var(--glass-bg-strong);border:1px solid var(--glass-border);border-radius:22px;max-width:420px;width:92%;"><div style="padding:1rem 1.25rem;border-bottom:1px solid var(--glass-border);display:flex;justify-content:space-between;align-items:center;"><strong style="color:#F8FAFC;">Emergency &amp; Civic Helplines</strong><button onclick="closeAllOverlays()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:1.2rem;">✕</button></div>${list}</div>`;
   document.body.appendChild(div);
+  document.body.classList.add('modal-open');
 }
 function openServicesModal() {
-  const list = (appData.documentGuides||[]).map(g => `<div style="padding:0.6rem;border-bottom:1px solid var(--card-border);"><strong>${g.title}</strong><br/><span style="font-size:0.8rem;">Docs: ${g.docs.join(', ')}</span><br/><span style="font-size:0.8rem;">Fee: ${g.fee} | ${g.counter}</span></div>`).join('');
+  const list = (appData.documentGuides||[]).map(g => `<div style="padding:0.75rem; border-bottom:1px solid var(--glass-border); background:rgba(255,255,255,0.03);"><strong style="color:#F8FAFC;">${g.title}</strong><br/><span style="font-size:0.8rem; color:rgba(248,250,252,0.75);">Docs: ${g.docs.join(', ')}</span><br/><span style="font-size:0.8rem; color:#E5C07B;">Fee: ${g.fee}</span> <span style="font-size:0.8rem; color:rgba(45,212,191,0.9);">${g.counter}</span></div>`).join('');
   const div = document.createElement('div');
-  div.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:9999;display:flex;align-items:center;justify-content:center;';
-  div.innerHTML = `<div style="background:var(--card-bg);border:1px solid var(--card-border);border-radius:12px;max-width:420px;width:90%;"><div style="padding:0.75rem;border-bottom:1px solid var(--card-border);display:flex;justify-content:space-between;"><strong>Quick Services & Document Checklist</strong><button onclick="this.closest('div').parentElement.remove()" style="background:none;border:none;color:var(--text-muted);cursor:pointer;">✕</button></div>${list}</div>`;
+  div.className='modal-overlay';
+  div.style.display='flex';
+  div.innerHTML = `<div style="background:var(--glass-bg-strong);border:1px solid var(--glass-border);border-radius:22px;max-width:420px;width:92%;"><div style="padding:1rem 1.25rem;border-bottom:1px solid var(--glass-border);display:flex;justify-content:space-between;align-items:center;"><strong style="color:#F8FAFC;">Quick Services &amp; Document Checklist</strong><button onclick="closeAllOverlays()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:1.2rem;">✕</button></div>${list}</div>`;
   document.body.appendChild(div);
+  document.body.classList.add('modal-open');
 }
 function openWhatsAppOptIn() {
   const div = document.createElement('div');
-  div.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:9999;display:flex;align-items:center;justify-content:center;';
-  div.innerHTML = `<div style="background:var(--card-bg);border:1px solid var(--card-border);border-radius:12px;max-width:420px;width:90%;padding:1rem;"><h3>Get Daily Alerts on WhatsApp</h3><input id="wa-phone" class="form-input" placeholder="10-digit mobile" style="margin:0.5rem 0;"><div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.75rem;"><label><input type="checkbox" checked> Power Cuts</label><label><input type="checkbox" checked> Water Timings</label><label><input type="checkbox"> Office Hours</label><label><input type="checkbox"> Events</label></div><button class="btn" onclick="saveWaOptIn()" style="width:100%;">Subscribe</button><div id="wa-confirm" style="display:none;margin-top:0.5rem;color:var(--accent-emerald);">Subscribed for Daily Alerts ✅</div></div>`;
+  div.className='modal-overlay';
+  div.style.display='flex';
+  div.innerHTML = `<div style="background:var(--glass-bg-strong);border:1px solid var(--glass-border);border-radius:22px;max-width:420px;width:92%;padding:1.25rem;"><h3 style="color:#F8FAFC;margin-bottom:0.75rem;">Get Daily Alerts on WhatsApp</h3><input id="wa-phone" class="form-input" placeholder="10-digit mobile" style="margin:0.5rem 0;"><div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.75rem;"><label style="font-size:0.8rem;color:rgba(248,250,252,0.85);cursor:pointer;"><input type="checkbox" checked style="accent-color:#E5C07B;"> Power Cuts</label><label style="font-size:0.8rem;color:rgba(248,250,252,0.85);cursor:pointer;"><input type="checkbox" checked style="accent-color:#E5C07B;"> Water Timings</label><label style="font-size:0.8rem;color:rgba(248,250,252,0.85);cursor:pointer;"><input type="checkbox" style="accent-color:#E5C07B;"> Office Hours</label><label style="font-size:0.8rem;color:rgba(248,250,252,0.85);cursor:pointer;"><input type="checkbox" style="accent-color:#E5C07B;"> Events</label></div><button class="btn btn-staff-luxury" onclick="saveWaOptIn()" style="width:100%; background:linear-gradient(135deg,#E5C07B,#D9AE62);color:#070C14;font-weight:700;">Subscribe</button><div id="wa-confirm" style="display:none;margin-top:0.5rem;color:#2DD4BF;font-weight:600;">Subscribed for Daily Alerts ✅</div></div>`;
   document.body.appendChild(div);
+  document.body.classList.add('modal-open');
 }
 function saveWaOptIn() {
   const phone = document.getElementById('wa-phone').value.trim();
@@ -318,3 +382,17 @@ document.addEventListener('DOMContentLoaded', async () => {
   setTimeout(closeSplash, 2600);
   splash.addEventListener('click', closeSplash);
 })();
+
+// Centralized Overlay & Touch-Freeze Fixer
+function closeAllOverlays() {
+  document.querySelectorAll('.modal-overlay, #story-overlay').forEach(el => {
+    el.style.opacity = '0';
+    el.style.pointerEvents = 'none';
+    setTimeout(() => el.remove(), 300);
+  });
+  document.body.classList.remove('modal-open');
+  document.body.style.overflow = '';
+  document.body.style.position = '';
+  document.body.style.width = '';
+}
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAllOverlays(); });
