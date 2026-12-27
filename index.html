@@ -6,23 +6,62 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Umred Model Smart Zone | Command Center</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=luxury-login1">
 </head>
 <body>
 
   <!-- Login / Role Gate -->
-  <div id="login-screen" style="display:none; position:fixed; inset:0; z-index:9999; align-items:center; justify-content:center; background:linear-gradient(135deg,#0b0f19,#1e293b); padding:1rem;">
-    <div class="card" style="max-width:420px; width:100%; text-align:center;">
-      <h1 style="margin-bottom:0.25rem;">Umred Model Smart Zone</h1>
-      <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:1.25rem;">Login & Access Control</p>
-      <button class="btn" style="width:100%; margin-bottom:1rem;" onclick="loginCitizen()">Continue as Citizen (No Password)</button>
-      <div style="border-top:1px solid var(--card-border); padding-top:1rem;">
-        <input id="login-username" class="form-input" placeholder="Username" style="margin-bottom:0.5rem;">
-        <input id="login-pin" class="form-input" type="password" placeholder="PIN" style="margin-bottom:0.75rem;">
-        <button class="btn btn-secondary" style="width:100%;" onclick="doStaffLogin()">Sign In (Staff/Officials)</button>
-        <div id="login-error" style="color:var(--accent-rose); font-size:0.8rem; margin-top:0.5rem; display:none;">Invalid credentials</div>
+  <div id="login-screen" style="display:none; position:fixed; inset:0; z-index:9999; align-items:center; justify-content:center; background:#050911; padding: calc(env(safe-area-inset-top, 16px) + 20px) 18px calc(env(safe-area-inset-bottom, 16px) + 20px); overflow-y:auto;">
+    <div style="position:absolute; inset:0; pointer-events:none; background: radial-gradient(circle at 15% 10%, rgba(229,192,123,0.12) 0%, transparent 45%), radial-gradient(circle at 85% 90%, rgba(45,212,191,0.12) 0%, transparent 45%);"></div>
+    <div style="position:relative; max-width:420px; width:100%; margin:0 auto; text-align:center;">
+      <div style="margin-bottom:1.25rem;">
+        <div style="width:64px; height:64px; margin:0 auto 0.75rem; border-radius:50%; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); display:flex; align-items:center; justify-content:center; box-shadow:0 0 24px rgba(45,212,191,0.25);">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 6v6c0 5 3.5 9.5 8 10 4.5-.5 8-5 8-10V6l-8-4z" stroke="#2DD4BF" stroke-width="1.6" fill="rgba(45,212,191,0.12)"/></svg>
+        </div>
+        <div style="display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; background:rgba(45,212,191,0.12); border:1px solid rgba(45,212,191,0.35); color:#2DD4BF; font-size:0.72rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.6rem;">
+          <span style="width:6px;height:6px;border-radius:50%;background:#2DD4BF;box-shadow:0 0 8px #2DD4BF;"></span> UMRED • 1 KM² PILOT LIVE
+        </div>
+        <h1 style="font-size:1.6rem; font-weight:700; color:#F8FAFC; letter-spacing:-0.02em; margin-bottom:0.25rem;">Umred Model Smart Zone</h1>
+        <p style="color:rgba(248,250,252,0.68); font-size:0.85rem;">Nagpur Road • Balaji Town • Giradkar Layout</p>
+        <div style="margin-top:0.75rem; display:flex; justify-content:center; gap:0.5rem; flex-wrap:wrap; font-size:0.75rem; color:rgba(248,250,252,0.68);">
+          <span>Zone Health: <strong style="color:#E5C07B; font-variant-numeric:tabular-nums;">94.2%</strong></span>
+          <span>AQI: <strong style="color:#FBBF24; font-variant-numeric:tabular-nums;">142</strong></span>
+          <span>Open Tickets: <strong style="color:#FB7185; font-variant-numeric:tabular-nums;">2</strong></span>
+        </div>
       </div>
-      <div id="demo-creds"></div>
+      <div class="login-card-luxury">
+        <button class="btn-citizen-luxury" onclick="loginCitizen()">
+          <span>Continue as Citizen</span>
+          <span style="font-size:0.75rem; opacity:0.85; font-weight:500;">Instant access • No password needed</span>
+          <span style="position:absolute; right:18px; top:50%; transform:translateY(-50%); font-size:1.2rem;">→</span>
+        </button>
+        <div style="margin:1.25rem 0; display:flex; align-items:center; gap:0.75rem;">
+          <div style="flex:1; height:1px; background:rgba(255,255,255,0.12);"></div>
+          <span style="font-size:0.68rem; letter-spacing:0.12em; color:rgba(248,250,252,0.5); text-transform:uppercase; white-space:nowrap;">OR STAFF &amp; OFFICIAL ACCESS</span>
+          <div style="flex:1; height:1px; background:rgba(255,255,255,0.12);"></div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:0.6rem;">
+          <div style="position:relative;">
+            <span style="position:absolute; left:14px; top:50%; transform:translateY(-50%); opacity:0.6;">👤</span>
+            <input id="login-username" class="form-input-luxury" placeholder="Username" style="padding-left:40px;">
+          </div>
+          <div style="position:relative;">
+            <span style="position:absolute; left:14px; top:50%; transform:translateY(-50%); opacity:0.6;">🔒</span>
+            <input id="login-pin" class="form-input-luxury" type="password" placeholder="PIN" style="padding-left:40px;">
+          </div>
+          <button class="btn-staff-luxury" onclick="doStaffLogin()">Sign In (Staff / Officials)</button>
+          <div id="login-error" style="color:#FB7185; font-size:0.8rem; margin-top:0.25rem; display:none;">Invalid credentials</div>
+        </div>
+        <div id="demo-creds" style="margin-top:1rem;"></div>
+      </div>
+      <div style="margin-top:1.25rem; color:rgba(248,250,252,0.5); font-size:0.75rem;">
+        Umred Municipal Pilot • EN / HI / MR Supported
+        <div style="margin-top:0.5rem; display:inline-flex; gap:2px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:3px;">
+          <button class="lang-btn" data-lang="en" onclick="setLanguage('en')" style="background:transparent;border:none;color:rgba(255,255,255,0.72);padding:4px 8px;border-radius:8px;font-size:0.75rem;font-weight:600;cursor:pointer;">EN</button>
+          <button class="lang-btn" data-lang="hi" onclick="setLanguage('hi')" style="background:transparent;border:none;color:rgba(255,255,255,0.72);padding:4px 8px;border-radius:8px;font-size:0.75rem;font-weight:600;cursor:pointer;">HI</button>
+          <button class="lang-btn" data-lang="mr" onclick="setLanguage('mr')" style="background:transparent;border:none;color:rgba(255,255,255,0.72);padding:4px 8px;border-radius:8px;font-size:0.75rem;font-weight:600;cursor:pointer;">MR</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -466,12 +505,12 @@
 
   </div>
   <!-- Scripts -->
-  <script src="js/i18n.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/app.js"></script>
-  <script src="js/map.js"></script>
-  <script src="js/portal.js"></script>
-  <script src="js/analytics.js"></script>
-  <script src="js/report.js"></script>
+  <script src="js/i18n.js?v=luxury-login1"></script>
+  <script src="js/auth.js?v=luxury-login1"></script>
+  <script src="js/app.js?v=luxury-login1"></script>
+  <script src="js/map.js?v=luxury-login1"></script>
+  <script src="js/portal.js?v=luxury-login1"></script>
+  <script src="js/analytics.js?v=luxury-login1"></script>
+  <script src="js/report.js?v=luxury-login1"></script>
 </body>
 </html>

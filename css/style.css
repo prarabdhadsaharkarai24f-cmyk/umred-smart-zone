@@ -261,3 +261,60 @@ table.data-table th { background: rgba(15, 23, 42, 0.8); color: var(--text-muted
   .header-row-controls { flex-direction: row; align-items: center; justify-content: space-between; }
   .header-action-row { flex: 0 0 auto; }
 }
+
+/* Luxury Login */
+.login-card-luxury {
+  background: rgba(255, 255, 255, 0.045);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 26px;
+  padding: 24px 20px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+.btn-citizen-luxury {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(135deg, #F3D99B 0%, #D9AE62 100%);
+  color: #070C14;
+  border: none;
+  border-radius: 16px;
+  padding: 14px 18px;
+  font-weight: 700;
+  font-size: 1rem;
+  min-height: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(229,192,123,0.35);
+  transition: transform 0.15s ease;
+}
+.btn-citizen-luxury:active { transform: scale(0.97); }
+.form-input-luxury {
+  width: 100%;
+  background: rgba(5, 9, 17, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #F8FAFC;
+  padding: 0.75rem 1rem;
+  border-radius: 14px;
+  font-size: 16px;
+  min-height: 48px;
+  font-family: inherit;
+}
+.form-input-luxury:focus { outline: none; border-color: #E5C07B; box-shadow: 0 0 0 2px rgba(229,192,123,0.35); }
+.btn-staff-luxury {
+  width: 100%;
+  background: rgba(45, 212, 191, 0.14);
+  border: 1px solid rgba(45, 212, 191, 0.40);
+  color: #F8FAFC;
+  border-radius: 14px;
+  min-height: 48px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.btn-staff-luxury:active { transform: scale(0.97); }
