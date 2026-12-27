@@ -1,20 +1,34 @@
 /* Umred Smart Zone v2.0 - Main Controller & State Management */
+const STORAGE_VERSION = 'umred_v3_stable';
 let appData = null;
 let currentMode = localStorage.getItem('umred_mode') || 'command';
 
 async function loadData() {
+  const version = localStorage.getItem('umred_storage_version');
   const local = localStorage.getItem('umred_smart_zone_data');
-  if (local) {
+  if (version === STORAGE_VERSION && local) {
     try { appData = JSON.parse(local); return; } catch (e) { console.error(e); }
   }
   try {
     const response = await fetch('data/pilot-seed.json');
     appData = await response.json();
+    localStorage.setItem('umred_storage_version', STORAGE_VERSION);
     saveData();
   } catch (err) { console.error('Failed to load pilot seed data:', err); }
 }
+
+function resetDemoData() {
+  if (confirm('Reset all demo data back to seed state?')) {
+    localStorage.removeItem('umred_smart_zone_data');
+    localStorage.removeItem('umred_storage_version');
+    localStorage.removeItem('umred_points');
+    localStorage.removeItem('umred_badges');
+    localStorage.removeItem('umred_wa_optin');
+    localStorage.removeItem('umred_audit_log');
+    location.reload();
+  }
+}
 function saveData() { if (appData) localStorage.setItem('umred_smart_zone_data', JSON.stringify(appData)); }
-function resetDemoData() { if (confirm('Reset all demo data back to seed state?')) { localStorage.removeItem('umred_smart_zone_data'); localStorage.removeItem('umred_points'); localStorage.removeItem('umred_badges'); location.reload(); } }
 
 function setAppMode(mode) {
   currentMode = mode;
