@@ -80,12 +80,10 @@ function renderCitizenMode() {
       <div style="display:flex; justify-content:space-between; align-items:center;">
         <div style="font-size:1.05rem; font-weight:700; color:#F8FAFC;">${tod.label}, Umred</div>
         <div class="citizen-utility-bar" style="display:flex; align-items:center; gap:8px;">
-          <div class="citizen-status-pill" style="display:inline-flex; align-items:center; gap:5px; padding:2px 10px; background:rgba(229,192,123,0.16); border:1px solid rgba(229,192,123,0.38); border-radius:999px; cursor:pointer; transition:transform 0.1s ease; color:${pulse.color}; font-weight:600; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.04em;">
-            <span style="width:7px;height:7px;border-radius:50%;background:${pulse.color};box-shadow:0 0 10px ${pulse.color};animation:breathDot 2s ease-in-out infinite;"></span>
-            <span data-i18n="statusAttention">Attention Needed</span>
-          </div>
-          <button class="citizen-bell-btn" onclick="openNotifDrawer()" aria-label="Notifications">
+          <button class="citizen-bell-btn" id="citizen-bell-btn-rendered" onclick="ringBell()" aria-label="Notifications">
             🔔
+            <span class="citizen-bell-badge" id="citizen-bell-badge"></span>
+            <div class="citizen-bell-radar" id="citizen-bell-radar"></div>
           </button>
         </div>
       </div>
@@ -230,10 +228,59 @@ function downloadCitizenCard() {
   if(!c) return;
   const a=document.createElement('a'); a.href=c.toDataURL('image/png'); a.download='umred-citizen-card.png'; a.click();
 }
+function ringBell() {
+  playBellChime();
+  const btn = document.getElementById('citizen-bell-btn-rendered') || document.querySelector('.citizen-bell-btn');
+  if (btn) {
+    btn.classList.add('ringing');
+    setTimeout(() => btn.classList.remove('ringing'), 600);
+  }
+  openNotifDrawer();
+}
+
+let _bellCtx = null;
+function playBellChime() {
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    if (!_bellCtx) _bellCtx = new Ctx();
+    if (_bellCtx.state === 'suspended') _bellCtx.resume();
+    const now = _bellCtx.currentTime;
+    const dur = 0.9;
+
+    const osc1 = _bellCtx.createOscillator();
+    const osc2 = _bellCtx.createOscillator();
+    const gain = _bellCtx.createGain();
+
+    osc1.frequency.setValueAtTime(880, now);
+    osc1.frequency.exponentialRampToValueAtTime(440, now + dur);
+    osc2.frequency.setValueAtTime(1760, now);
+    osc2.frequency.exponentialRampToValueAtTime(880, now + dur);
+
+    gain.gain.setValueAtTime(0.18, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+    osc1.connect(gain);
+    osc2.connect(gain);
+    gain.connect(_bellCtx.destination);
+
+    osc1.start(now);
+    osc2.start(now);
+    osc1.stop(now + dur);
+    osc2.stop(now + dur);
+  } catch (e) {
+    // Silent-mode or restricted browser — never throw
+  }
+}
+
 function openNotifDrawer() {
   const alerts = appData.dailyAlerts || [];
   const notices = appData.notices || [];
   const unreadCount = alerts.filter(a => a.priority === 'Urgent' || a.priority === 'High').length + notices.filter(n => n.urgent).length;
+  const badge = document.getElementById('citizen-bell-badge');
+  const radar = document.getElementById('citizen-bell-radar');
+  if (badge) { badge.textContent = unreadCount || ''; badge.style.display = unreadCount ? 'flex' : 'none'; }
+  if (radar) { radar.style.display = unreadCount ? 'block' : 'none'; if (unreadCount) radar.classList.add('radar-active'); }
   const alertHtml = alerts.map(a => {
     const ts = new Date(a.timestamp).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
     const prioColor = a.priority === 'Urgent' ? '#FB7185' : a.priority === 'Notice' ? '#38BDF8' : '#E5C07B';
