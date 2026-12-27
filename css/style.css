@@ -318,3 +318,24 @@ table.data-table th { background: rgba(15, 23, 42, 0.8); color: var(--text-muted
   transition: transform 0.15s ease;
 }
 .btn-staff-luxury:active { transform: scale(0.97); }
+
+/* Staff login collapsible */
+.staff-login-box {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, border-color 0.3s ease;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 0 14px 14px;
+}
+.staff-login-box.collapsed { max-height: 0; opacity: 0; }
+.staff-login-box:not(.collapsed) { max-height: 420px; opacity: 1; }
+.btn-cancel-staff {
+  background: transparent; color: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 10px; padding: 0.5rem 0.85rem; font-size: 0.8rem; cursor: pointer; transition: var(--transition);
+}
+.btn-cancel-staff:hover { background: rgba(255,255,255,0.06); color: #fff; }
+@media (prefers-reduced-motion: reduce) {
+  .staff-login-box { transition: none; }
+}

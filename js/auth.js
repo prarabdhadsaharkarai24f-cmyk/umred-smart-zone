@@ -38,11 +38,41 @@ function doStaffLogin() {
   const p = document.getElementById('login-pin').value;
   if (!loginStaff(u, p)) {
     const e = document.getElementById('login-error');
-    if (e) e.style.display = 'block';
+    if (e) { e.style.display = 'block'; setTimeout(() => e.style.display = 'none', 2500); }
+    const box = document.getElementById('staff-login-box');
+    if (box) { box.style.borderColor = '#FB7185'; setTimeout(() => box.style.borderColor = '', 800); }
   } else {
     const e = document.getElementById('login-error');
     if (e) e.style.display = 'none';
+    const box = document.getElementById('staff-login-box');
+    if (box) box.style.borderColor = '#2DD4BF';
   }
+}
+function toggleStaffLogin() {
+  const box = document.getElementById('staff-login-box');
+  const btn = document.getElementById('staff-toggle-btn');
+  if (!box) return;
+  if (box.classList.contains('collapsed')) {
+    box.style.display = 'block';
+    requestAnimationFrame(() => { box.classList.remove('collapsed'); });
+    const inp = document.getElementById('login-username');
+    if (inp) setTimeout(() => inp.focus(), 50);
+    if (btn) btn.textContent = 'Close Staff Login';
+  } else {
+    box.classList.add('collapsed');
+    setTimeout(() => { box.style.display = 'none'; }, 300);
+    if (btn) btn.textContent = 'Sign In (Staff / Officials)';
+    const e = document.getElementById('login-error');
+    if (e) e.style.display = 'none';
+  }
+}
+function collapseStaffLogin() {
+  const box = document.getElementById('staff-login-box');
+  const btn = document.getElementById('staff-toggle-btn');
+  if (!box || box.classList.contains('collapsed')) return;
+  box.classList.add('collapsed');
+  setTimeout(() => { box.style.display = 'none'; }, 300);
+  if (btn) btn.textContent = 'Sign In (Staff / Officials)';
 }
 function loginCitizen() {
   setSession({ role: 'citizen', name: 'Citizen', at: new Date().toISOString() });
@@ -65,6 +95,7 @@ function logout() {
   if (s) auditLog('logout', s.role);
   clearSession();
   applyRoleUI();
+  collapseStaffLogin();
 }
 
 function applyRoleUI() {

@@ -296,3 +296,25 @@ document.addEventListener('DOMContentLoaded', async () => {
   const savedLang = localStorage.getItem('umred_lang') || 'en';
   if (typeof setLanguage === 'function') setLanguage(savedLang);
 });
+// Splash screen controller
+(function() {
+  const splash = document.getElementById('splash-screen');
+  if (!splash) return;
+  if (sessionStorage.getItem('umred_splash_seen') === '1') { splash.remove(); return; }
+  sessionStorage.setItem('umred_splash_seen', '1');
+  const bar = document.getElementById('splash-bar');
+  const status = document.getElementById('splash-status');
+  const msgs = ['Connecting to Umred Smart Grid…','Loading Live Zone Telemetry…','Ready'];
+  let i = 0;
+  const msgTimer = setInterval(() => { if (status) status.textContent = msgs[Math.min(i, msgs.length-1)]; i++; }, 700);
+  setTimeout(() => { if (bar) bar.style.width = '100%'; }, 1000);
+  function closeSplash() {
+    clearInterval(msgTimer);
+    splash.style.opacity = '0';
+    splash.style.transform = 'scale(1.04)';
+    splash.style.pointerEvents = 'none';
+    setTimeout(() => splash.remove(), 420);
+  }
+  setTimeout(closeSplash, 2600);
+  splash.addEventListener('click', closeSplash);
+})();
