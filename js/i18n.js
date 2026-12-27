@@ -99,6 +99,7 @@ const TRANSLATIONS = {
     citizenTrack: "Track Ticket",
     citizenVan: "Live Van ETA",
     citizenAqi: "Area AQI",
+    statusAttention: "Attention Needed",
   },
   hi: {
     title: "उमरेड मॉडल स्मार्ट ज़ोन",
@@ -197,6 +198,7 @@ const TRANSLATIONS = {
     citizenTrack: "टिकट ट्रैक करें",
     citizenVan: "लाइव वैन ETA",
     citizenAqi: "एरिया AQI",
+    statusAttention: "ध्यान आवश्यक",
   },
   mr: {
     title: "उमरेड मॉडेल स्मार्ट झोन",
@@ -295,6 +297,7 @@ const TRANSLATIONS = {
     citizenTrack: "तिकीट ट्रॅक करा",
     citizenVan: "लाइव्ह वॅन ETA",
     citizenAqi: "एरिया AQI",
+    statusAttention: "लक्ष देणे आवश्यक",
   }
 };
 

@@ -480,6 +480,64 @@ table.data-table th { background: rgba(15, 23, 42, 0.8); color: var(--text-muted
   }
 }
 
+/* Citizen Utility Bar (Attention Needed + Bell) */
+.citizen-utility-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.citizen-bell-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #F8FAFC;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.citizen-bell-btn:hover {
+  border-color: rgba(229, 192, 123, 0.38);
+  background: rgba(255, 255, 255, 0.10);
+}
+.citizen-bell-btn:active {
+  transform: scale(0.95);
+}
+.citizen-status-pill {
+  appearance: none;
+  -webkit-appearance: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+  font-weight: 600;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.citizen-status-pill:active {
+  transform: scale(0.95);
+}
+@keyframes breathDot {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .citizen-card {
     transition: none;

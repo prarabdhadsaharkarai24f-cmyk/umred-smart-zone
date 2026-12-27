@@ -79,16 +79,14 @@ function renderCitizenMode() {
     <div class="glass-panel" style="padding:1rem 1rem 0.75rem; margin-bottom:0.75rem; display:flex; flex-direction:column; gap:0.6rem;">
       <div style="display:flex; justify-content:space-between; align-items:center;">
         <div style="font-size:1.05rem; font-weight:700; color:#F8FAFC;">${tod.label}, Umred</div>
-        <div style="display:flex; align-items:center; gap:8px;">
-          <div style="display:inline-flex; gap:6px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:3px;">
-            <button onclick="setLanguage('en')" class="lang-chip${localStorage.getItem('umred_lang')==='en'?' active':''}" style="background:transparent;border:none;border-radius:8px;padding:4px 8px;color:${localStorage.getItem('umred_lang')==='en'?'#070C14':'rgba(248,250,252,0.72)'};font-weight:700;font-size:0.78rem;">EN</button>
-            <button onclick="setLanguage('hi')" class="lang-chip${localStorage.getItem('umred_lang')==='hi'?' active':''}" style="background:transparent;border:none;border-radius:8px;padding:4px 8px;color:${localStorage.getItem('umred_lang')==='hi'?'#070C14':'rgba(248,250,252,0.72)'};font-weight:700;font-size:0.78rem;">HI</button>
-            <button onclick="setLanguage('mr')" class="lang-chip${localStorage.getItem('umred_lang')==='mr'?' active':''}" style="background:transparent;border:none;border-radius:8px;padding:4px 8px;color:${localStorage.getItem('umred_lang')==='mr'?'#070C14':'rgba(248,250,252,0.72)'};font-weight:700;font-size:0.78rem;">MR</button>
+        <div class="citizen-utility-bar" style="display:flex; align-items:center; gap:8px;">
+          <div class="citizen-status-pill" style="display:inline-flex; align-items:center; gap:5px; padding:2px 10px; background:rgba(229,192,123,0.16); border:1px solid rgba(229,192,123,0.38); border-radius:999px; cursor:pointer; transition:transform 0.1s ease; color:${pulse.color}; font-weight:600; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.04em;">
+            <span style="width:7px;height:7px;border-radius:50%;background:${pulse.color};box-shadow:0 0 10px ${pulse.color};animation:breathDot 2s ease-in-out infinite;"></span>
+            <span data-i18n="statusAttention">Attention Needed</span>
           </div>
-          <div style="width:8px;height:8px;background:${pulse.color==='#10b981'?'#2DD4BF':pulse.color};border-radius:50%;box-shadow:0 0 10px ${pulse.color};"></div>
-          <div style="font-size:0.7rem; color:#94a3b8;">${pulse.status}</div>
-          <button onclick="openNotifDrawer()" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);border-radius:10px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:#F8FAFC;cursor:pointer;">🔔</button>
-          <button onclick="logout()" style="background:none;border:none;color:rgba(248,250,252,0.68);font-size:0.8rem;">Switch Role</button>
+          <button class="citizen-bell-btn" onclick="openNotifDrawer()" aria-label="Notifications">
+            🔔
+          </button>
         </div>
       </div>
       <div style="font-size:1.55rem; font-weight:800; color:#F8FAFC; letter-spacing:-0.02em;">Umred Model Smart Zone</div>
@@ -234,11 +232,21 @@ function downloadCitizenCard() {
 }
 function openNotifDrawer() {
   const alerts = appData.dailyAlerts || [];
-  const html = alerts.map(a => `<div style="padding:0.75rem; border-bottom:1px solid var(--card-border); background:rgba(255,255,255,0.03);"><strong style="color:#E5C07B;">${a.title}</strong> <span style="font-size:0.7rem; color:#2DD4BF; border:1px solid rgba(45,212,191,0.3); padding:1px 6px; border-radius:6px;">${a.priority}</span><br/><span style="font-size:0.85rem; color:#F8FAFC;">${a.message}</span><br/><a style="font-size:0.75rem; color:#38bdf8;" href="https://wa.me/?text=${encodeURIComponent(a.message)}" target="_blank">Share on WhatsApp</a></div>`).join('');
+  const notices = appData.notices || [];
+  const unreadCount = alerts.filter(a => a.priority === 'Urgent' || a.priority === 'High').length + notices.filter(n => n.urgent).length;
+  const alertHtml = alerts.map(a => {
+    const ts = new Date(a.timestamp).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    const prioColor = a.priority === 'Urgent' ? '#FB7185' : a.priority === 'Notice' ? '#38BDF8' : '#E5C07B';
+    return `<div style="padding:0.9rem; border-bottom:1px solid var(--card-border); background:rgba(255,255,255,0.03);"><div style="display:flex; justify-content:space-between; align-items:flex-start;"><strong style="color:#F8FAFC; font-size:0.9rem;">${a.title}</strong><span style="font-size:0.68rem; padding:2px 8px; border-radius:6px; border:1px solid rgba(255,255,255,0.2); color:${prioColor}; text-transform:uppercase; font-weight:700; letter-spacing:0.03em;">${a.priority}</span></div><span style="font-size:0.72rem; color:rgba(255,255,255,0.55); margin-top:3px; display:block;">${ts}</span><span style="font-size:0.9rem; color:#F8FAFC; margin-top:5px; display:block; line-height:1.4;">${a.message}</span></div>`;
+  }).join('');
+  const noticeHtml = notices.map(n => {
+    const prioColor = n.urgent ? '#FB7185' : '#38BDF8';
+    return `<div style="padding:0.9rem; border-bottom:1px solid var(--card-border); background:rgba(255,255,255,0.02);"><div style="display:flex; justify-content:space-between; align-items:flex-start;"><strong style="color:#F8FAFC; font-size:0.9rem;">${n.title}</strong><span style="font-size:0.68rem; padding:2px 8px; border-radius:6px; border:1px solid rgba(255,255,255,0.2); color:${prioColor}; text-transform:uppercase; font-weight:700; letter-spacing:0.03em;">${n.urgent ? 'Urgent' : 'Notice'}</span></div><span style="font-size:0.72rem; color:rgba(255,255,255,0.55); margin-top:3px; display:block;">${n.date}</span><span style="font-size:0.9rem; color:#F8FAFC; margin-top:5px; display:block; line-height:1.4;">${n.tag ? n.tag + ': ' : ''}${n.title}</span></div>`;
+  }).join('');
   const div = document.createElement('div');
   div.className='modal-overlay';
   div.style.display='flex';
-  div.innerHTML = `<div style="background:var(--glass-bg-strong);border:1px solid var(--glass-border);border-radius:22px;max-width:420px;width:92%;max-height:72vh;overflow:auto;-webkit-overflow-scrolling:touch;"><div style="padding:1rem 1.25rem;border-bottom:1px solid var(--glass-border);display:flex;justify-content:space-between;align-items:center;"><strong style="color:#F8FAFC;">Notifications</strong><button onclick="closeAllOverlays()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:1.2rem;">✕</button></div>${html}<div style="padding:1rem 1.25rem;"><button class="btn btn-secondary btn-sm" onclick="closeAllOverlays()" style="background:rgba(255,255,255,0.08);color:#2DD4BF;border-color:rgba(45,212,191,0.35);">Mark all read</button></div></div>`;
+  div.innerHTML = `<div style="background:var(--glass-bg-strong);border:1px solid var(--glass-border);border-radius:22px;max-width:420px;width:92%;max-height:80vh;overflow:auto;-webkit-overflow-scrolling:touch;"><div style="padding:1rem 1.25rem;border-bottom:1px solid var(--glass-border);display:flex;justify-content:space-between;align-items:center;"><strong style="color:#F8FAFC;">Important Notices &amp; Alerts</strong><span style="width:8px;height:8px;background:#FBBF24;border-radius:50%;box-shadow:0 0 10px #FBBF24;"></span><button onclick="closeAllOverlays()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:1.2rem;">✕</button></div>${alertHtml}${noticeHtml}<div style="padding:1rem 1.25rem;"><button class="btn btn-secondary btn-sm" onclick="closeAllOverlays()" style="background:rgba(255,255,255,0.08);color:#2DD4BF;border-color:rgba(45,212,191,0.35);width:100%;min-height:44px;">Done</button></div></div>`;
   document.body.appendChild(div);
   document.body.classList.add('modal-open');
 }
