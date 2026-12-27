@@ -29,15 +29,18 @@
   <div id="app-shell" style="display:none;">
   <!-- App Header -->
   <header class="app-header no-print">
-    <div class="brand">
+    <div class="header-row-utility">
       <span class="brand-badge">Pilot 1 km²</span>
-      <div class="brand-title">
-        <h1 data-i18n="title">Umred Model Smart Zone</h1>
-        <p data-i18n="subtitle">Nagpur Road / Bypass &amp; Balaji Town Municipal Command Center</p>
+      <div class="header-role-cluster">
+        <div id="role-badge" class="role-badge"></div>
+        <button class="btn btn-secondary btn-sm" onclick="logout()">Switch / Logout</button>
       </div>
     </div>
-    <div class="header-controls">
-      <!-- Mode Toggle Pill -->
+    <div class="header-row-title">
+      <h1 data-i18n="title">Umred Model Smart Zone</h1>
+      <p data-i18n="subtitle">Nagpur Road / Bypass &amp; Balaji Town</p>
+    </div>
+    <div class="header-row-controls">
       <div class="mode-toggle-pill">
         <button class="mode-btn active" data-mode="command" onclick="setAppMode('command')">
           <span data-i18n="commandMode">Command Center</span>
@@ -46,29 +49,25 @@
           <span data-i18n="citizenMode">Citizen App</span>
         </button>
       </div>
-
-      <!-- Language Toggle -->
-      <div class="lang-toggle">
-        <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
-        <button class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">HI</button>
-        <button class="lang-btn" data-lang="mr" onclick="setLanguage('mr')">MR</button>
+      <div class="header-action-row">
+        <div class="lang-toggle">
+          <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
+          <button class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">HI</button>
+          <button class="lang-btn" data-lang="mr" onclick="setLanguage('mr')">MR</button>
+        </div>
+        <button class="btn btn-sm kiosk-btn" onclick="toggleKioskMode()" title="Present / Kiosk Mode">
+          📽️ <span data-i18n="kioskBtn">Present</span>
+        </button>
       </div>
-
-      <div class="header-metrics">
-        <div>Health: <strong id="header-health" style="color: var(--accent-emerald);">94.2%</strong></div>
-        <div style="border-left: 1px solid var(--card-border); padding-left: 0.75rem;">Faults: <strong id="header-faults" style="color: var(--accent-rose);">3</strong></div>
-        <div style="border-left: 1px solid var(--card-border); padding-left: 0.75rem;">Saved: <strong id="header-energy" style="color: var(--accent-blue);">412.5 kWh</strong></div>
-      </div>
-
-      <button class="btn btn-secondary btn-sm" onclick="resetDemoData()" title="Reset demo data">
-        🔄 <span data-i18n="resetBtn">Reset</span>
-      </button>
-      <button class="btn btn-sm kiosk-btn" onclick="toggleKioskMode()" title="Present / Kiosk Mode">
-        📽️ <span data-i18n="kioskBtn">Present</span>
-      </button>
     </div>
-    <div id="role-badge" style="padding:0.3rem 0.7rem; border-radius:999px; color:#0f172a; font-weight:700; font-size:0.75rem;"></div>
-    <button class="btn btn-secondary btn-sm" onclick="logout()">Switch Role / Logout</button>
+    <div class="header-metrics">
+      <div>Health: <strong id="header-health" style="color: var(--accent-emerald);">94.2%</strong></div>
+      <div style="border-left: 1px solid var(--card-border); padding-left: 0.75rem;">Faults: <strong id="header-faults" style="color: var(--accent-rose);">3</strong></div>
+      <div style="border-left: 1px solid var(--card-border); padding-left: 0.75rem;">Saved: <strong id="header-energy" style="color: var(--accent-blue);">412.5 kWh</strong></div>
+    </div>
+    <button class="btn btn-secondary btn-sm reset-btn" onclick="resetDemoData()" title="Reset demo data">
+      🔄 <span data-i18n="resetBtn">Reset</span>
+    </button>
   </header>
 
   <!-- Navigation Tabs (Command Center only) -->

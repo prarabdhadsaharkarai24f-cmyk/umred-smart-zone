@@ -85,6 +85,7 @@ function applyRoleUI() {
     const info = ROLES[s.role];
     badge.textContent = info.badge;
     badge.style.background = info.color;
+    badge.style.color = '#0f172a';
   }
 
   // Mode handling: citizen role -> citizen mode only
