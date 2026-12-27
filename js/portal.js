@@ -149,6 +149,7 @@ function submitCitizenTicket() {
 
   appData.tickets.unshift(newTicket);
   saveData();
+  if (typeof awardPoints === 'function') awardPoints(10, 'First Reporter');
 
   // Reset form
   document.getElementById('citizen-complaint-form').reset();
