@@ -74,13 +74,6 @@ function renderCitizenMode() {
   const stories = ['Water','Power','Van Live','AQI','Events','Local Deals'];
   const activeAds = (appData.ads || []).filter(a => a.active);
 
-  const quickTiles = [
-    { key:'report', icon:'📝', title:'Report Issue', sub:'Voice + Photo', fn:"citizenQuickAction('report')" },
-    { key:'track',  icon:'🔍', title:'Track Ticket', sub:'By Ticket ID', fn:"citizenQuickAction('track')" },
-    { key:'van',    icon:'🚛', title:'Live Van ETA', sub:'Next Pickup', fn:"citizenQuickAction('van')" },
-    { key:'aqi',    icon:'🌬️', title:'Area AQI', sub:'Live Air', fn:"citizenQuickAction('aqi')" }
-  ];
-
   const tColor = tod.label.includes('Morning') ? '#FBBF24' : tod.label.includes('Afternoon') ? '#38bdf8' : tod.label.includes('Evening') ? '#E5C07B' : '#2DD4BF';
   area.innerHTML = `
     <div class="glass-panel" style="padding:1rem 1rem 0.75rem; margin-bottom:0.75rem; display:flex; flex-direction:column; gap:0.6rem;">
@@ -106,13 +99,6 @@ function renderCitizenMode() {
       ${stories.map(s=>`<button onclick="openStory('${s}')" style="flex:0 0 auto; width:72px; height:72px; border-radius:50%; border:1px solid rgba(255,255,255,0.14); background:rgba(255,255,255,0.06); color:#F8FAFC; font-size:0.68rem; font-weight:700; cursor:pointer; scroll-snap-align: start; display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px; position:relative; overflow:hidden; box-shadow:0 4px 16px rgba(0,0,0,0.35); backdrop-filter:blur(8px);"><div style="font-size:1.3rem;">${s==='Water'?'💧':s==='Power'?'⚡':s==='Van Live'?'🚛':s==='AQI'?'🌬️':s==='Events'?'📅':'🏷️'}</div><span style="font-size:0.6rem; letter-spacing:0.02em;">${s}</span></button>`).join('')}
     </div>
 
-    <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:0.75rem;">
-      ${quickTiles.map(t=>`<button onclick="${t.fn}" class="luxury-tile" style="background:rgba(255,255,255,0.045);border:1px solid rgba(255,255,255,0.12);border-radius:18px;padding:14px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:8px;color:#F8FAFC;font-weight:600;font-size:0.92rem;text-align:left;cursor:pointer;position:relative;overflow:hidden;">
-        <div style="width:36px;height:36px;border-radius:10px;background:${tColor}22;border:1px solid ${tColor}40;display:flex;align-items:center;justify-content:center;font-size:1.3rem;">${t.icon}</div>
-        <div style="font-weight:700; letter-spacing:-0.01em;">${t.title}</div>
-        <div style="font-size:0.72rem; color:rgba(248,250,252,0.68);">${t.sub}</div>
-      </button>`).join('')}
-    </div>
 
     <div class="glass-panel" style="padding:0.85rem 1rem; margin-bottom:0.75rem;">
       <div style="font-size:0.78rem; font-weight:700; letter-spacing:0.08em; color:rgba(248,250,252,0.7); text-transform:uppercase; margin-bottom:0.5rem;">Today at a Glance</div>
@@ -293,16 +279,31 @@ function saveWaOptIn() {
 function citizenQuickAction(action) {
   const area = document.getElementById('citizen-action-area');
   if (!area) return;
+  const titles = {
+    report: 'Report Issue',
+    track: 'Track Ticket',
+    van: 'Live Van ETA',
+    aqi: 'Area AQI'
+  };
+  const navBar = `
+    <div class="citizen-action-topbar">
+      <button class="citizen-back-btn" onclick="closeAllOverlays(); scrollToCitizenHome();" aria-label="Home">
+        ← <span data-i18n="homeBack">Home</span>
+      </button>
+      <div class="citizen-action-title">${titles[action]}</div>
+      <button class="citizen-close-btn" onclick="closeAllOverlays(); scrollToCitizenHome();" aria-label="Close">×</button>
+    </div>
+  `;
   if (action === 'report') {
-    area.innerHTML = `<p style="color:var(--text-muted); font-size:0.9rem;">Switch to <strong>Command Center → Citizen Portal</strong> tab to submit a detailed report with voice, photo, and instant auto-triage.</p>`;
+    area.innerHTML = navBar + `<p style="color:var(--text-muted); font-size:0.9rem;">Switch to <strong>Command Center → Citizen Portal</strong> tab to submit a detailed report with voice, photo, and instant auto-triage.</p>`;
   } else if (action === 'track') {
     const tickets = appData.tickets.slice(0, 5);
-    area.innerHTML = `<h4 style="margin-bottom:0.75rem;">Recent Tickets</h4>` + tickets.map(t =>
+    area.innerHTML = navBar + `<h4 style="margin-bottom:0.75rem;">Recent Tickets</h4>` + tickets.map(t =>
       `<div style="padding:0.5rem; border-bottom:1px solid var(--card-border); font-size:0.85rem;"><strong>${t.id}</strong> — ${t.title} <span class="badge ${t.status==='Resolved'?'badge-resolved':t.status==='In Progress'?'badge-progress':'badge-open'}">${t.status}</span></div>`
     ).join('');
   } else if (action === 'van') {
     const vans = appData.nodes.garbageVans;
-    area.innerHTML = `<h4 style="margin-bottom:0.75rem;">🚛 Live Garbage Van ETA</h4>` + vans.map(v =>
+    area.innerHTML = navBar + `<h4 style="margin-bottom:0.75rem;">🚛 Live Garbage Van ETA</h4>` + vans.map(v =>
       `<div style="padding:0.5rem; border-bottom:1px solid var(--card-border); font-size:0.85rem;"><strong>${v.vehicleNumber}</strong> — ${v.driverName}<br/>📍 ${v.location} | Bin: ${v.binLoadPct}% | ETA: ~${Math.floor(Math.random()*12)+3} min</div>`
     ).join('');
   } else if (action === 'aqi') {
