@@ -257,7 +257,31 @@
     { "id": "P1", "title": "Solar Streetlight Expansion", "sector": "Giradkar Layout", "status": "In Progress", "pct": 60 }
   ],
   "ads": [
-    { "id": "A1", "sponsor": "Umred Fresh Mart", "offer": "10% off on all organic groceries!", "cta": "Call: 9999999999", "active": true }
+    { "id": "A1", "type": "poster", "sponsor": "Umred Fresh Mart", "title": "Fresh Organic Groceries", "offer": "10% off all items this week", "location": "Nagpur Road", "call": "9999999999", "whatsapp": "9999999999", "active": true },
+    { "id": "A2", "type": "video", "sponsor": "Umred Electronics", "title": "Smart Home Gadgets", "offer": "Up to 20% off on smart bulbs & switches", "location": "Balaji Town", "videoUrl": "", "call": "8888888888", "whatsapp": "8888888888", "active": true }
+  ],
+  "dailyAlerts": [
+    { "id": "D1", "priority": "Urgent", "title": "Power Maintenance", "message": "Today 11 AM–2 PM: Maintenance near Nagpur Road – power may be off", "timestamp": "2026-12-27T09:00:00Z" },
+    { "id": "D2", "priority": "Info", "title": "Water Supply", "message": "Balaji Town: Morning 6:30–8:00 AM | Evening 5:30–6:30 PM", "timestamp": "2026-12-27T06:00:00Z" },
+    { "id": "D3", "priority": "Office", "title": "Office Hours", "message": "Nagar Parishad open till 2:00 PM today due to Council Meeting", "timestamp": "2026-12-27T08:00:00Z" }
+  ],
+  "serviceTimings": {
+    "Nagpur Road / Bypass": { "water": "6:00 AM – 7:30 AM", "garbage": "7:00 AM" },
+    "Balaji Town": { "water": "6:30 AM – 8:00 AM, 5:30 PM – 6:30 PM", "garbage": "8:00 AM" },
+    "Giradkar Layout": { "water": "7:00 AM – 8:30 AM", "garbage": "9:00 AM" }
+  },
+  "helplines": [
+    { "name": "Nagar Parishad Office", "phone": "07115-255555" },
+    { "name": "MSEDCL Electricity Fault", "phone": "1912" },
+    { "name": "Water Supply", "phone": "07115-255556" },
+    { "name": "Police", "phone": "100" },
+    { "name": "Ambulance", "phone": "108" },
+    { "name": "Fire Brigade", "phone": "101" }
+  ],
+  "documentGuides": [
+    { "title": "Property Tax", "docs": ["Property ID", "Previous receipt", "Aadhaar"], "fee": "As per assessment", "counter": "Counter 2, 10 AM–2 PM" },
+    { "title": "Water Connection", "docs": ["Application form", "Proof of residence", "ID proof"], "fee": "₹500 + deposit", "counter": "Counter 3, 10 AM–2 PM" },
+    { "title": "Birth/Death Certificate", "docs": ["Hospital record", "Aadhaar of parents", "Affidavit"], "fee": "₹50", "counter": "Counter 1, 10 AM–2 PM" }
   ]
 }
 
