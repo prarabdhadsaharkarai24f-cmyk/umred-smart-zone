@@ -1,0 +1,158 @@
+/* Role-based Login & Access Control — static, zero-cost */
+const AUTH_KEY = 'umred_session';
+
+const ROLES = {
+  citizen: { label: 'Citizen', badge: '👤 Citizen', color: '#10b981' },
+  official: { label: 'Field Official', badge: '🔧 Field Official', color: '#38bdf8', username: 'official', pin: 'umred2026' },
+  commissioner: { label: 'Higher Official', badge: '🏛️ Commissioner', color: '#f59e0b', username: 'commissioner', pin: 'council2026' },
+  admin: { label: 'Main Developer', badge: '🛠️ Admin', color: '#a78bfa', username: 'admin', pin: 'dev@2026' }
+};
+
+const PERMISSIONS = {
+  citizen: ['citizen-portal'],
+  official: ['map-view', 'portal-view'],
+  commissioner: ['analytics-view', 'report-view', 'map-readonly'],
+  admin: ['map-view', 'portal-view', 'analytics-view', 'report-view', 'admin-tools', 'led-board', 'state-inspector', 'audit-log']
+};
+
+function getSession() { try { return JSON.parse(localStorage.getItem(AUTH_KEY)); } catch(e){ return null; } }
+function setSession(s) { localStorage.setItem(AUTH_KEY, JSON.stringify(s)); sessionStorage.setItem(AUTH_KEY, JSON.stringify(s)); }
+function clearSession() { localStorage.removeItem(AUTH_KEY); sessionStorage.removeItem(AUTH_KEY); }
+
+function hasPerm(perm) {
+  const s = getSession();
+  if (!s) return false;
+  return (PERMISSIONS[s.role] || []).includes(perm);
+}
+
+function auditLog(action, detail) {
+  const s = getSession();
+  const log = JSON.parse(localStorage.getItem('umred_audit_log') || '[]');
+  log.unshift({ when: new Date().toISOString(), who: s ? s.role : 'anonymous', action, detail });
+  if (log.length > 200) log.length = 200;
+  localStorage.setItem('umred_audit_log', JSON.stringify(log));
+}
+
+function doStaffLogin() {
+  const u = document.getElementById('login-username').value.trim();
+  const p = document.getElementById('login-pin').value;
+  if (!loginStaff(u, p)) {
+    const e = document.getElementById('login-error');
+    if (e) e.style.display = 'block';
+  } else {
+    const e = document.getElementById('login-error');
+    if (e) e.style.display = 'none';
+  }
+}
+function loginCitizen() {
+  setSession({ role: 'citizen', name: 'Citizen', at: new Date().toISOString() });
+  auditLog('login', 'Citizen (no password)');
+  applyRoleUI();
+}
+function loginStaff(username, pin) {
+  for (const [role, info] of Object.entries(ROLES)) {
+    if (info.username && info.username === username && info.pin === pin) {
+      setSession({ role, name: username, at: new Date().toISOString() });
+      auditLog('login', role);
+      applyRoleUI();
+      return true;
+    }
+  }
+  return false;
+}
+function logout() {
+  const s = getSession();
+  if (s) auditLog('logout', s.role);
+  clearSession();
+  applyRoleUI();
+}
+
+function applyRoleUI() {
+  const s = getSession();
+  const loginScreen = document.getElementById('login-screen');
+  const appShell = document.getElementById('app-shell');
+  if (!s) {
+    if (loginScreen) loginScreen.style.display = 'flex';
+    if (appShell) appShell.style.display = 'none';
+    return;
+  }
+  if (loginScreen) loginScreen.style.display = 'none';
+  if (appShell) appShell.style.display = 'block';
+
+  // Role badge + logout
+  const badge = document.getElementById('role-badge');
+  if (badge) {
+    const info = ROLES[s.role];
+    badge.textContent = info.badge;
+    badge.style.background = info.color;
+  }
+
+  // Mode handling: citizen role -> citizen mode only
+  const modeToggle = document.querySelector('.mode-toggle-pill');
+  if (modeToggle) modeToggle.style.display = s.role === 'citizen' ? 'none' : 'flex';
+
+  // Show/hide tabs by permission
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    const view = btn.getAttribute('data-view');
+    let allowed = false;
+    if (view === 'map') allowed = hasPerm('map-view') || hasPerm('map-readonly');
+    if (view === 'portal') allowed = hasPerm('portal-view') || hasPerm('citizen-portal');
+    if (view === 'analytics') allowed = hasPerm('analytics-view');
+    if (view === 'report') allowed = hasPerm('report-view');
+    btn.style.display = allowed ? '' : 'none';
+  });
+
+  // Admin-only controls
+  document.querySelectorAll('.admin-only').forEach(el => {
+    el.style.display = hasPerm('admin-tools') ? '' : 'none';
+  });
+  // Dev sim controls in map
+  document.querySelectorAll('.dev-sim').forEach(el => {
+    el.style.display = hasPerm('admin-tools') ? '' : 'none';
+  });
+  // Field official can see map but not sim buttons -> handled via classes
+
+  // Reset button
+  const resetBtn = document.querySelector('button[onclick="resetDemoData()"]');
+  if (resetBtn) resetBtn.style.display = hasPerm('admin-tools') ? '' : 'none';
+
+  // LED board button
+  document.querySelectorAll('.led-board-btn').forEach(el => {
+    el.style.display = hasPerm('led-board') || hasPerm('admin-tools') ? '' : 'none';
+  });
+
+  // Citizen mode for citizen role
+  if (s.role === 'citizen') {
+    setAppMode('citizen');
+  } else {
+    setAppMode('command');
+    // default first visible tab
+    const firstTab = document.querySelector('.tab-btn[style=""]') || document.querySelector('.tab-btn:not([style*="none"])');
+    if (firstTab) firstTab.click();
+  }
+}
+
+function renderDemoCreds() {
+  const box = document.getElementById('demo-creds');
+  if (!box) return;
+  box.innerHTML = `
+    <details style="margin-top:0.75rem;">
+      <summary style="cursor:pointer; font-size:0.8rem; color:var(--text-muted);">Demo Credentials</summary>
+      <div style="display:flex; flex-direction:column; gap:0.4rem; margin-top:0.5rem;">
+        <button class="btn btn-secondary btn-sm" onclick="fillCreds('official','umred2026')">Field Official</button>
+        <button class="btn btn-secondary btn-sm" onclick="fillCreds('commissioner','council2026')">Higher Official</button>
+        <button class="btn btn-secondary btn-sm" onclick="fillCreds('admin','dev@2026')">Main Developer</button>
+      </div>
+    </details>
+  `;
+}
+
+function fillCreds(u, p) {
+  document.getElementById('login-username').value = u;
+  document.getElementById('login-pin').value = p;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderDemoCreds();
+  applyRoleUI();
+});
