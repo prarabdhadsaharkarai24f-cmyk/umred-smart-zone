@@ -480,6 +480,59 @@ table.data-table th { background: rgba(15, 23, 42, 0.8); color: var(--text-muted
   }
 }
 
+/* Citizen action topbar (← Home / title / × close) shown in citizen-action-area */
+.citizen-action-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  margin: 0 0 0.75rem 0;
+  background: rgba(6, 11, 20, 0.88);
+  border: 1px solid rgba(229, 192, 123, 0.22);
+  border-radius: 12px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.citizen-action-topbar .citizen-action-title {
+  color: #F8FAFC;
+  font-weight: 700;
+  font-size: 0.95rem;
+  flex: 1;
+  text-align: center;
+}
+.citizen-back-btn,
+.citizen-close-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  background: transparent;
+  color: #E5C07B;
+  font-size: 0.95rem;
+  cursor: pointer;
+  padding: 8px 12px;
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.citizen-back-btn:hover,
+.citizen-close-btn:hover {
+  color: #F8FAFC;
+  background: rgba(255, 255, 255, 0.08);
+}
+.citizen-close-btn {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
 /* Citizen Utility Bar (Attention Needed + Bell) */
 .citizen-utility-bar {
   display: flex;

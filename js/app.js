@@ -363,7 +363,7 @@ function citizenQuickAction(action) {
     ).join('');
   } else if (action === 'aqi') {
     const a = appData.nodes.aqiBoard;
-    area.innerHTML = `<h4 style="margin-bottom:0.75rem;">🌬️ Area Air Quality</h4><div style="font-size:2rem; font-weight:700; color:var(--accent-amber);">${a.aqi}</div><div style="color:var(--text-muted);">${a.category} — ${a.location}</div><div style="font-size:0.85rem; margin-top:0.5rem;">PM2.5: ${a.pm25} µg/m³ | Temp: ${a.temperatureC}°C | Humidity: ${a.humidityPct}%</div>`;
+    area.innerHTML = navBar + `<h4 style="margin-bottom:0.75rem;">🌬️ Area Air Quality</h4><div style="font-size:2rem; font-weight:700; color:var(--accent-amber);">${a.aqi}</div><div style="color:var(--text-muted);">${a.category} — ${a.location}</div><div style="font-size:0.85rem; margin-top:0.5rem;">PM2.5: ${a.pm25} µg/m³ | Temp: ${a.temperatureC}°C | Humidity: ${a.humidityPct}%</div>`;
   }
   applyTranslations();
 }
@@ -454,6 +454,10 @@ function closeAllOverlays() {
   document.body.style.width = '';
   document.body.style.top = '';
   if (_scrollY) { window.scrollTo(0, _scrollY); _scrollY = 0; }
+}
+function scrollToCitizenHome() {
+  closeAllOverlays();
+  window.scrollTo(0, 0);
 }
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAllOverlays(); });
 // Track scroll when modal opens
