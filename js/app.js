@@ -384,15 +384,27 @@ document.addEventListener('DOMContentLoaded', async () => {
 })();
 
 // Centralized Overlay & Touch-Freeze Fixer
+let _scrollY = 0;
 function closeAllOverlays() {
   document.querySelectorAll('.modal-overlay, #story-overlay').forEach(el => {
     el.style.opacity = '0';
     el.style.pointerEvents = 'none';
-    setTimeout(() => el.remove(), 300);
+    el.style.visibility = 'hidden';
+    setTimeout(() => { el.remove(); }, 320);
   });
   document.body.classList.remove('modal-open');
   document.body.style.overflow = '';
   document.body.style.position = '';
   document.body.style.width = '';
+  document.body.style.top = '';
+  if (_scrollY) { window.scrollTo(0, _scrollY); _scrollY = 0; }
 }
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAllOverlays(); });
+// Track scroll when modal opens
+(function() {
+  const origAdd = document.body.classList.add.bind(document.body.classList);
+  const obs = new MutationObserver(() => {
+    if (document.body.classList.contains('modal-open')) { _scrollY = window.scrollY; }
+  });
+  obs.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+})();

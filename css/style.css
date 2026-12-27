@@ -117,7 +117,14 @@ nav.view-tabs::-webkit-scrollbar { display: none; }
   background: rgba(0,0,0,0.4); backdrop-filter: blur(4px);
   display: flex; align-items: flex-end; justify-content: center;
   z-index: 1000; padding: 0;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
 }
+.modal-overlay[aria-hidden="true"], .modal-overlay:not(.open) {
+  pointer-events: none;
+  visibility: hidden;
+}
+/* Touch-freeze guard: closed overlays never intercept touches */
+.modal-overlay.hidden { display: none !important; pointer-events: none !important; visibility: hidden !important; }
 @media (min-width: 768px) {
   .modal-overlay { align-items: center; padding: 1rem; }
   .modal-card { border-radius: var(--radius); max-width: 420px; }
