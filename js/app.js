@@ -60,10 +60,19 @@ function setAppMode(mode) {
 function renderCitizenMode() {
   const area = document.getElementById('citizen-action-area');
   if (!area) return;
+
+  // Ticker bar
+  const ticker = appData.notices.map(n => n.title).join(' | ');
+
   area.innerHTML = `
-    <div style="text-align:center; padding:2rem; color:var(--text-muted);">
-      <p style="font-size:1.1rem;" data-i18n="citizenSubtitle">Your neighborhood, now smarter.</p>
-      <p style="font-size:0.85rem; margin-top:0.5rem;">Tap a button above to get started.</p>
+    <div style="background:var(--card-bg); padding:0.5rem; margin-bottom:1rem; border:1px solid var(--accent-blue); color:var(--text-main); font-size:0.85rem; overflow:hidden;">
+      <div style="white-space:nowrap; animation:ticker 20s linear infinite;">📢 ${ticker}</div>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+      <div class="card"><h3>Nagar Parishad Notices</h3>${appData.notices.map(n => `<p style="font-size:0.85rem;"><strong>${n.tag}</strong>: ${n.title}</p>`).join('')}</div>
+      <div class="card"><h3>Upcoming Events</h3>${appData.events.map(e => `<p style="font-size:0.85rem;">${e.title} @ ${e.time}</p>`).join('')}</div>
+      <div class="card"><h3>Umred Projects</h3>${appData.projects.map(p => `<p style="font-size:0.85rem;">${p.title} (${p.pct}%)</p>`).join('')}</div>
+      <div class="card"><h3>Sponsored</h3>${appData.ads.map(a => `<p style="font-size:0.85rem;"><strong>${a.sponsor}</strong>: ${a.offer}</p>`).join('')}</div>
     </div>
   `;
   applyTranslations();

@@ -245,5 +245,19 @@
       "date": "2026-12-24T09:15:00Z",
       "notes": "Cold-mix asphalt patch applied successfully."
     }
+  ],
+  "notices": [
+    { "id": "N1", "date": "2026-12-27", "tag": "Water", "title": "Planned water supply maintenance in Balaji Town tomorrow.", "urgent": true },
+    { "id": "N2", "date": "2026-12-26", "tag": "General", "title": "Property tax payment deadline extended till Jan 31.", "urgent": false }
+  ],
+  "events": [
+    { "id": "E1", "date": "2026-12-30", "time": "10:00 AM", "venue": "Nagar Parishad Hall", "title": "Monthly Ward Sabha Meeting" }
+  ],
+  "projects": [
+    { "id": "P1", "title": "Solar Streetlight Expansion", "sector": "Giradkar Layout", "status": "In Progress", "pct": 60 }
+  ],
+  "ads": [
+    { "id": "A1", "sponsor": "Umred Fresh Mart", "offer": "10% off on all organic groceries!", "cta": "Call: 9999999999", "active": true }
   ]
 }
+
