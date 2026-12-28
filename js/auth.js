@@ -10,8 +10,8 @@ const ROLES = {
 
 const PERMISSIONS = {
   citizen: ['citizen-portal'],
-  official: ['map-view', 'portal-view'],
-  commissioner: ['analytics-view', 'report-view', 'map-readonly'],
+  official: ['map-view', 'portal-view', 'field-dashboard'],
+  commissioner: ['analytics-view', 'report-view', 'map-readonly', 'commissioner-dashboard'],
   admin: ['map-view', 'portal-view', 'analytics-view', 'report-view', 'admin-tools', 'led-board', 'state-inspector', 'audit-log']
 };
 
@@ -129,6 +129,8 @@ function applyRoleUI() {
     let allowed = false;
     if (view === 'map') allowed = hasPerm('map-view') || hasPerm('map-readonly');
     if (view === 'portal') allowed = hasPerm('portal-view') || hasPerm('citizen-portal');
+    if (view === 'field') allowed = hasPerm('field-dashboard');
+    if (view === 'commissioner') allowed = hasPerm('commissioner-dashboard');
     if (view === 'analytics') allowed = hasPerm('analytics-view');
     if (view === 'report') allowed = hasPerm('report-view');
     btn.style.display = allowed ? '' : 'none';

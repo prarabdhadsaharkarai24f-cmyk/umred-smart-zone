@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Umred Model Smart Zone | Command Center</title>
-  <link rel="stylesheet" href="css/style.css?v=home-close-fix12">
+  <link rel="stylesheet" href="css/style.css?v=officials-glass1">
 </head>
 <body>
   <div id="splash-screen" style="position:fixed;inset:0;z-index:99999;background:#050911;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:opacity 0.4s ease, transform 0.4s ease;">
@@ -216,6 +216,12 @@
     </button>
     <button class="tab-btn" data-view="portal">
       💬 <span data-i18n="tabPortal">Citizen Portal</span>
+    </button>
+    <button class="tab-btn" data-view="field" style="display:none;">
+      🛠️ <span data-i18n="tabField">Field Official Dashboard</span>
+    </button>
+    <button class="tab-btn" data-view="commissioner" style="display:none;">
+      🏛️ <span data-i18n="tabCommissioner">Commissioner Dashboard</span>
     </button>
     <button class="tab-btn" data-view="analytics">
       📊 <span data-i18n="tabAnalytics">Executive Analytics &amp; SLA</span>
@@ -566,6 +572,12 @@
         </div>
         <div id="printable-report-content" class="card"></div>
       </section>
+
+      <!-- View 5: Field Official Dashboard -->
+      <section id="field-view" class="view-section" style="display:none;"></section>
+
+      <!-- View 6: Commissioner Dashboard -->
+      <section id="commissioner-view" class="view-section" style="display:none;"></section>
     </div>
 
   </main>
@@ -606,12 +618,12 @@
 
   </div>
   <!-- Scripts -->
-  <script src="js/i18n.js?v=home-close-fix12"></script>
-  <script src="js/auth.js?v=home-close-fix12"></script>
-  <script src="js/app.js?v=home-close-fix12"></script>
-  <script src="js/map.js?v=home-close-fix12"></script>
-  <script src="js/portal.js?v=home-close-fix12"></script>
-  <script src="js/analytics.js?v=home-close-fix12"></script>
-  <script src="js/report.js?v=home-close-fix12"></script>
+  <script src="js/i18n.js?v=officials-glass1"></script>
+  <script src="js/auth.js?v=officials-glass1"></script>
+  <script src="js/app.js?v=officials-glass1"></script>
+  <script src="js/map.js?v=officials-glass1"></script>
+  <script src="js/portal.js?v=officials-glass1"></script>
+  <script src="js/analytics.js?v=officials-glass1"></script>
+  <script src="js/report.js?v=officials-glass1"></script>
 </body>
 </html>

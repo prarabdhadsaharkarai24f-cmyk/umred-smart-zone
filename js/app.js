@@ -384,12 +384,284 @@ function renderCurrentView(viewName) {
   if (viewName === 'portal') renderPortalView();
   if (viewName === 'analytics') renderAnalyticsView();
   if (viewName === 'report') renderReportView();
+  if (viewName === 'field') renderFieldOfficialView();
+  if (viewName === 'commissioner') renderCommissionerView();
 }
 function updateHeaderMetrics() {
   if (!appData) return;
   document.getElementById('header-health').textContent = `${appData.metrics.zoneHealthScore}%`;
   document.getElementById('header-faults').textContent = appData.metrics.activeFaults;
   document.getElementById('header-energy').textContent = `${appData.metrics.energySavedTodayKwh} kWh`;
+}
+
+/* ===== Field Official Dashboard ===== */
+
+function renderFieldOfficialView() {
+  if (!appData) return;
+  const section = document.getElementById('field-view');
+  if (!section) return;
+
+  const tickets = appData.tickets || [];
+  const today = new Date().toISOString().slice(0, 10);
+
+  const kpiAssigned = tickets.filter(t => t.status === 'In Progress').length;
+  const kpiInProgress = kpiAssigned;
+  const kpiSLADueSoon = tickets.filter(t => t.status === 'Open').length;
+  const kpiResolvedToday = tickets.filter(t => t.status === 'Resolved' && (t.resolvedDate || t.date).slice(0, 10) === today).length;
+
+  section.innerHTML = `
+    <div class="card-header no-print">
+      <h2 class="card-title" data-i18n="fieldDashboard">🛠️ Field Official Dashboard</h2>
+      <span style="font-size:0.8rem; color:var(--text-muted);">Assigned tickets &amp; field actions</span>
+    </div>
+
+    <!-- KPI Strip: 2x2 mobile, 4-across desktop -->
+    <div class="kpi-strip">
+      <div class="kpi-card kpi-assigned">
+        <kpi-value id="kpi-assigned">${kpiAssigned}</kpi-value>
+        <kpi-label data-i18n="kpiAssigned">Assigned</kpi-label>
+      </div>
+      <div class="kpi-card kpi-in-progress">
+        <kpi-value id="kpi-in-progress">${kpiInProgress}</kpi-value>
+        <kpi-label data-i18n="kpiInProgress">In Progress</kpi-label>
+      </div>
+      <div class="kpi-card kpi-sla-due">
+        <kpi-value id="kpi-sla-due">${kpiSLADueSoon}</kpi-value>
+        <kpi-label data-i18n="kpiSlaDue">SLA Due Soon</kpi-label>
+      </div>
+      <div class="kpi-card kpi-resolved">
+        <kpi-value id="kpi-resolved-today">${kpiResolvedToday}</kpi-value>
+        <kpi-label data-i18n="kpiResolvedToday">Resolved Today</kpi-label>
+      </div>
+    </div>
+
+    <!-- Filter Pills: scroll-snap on mobile -->
+    <div class="filter-pills">
+      <button class="filter-pill active" data-filter="all" data-i18n="filterAll">All</button>
+      <button class="filter-pill" data-filter="Open" data-i18n="filterPending">Pending</button>
+      <button class="filter-pill" data-filter="In Progress" data-i18n="filterInProgress">In Progress</button>
+      <button class="filter-pill" data-filter="Resolved" data-i18n="filterResolved">Resolved</button>
+    </div>
+
+    <div id="field-task-list"></div>
+  `;
+
+  fieldFilter = 'all';
+  renderFieldTaskCards(tickets);
+}
+
+let fieldFilter = 'all';
+
+function renderFieldTaskCards(tickets) {
+  const list = document.getElementById('field-task-list');
+  if (!list) return;
+
+  let filtered = tickets;
+  if (fieldFilter !== 'all') {
+    filtered = tickets.filter(t => t.status === fieldFilter);
+  }
+
+  if (!filtered.length) {
+    list.innerHTML = `<div class="glass-panel" style="padding:1rem;text-align:center;color:var(--text-muted);">No tickets match "${fieldFilter}".</div>`;
+    return;
+  }
+
+  list.innerHTML = filtered.map(t => {
+    const priorityColor = t.priority === 'Critical' ? '#FB7185' : t.priority === 'High' ? '#FBBF24' : '#2DD4BF';
+    const sectorTag = t.location || 'All Sectors';
+    const slaBadge = t.status === 'Open' ? 'SLA Due' : t.slaWindow || '—';
+
+    return `
+      <div class="task-card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+          <div>
+            <strong style="color:var(--text-main); font-size:0.95rem;">${t.id}</strong>
+            <span class="priority-badge" style="background:rgba(251,113,133,0.15); color:${priorityColor}; border:1px solid rgba(251,113,133,0.3);">${t.priority}</span>
+            <span class="sla-badge">${slaBadge}</span>
+            <span class="sector-tag">${sectorTag}</span>
+          </div>
+        </div>
+        <div style="margin:0.6rem 0;">
+          <div style="font-size:0.82rem; color:var(--text-main); line-height:1.4;">${t.title}</div>
+          <div style="font-size:0.72rem; color:var(--text-muted); margin-top:2px;">📍 ${t.location}</div>
+          <div style="font-size:0.72rem; color:var(--text-muted);">Reported by ${t.citizenName}</div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:0.5rem; margin-top:auto;">
+          <button class="action-btn btn-start" onclick="startFieldTask('${t.id}')">
+            ⚡ Start Work
+          </button>
+          <button class="action-btn btn-resolve" onclick="resolveFieldTask('${t.id}')">
+            ✅ Mark Resolved
+          </button>
+          <button class="action-btn btn-note" onclick="addFieldNote('${t.id}')">
+            📝 Add Field Note / Photo
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  document.querySelectorAll('.filter-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      fieldFilter = pill.getAttribute('data-filter');
+      renderFieldTaskCards(tickets);
+    });
+  });
+}
+
+function startFieldTask(ticketId) {
+  const t = appData.tickets.find(t => t.id === ticketId);
+  if (t && t.status === 'Open') {
+    t.status = 'In Progress';
+    saveData();
+    renderFieldOfficialView();
+  }
+}
+
+function resolveFieldTask(ticketId) {
+  const t = appData.tickets.find(t => t.id === ticketId);
+  if (t) {
+    t.status = 'Resolved';
+    t.resolvedDate = new Date().toISOString();
+    saveData();
+    renderFieldOfficialView();
+  }
+}
+
+function addFieldNote(ticketId) {
+  const t = appData.tickets.find(t => t.id === ticketId);
+  if (!t) return;
+
+  const div = document.createElement('div');
+  div.className = 'modal-overlay';
+  div.style.display = 'flex';
+  div.innerHTML = `
+    <div style="background:var(--glass-bg-strong); border:1px solid var(--glass-border); border-radius:var(--radius); max-width:420px; width:92%; padding:1.25rem; display:flex; flex-direction:column; gap:0.75rem;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="color:var(--text-main);">Add Field Note / Photo</strong>
+        <button onclick="closeAllOverlays()" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:1.2rem;">✕</button>
+      </div>
+      <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;">Ticket ${ticketId}</div>
+      <textarea id="field-note-text" class="form-input" rows="3" placeholder="Add a field note (work done, parts used, observations)..."></textarea>
+      <div style="display:flex; gap:0.5rem; margin-bottom:0.5rem;">
+        <input type="file" id="field-note-photo" accept="image/*" class="form-input" style="padding:0.4rem;">
+      </div>
+      <div style="display:flex; gap:0.5rem;">
+        <button class="btn btn-secondary" onclick="saveFieldNote('${ticketId}')" style="flex:1;">Save Note</button>
+        <button class="btn" onclick="closeAllOverlays()" style="flex:1;background:var(--glass-bg);border-color:var(--glass-border);color:var(--text-main);">Cancel</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(div);
+  document.body.classList.add('modal-open');
+}
+
+function saveFieldNote(ticketId) {
+  const text = document.getElementById('field-note-text')?.value.trim();
+  const photoInput = document.getElementById('field-note-photo')?.files?.[0];
+  if (!text) return;
+
+  const t = appData.tickets.find(t => t.id === ticketId);
+  if (t) {
+    if (!t.fieldNotes) t.fieldNotes = [];
+    t.fieldNotes.push({ text, at: new Date().toISOString(), photo: photoDataUrl || null });
+    saveData();
+  }
+  closeAllOverlays();
+  renderFieldOfficialView();
+}
+
+/* ===== Commissioner Dashboard ===== */
+
+function renderCommissionerView() {
+  if (!appData) return;
+  const section = document.getElementById('commissioner-view');
+  if (!section) return;
+
+  const tickets = appData.tickets || [];
+  const total = tickets.length;
+  const resolved = tickets.filter(t => t.status === 'Resolved').length;
+  const resolutionRate = total ? Math.round((resolved / total) * 100) : 100;
+  const open = tickets.filter(t => t.status !== 'Resolved').length;
+  const fieldStaff = 4;
+
+  // Department breakdown
+  const depts = ['Electrical', 'Water/Drainage', 'Sanitation', 'Roads & Civil'];
+
+  // SLA watch list (open/high-priority tickets)
+  const watchList = tickets.filter(t => t.status !== 'Resolved').slice(0, 6);
+
+  section.innerHTML = `
+    <div class="card-header no-print">
+      <h2 class="card-title" data-i18n="commissionerDashboard">🏛️ Commissioner Dashboard</h2>
+      <span style="font-size:0.8rem; color:var(--text-muted);">Executive oversight — Umred Pilot Zone</span>
+    </div>
+
+    <!-- Executive KPI Cards -->
+    <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:1rem; margin-bottom:1.5rem;">
+      <div class="exec-kpi-card kpi-total">
+        <div class="kpi-value">${total}</div>
+        <div class="kpi-label" data-i18n="kpiTotal">Total Tickets</div>
+      </div>
+      <div class="exec-kpi-card kpi-resolution">
+        <div class="kpi-value">${resolutionRate}%</div>
+        <div class="kpi-label" data-i18n="kpiResolution">Resolution Rate</div>
+      </div>
+      <div class="exec-kpi-card kpi-response">
+        <div class="kpi-value">~24h</div>
+        <div class="kpi-label" data-i18n="kpiAvgResponse">Avg Response Time</div>
+      </div>
+      <div class="exec-kpi-card kpi-staff">
+        <div class="kpi-value">${fieldStaff}</div>
+        <div class="kpi-label" data-i18n="kpiFieldStaff">Active Field Staff</div>
+      </div>
+    </div>
+
+    <!-- Dept Breakdown -->
+    <div style="display:flex; flex-direction:column; gap:0.75rem; margin-bottom:1.5rem;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="color:var(--text-main); font-size:1rem;" data-i18n="deptBreakdown">Department Breakdown</strong>
+        <span style="font-size:0.75rem; color:var(--text-muted);">SLA watch</span>
+      </div>
+      ${depts.map(dept => {
+        const deptTickets = tickets.filter(t => t.department === dept);
+        const deptResolved = deptTickets.filter(t => t.status === 'Resolved').length;
+        const pct = deptTickets.length ? Math.round((deptResolved / deptTickets.length) * 100) : 100;
+        return `
+          <div class="dept-card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+              <div class="dept-name">${dept} <span style="color:var(--text-muted); font-weight:500;">(${deptTickets.length})</span></div>
+              <span style="font-weight:700; color:var(--accent-blue);">${pct}%</span>
+            </div>
+            <div class="sla-bar"><div class="sla-bar-fill" style="width:${pct}%;"></div></div>
+            <div style="font-size:0.7rem; color:var(--text-muted); margin-top:0.25rem;">${pct === 100 ? 'All resolved' : deptResolved + ' resolved'}</div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+
+    <!-- SLA Watch List -->
+    <div class="sla-watch-list">
+      <strong style="color:var(--text-main); font-size:1rem;" data-i18n="slaWatchList">SLA Watch List — Escalations</strong>
+      ${watchList.length ? watchList.map(t => {
+        const prioClass = t.priority === 'Critical' ? 'critical' : t.priority === 'High' ? 'high' : t.priority === 'Medium' ? 'medium' : 'low';
+        return `
+          <div class="sla-watch-item ${prioClass}">
+            <div style="flex:1;">
+              <div class="item-title">${t.id}</div>
+              <div class="item-sla">${t.slaWindow || 'Standard'}</div>
+              <div class="item-status" style="color:var(--text-muted);">${t.status} • ${t.department}</div>
+            </div>
+            <div style="font-size:0.7rem; color:var(--text-muted); white-space:nowrap;">${t.location}</div>
+          </div>
+        `;
+      }).join('') : `<div class="glass-panel" style="padding:1rem; text-align:center; color:var(--text-muted);">No escalation items pending.</div>`}
+    </div>
+  `;
+
+  applyTranslations();
 }
 let kioskInterval = null;
 function toggleKioskMode() {

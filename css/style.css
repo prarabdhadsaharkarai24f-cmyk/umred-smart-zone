@@ -1,16 +1,24 @@
 /* Apple Liquid Glass Design System for Umred Model Smart Zone */
 
 :root {
-  --glass-bg: rgba(255, 255, 255, 0.08);
-  --glass-bg-strong: rgba(255, 255, 255, 0.14);
-  --glass-border: rgba(255, 255, 255, 0.18);
+  /* Midnight Obsidian / Champagne Gold / Civic Teal — Liquid Glass palette */
+  --obsidian: #050911;
+  --obsidian-faint: #070C14;
+  --champagne-gold: #E5C07B;
+  --champagne-gold-dim: #D9AE62;
+  --civic-teal: #2DD4BF;
+
+  --glass-bg: rgba(255, 255, 255, 0.045);
+  --glass-bg-strong: rgba(255, 255, 255, 0.10);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-border-strong: rgba(255, 255, 255, 0.14);
   --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
   --glass-blur: blur(22px) saturate(180%);
   --radius: 16px;
   --transition: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
 
-  --bg-color: #0b0f19;
-  --card-bg: rgba(30, 41, 59, 0.65);
+  --bg-color: var(--obsidian);
+  --card-bg: rgba(15, 23, 42, 0.6);
   --card-border: rgba(255, 255, 255, 0.12);
   --text-main: #f8fafc;
   --text-muted: #94a3b8;
@@ -28,7 +36,9 @@
 button,
 input[type="button"],
 input[type="submit"],
-input[type="reset"] {
+input[type="reset"],
+select,
+textarea {
   appearance: none;
   -webkit-appearance: none;
   border: none;
@@ -39,6 +49,10 @@ input[type="reset"] {
   touch-action: manipulation;
   box-sizing: border-box;
   outline: none;
+}
+textarea {
+  font-size: 16px; /* prevent iOS auto-zoom on textarea resize */
+  min-height: 44px;
 }
 
 body {
@@ -803,4 +817,145 @@ table.data-table th { background: rgba(15, 23, 42, 0.8); color: var(--text-muted
   .title-light-beam::after { animation: none; left: 0; width: 100%; }
   .header-row-title::before { animation: none; opacity: 0; }
 }
+
+/* ===== Field Official & Commissioner Dashboard Polish ===== */
+
+/* ===== Field Official: KPI Strip 2x2 Grid (mobile) / 4-across desktop ===== */
+.kpi-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 1rem 0; }
+@media (min-width: 640px) { .kpi-strip { grid-template-columns: repeat(4, 1fr); } }
+
+.kpi-card {
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  text-align: center;
+  transition: var(--transition);
+  min-height: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.kpi-card:hover { border-color: rgba(229, 192, 123, 0.38); }
+.kpi-card kpi-value { font-size: 1.75rem; font-weight: 700; color: var(--text-main); }
+kpi-value { font-variant-numeric: tabular-nums; }
+.kpi-card kpi-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 0.25rem; }
+kpi-label { font-variant-numeric: tabular-nums; }
+.kpi-card.kpi-assigned { border-left: 3px solid var(--accent-blue); }
+.kpi-card.kpi-in-progress { border-left: 3px solid var(--accent-emerald); }
+.kpi-card.kpi-sla-due { border-left: 3px solid var(--accent-amber); }
+.kpi-card.kpi-resolved { border-left: 3px solid var(--accent-rose); }
+
+/* ===== Field Official: Filter Pills with scroll-snap ===== */
+.filter-pills { display: flex; gap: 0.5rem; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding-bottom: 0.5rem; margin-bottom: 1rem; }
+.filter-pills::-webkit-scrollbar { display: none; }
+.filter-pill {
+  flex: 0 0 auto; background: var(--glass-bg); backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-border);
+  border-radius: 20px; padding: 0.5rem 0.9rem; font-size: 0.825rem;
+  font-weight: 500; color: var(--text-muted); cursor: pointer;
+  white-space: nowrap; min-height: 44px; display: flex; align-items: center; gap: 0.3rem;
+  scroll-snap: start; transition: var(--transition);
+}
+.filter-pill:hover { color: var(--text-main); }
+.filter-pill.active {
+  background: var(--glass-bg-strong); color: var(--accent-blue); border-color: var(--glass-border);
+  font-weight: 600;
+}
+
+/* ===== Field Official: Task Cards ===== */
+.task-card {
+  background: var(--card-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+  transition: var(--transition);
+}
+.task-card:hover { border-color: rgba(229, 192, 123, 0.38); }
+.task-card .priority-badge,
+.task-card .sla-badge {
+  display: inline-flex; align-items: center; padding: 0.25rem 0.5rem;
+  border-radius: 6px; font-size: 0.68rem; font-weight: 600; text-transform: uppercase;
+  margin-left: 0.5rem;
+}
+.task-card .priority-badge { background: rgba(251, 113, 133, 0.15); color: var(--accent-rose); }
+.task-card .sla-badge { background: rgba(56, 189, 248, 0.15); color: var(--accent-blue); }
+.task-card .sector-tag {
+  font-size: 0.7rem; color: var(--civic-teal); text-transform: uppercase; letter-spacing: 0.03em;
+  background: rgba(45, 212, 191, 0.12); border: 1px solid rgba(45, 212, 191, 0.3);
+  padding: 0.15rem 0.4rem; border-radius: 4px; margin-left: 0.5rem;
+}
+.task-card .action-btn {
+  width: 100%; margin-top: 0.5rem; padding: 0.5rem; min-height: 40px;
+  border-radius: 10px; font-weight: 600; font-size: 0.85rem; cursor: pointer;
+  border: 1px solid var(--glass-border); backdrop-filter: var(--glass-blur);
+  transition: var(--transition);
+}
+.task-card .action-btn:not(.btn-secondary):hover { background: var(--glass-bg-strong); }
+.task-card .action-btn.btn-start { background: linear-gradient(135deg, var(--civic-teal), var(--champagne-gold)); color: #070C14; }
+.task-card .action-btn.btn-resolve { background: var(--accent-emerald); color: #0f172a; }
+.task-card .action-btn.btn-note { background: var(--glass-bg); color: var(--text-main); }
+
+/* ===== Commissioner: Executive KPI Cards ===== */
+.exec-kpi-card {
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  text-align: center;
+  transition: var(--transition);
+  margin-bottom: 0.75rem;
+  border-left: 4px solid var(--champagne-gold);
+}
+.exec-kpi-card:hover { border-color: var(--civic-teal); }
+.exec-kpi-card .kpi-value { font-size: 2rem; font-weight: 800; color: var(--text-main); }
+.exec-kpi-card .kpi-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 0.25rem; }
+.exec-kpi-card.kpi-total { border-left-color: var(--civic-teal); }
+.exec-kpi-card.kpi-resolution { border-left-color: var(--accent-amber); }
+.exec-kpi-card.kpi-response { border-left-color: var(--accent-blue); }
+.exec-kpi-card.kpi-staff { border-left-color: var(--accent-rose); }
+
+/* ===== Commissioner: Department Breakdown Cards ===== */
+.dept-card {
+  background: var(--card-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+}
+.dept-card .dept-name { font-weight: 600; color: var(--text-main); margin-bottom: 0.5rem; }
+.dept-card .dept-stats { font-size: 0.85rem; color: var(--text-muted); }
+.dept-card .sla-bar { height: 6px; background: var(--glass-border); border-radius: 3px; overflow: hidden; margin-top: 0.5rem; }
+.dept-card .sla-bar-fill { height: 100%; background: linear-gradient(90deg, var(--civic-teal), var(--champagne-gold)); transition: width 0.5s; }
+
+/* ===== Commissioner: SLA Watch List ===== */
+.sla-watch-list { margin-top: 1rem; }
+.sla-watch-item {
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+  display: flex; justify-content: space-between; align-items: center;
+  transition: var(--transition);
+}
+.sla-watch-item:hover { border-color: rgba(229, 192, 123, 0.38); }
+.sla-watch-item.critical { border-left: 4px solid var(--accent-rose); }
+.sla-watch-item.high { border-left: 4px solid var(--accent-amber); }
+.sla-watch-item.medium { border-left: 4px solid var(--accent-blue); }
+.sla-watch-item.low { border-left: 4px solid var(--accent-emerald); }
+.sla-watch-item .item-title { font-weight: 600; color: var(--text-main); }
+.sla-watch-item .item-sla { font-size: 0.75rem; color: var(--civic-teal); text-transform: uppercase; }
+.sla-watch-item .item-status { font-size: 0.7rem; color: var(--text-muted); }
 
