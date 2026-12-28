@@ -6,10 +6,17 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Umred Model Smart Zone | Command Center</title>
-  <link rel="stylesheet" href="css/style.css?v=officials-glass1">
+  <link rel="stylesheet" href="css/style.css?v=bento-glass2027">
 </head>
 <body>
-  <div id="splash-screen" style="position:fixed;inset:0;z-index:99999;background:#050911;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:opacity 0.4s ease, transform 0.4s ease;">
+  <!-- Cosmic Aurora Backdrop -->
+  <div class="aurora-backdrop" aria-hidden="true">
+    <div class="aurora-pool p1"></div>
+    <div class="aurora-pool p2"></div>
+    <div class="aurora-pool p3"></div>
+    <div class="aurora-pool p4"></div>
+  </div>
+  <div id="splash-screen" style="position:fixed;inset:0;z-index:99999;background:#070812;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:opacity 0.4s ease, transform 0.4s ease;">
     <div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 30% 30%,rgba(229,192,123,0.14) 0%,transparent 50%),radial-gradient(circle at 70% 70%,rgba(45,212,191,0.14) 0%,transparent 50%);"></div>
     <div style="position:relative;text-align:center;animation:splashIn 0.6s ease;">
       <div style="width:88px;height:88px;margin:0 auto 1rem;border-radius:50%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);display:flex;align-items:center;justify-content:center;box-shadow:0 0 32px rgba(45,212,191,0.35);animation:pulseRing 1.6s ease-out infinite;">
@@ -92,6 +99,121 @@
   </div>
 
   <div id="app-shell" style="display:none;">
+  <!-- Cosmic Aurora Backdrop (inside app) -->
+  <div class="aurora-backdrop" aria-hidden="true">
+    <div class="aurora-pool p1"></div>
+    <div class="aurora-pool p2"></div>
+    <div class="aurora-pool p3"></div>
+    <div class="aurora-pool p4"></div>
+  </div>
+
+  <!-- Desktop Sidebar -->
+  <aside class="sidebar" id="desktop-sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-logo">US</div>
+      <div>
+        <div class="sidebar-brand-text">Umred Smart</div>
+        <div class="sidebar-brand-sub">Command Center</div>
+      </div>
+      <span class="sidebar-pill">PILOT 1 KM²</span>
+    </div>
+    <div class="sidebar-search">
+      <span>🔍</span>
+      <span>Search...</span>
+      <kbd>⌘K</kbd>
+    </div>
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <div class="nav-section-label">Overview</div>
+      <a class="nav-item active" data-view="map" onclick="switchView('map')"><span class="nav-icon">🏠</span> Home / Live Dashboard</a>
+      <a class="nav-item" data-view="map" onclick="switchView('map')"><span class="nav-icon">🗺️</span> Zone Map</a>
+      <a class="nav-item" data-view="analytics" onclick="switchView('analytics')"><span class="nav-icon">⚡</span> Energy &amp; Budget</a>
+      <a class="nav-item" data-view="analytics" onclick="switchView('analytics')"><span class="nav-icon">🛠️</span> Smart Assets</a>
+
+      <div class="nav-divider"></div>
+      <div class="nav-section-label">Operations</div>
+      <a class="nav-item" data-view="portal" onclick="switchView('portal')"><span class="nav-icon">🎫</span> Tickets &amp; Issues <span class="nav-badge" id="ticket-badge">2</span></a>
+      <a class="nav-item" onclick="openNotifDrawer()"><span class="nav-icon">🔔</span> Important Notices</a>
+      <a class="nav-item" onclick="citizenQuickAction('report')"><span class="nav-icon">📝</span> Report Issue</a>
+      <a class="nav-item" onclick="citizenQuickAction('track')"><span class="nav-icon">🔍</span> Track Ticket</a>
+      <a class="nav-item" onclick="citizenQuickAction('van')"><span class="nav-icon">🚛</span> Live Van ETA</a>
+      <a class="nav-item" onclick="citizenQuickAction('aqi')"><span class="nav-icon">🌬️</span> Area AQI</a>
+
+      <div class="nav-divider"></div>
+      <div class="nav-section-label">Account</div>
+      <a class="nav-item" onclick="logout()"><span class="nav-icon">🚪</span> Role / Logout</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="creator-card">
+        <div class="creator-avatar">PS</div>
+        <div>
+          <div class="creator-name">Prarabdha Saharkar</div>
+          <div class="creator-sub">Umred · Creator</div>
+        </div>
+        <span class="creator-role-pill" id="sidebar-role-pill">Field</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Mobile Header -->
+  <header class="mobile-header no-print">
+    <button class="hamburger-btn" onclick="toggleDrawer()">☰</button>
+    <div>
+      <div class="mobile-brand">Umred Smart</div>
+      <div class="mobile-brand-sub">Command Center</div>
+    </div>
+    <div class="mobile-actions">
+      <div class="lang-toggle-mobile">
+        <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+        <button class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">HI</button>
+        <button class="lang-btn" data-lang="mr" onclick="setLanguage('mr')">MR</button>
+      </div>
+      <button class="icon-btn" onclick="ringBell()" aria-label="Notifications">🔔</button>
+    </div>
+  </header>
+
+  <!-- Mobile Slide-Out Drawer -->
+  <div class="drawer-overlay" id="drawer-overlay" onclick="toggleDrawer()"></div>
+  <aside class="drawer" id="mobile-drawer">
+    <div class="sidebar-brand">
+      <div class="sidebar-logo">US</div>
+      <div>
+        <div class="sidebar-brand-text">Umred Smart</div>
+        <div class="sidebar-brand-sub">Command Center</div>
+      </div>
+      <span class="sidebar-pill">PILOT 1 KM²</span>
+    </div>
+    <nav class="sidebar-nav" id="drawer-nav">
+      <div class="nav-section-label">Overview</div>
+      <a class="nav-item active" data-view="map" onclick="switchView('map');toggleDrawer();"><span class="nav-icon">🏠</span> Home / Live Dashboard</a>
+      <a class="nav-item" data-view="map" onclick="switchView('map');toggleDrawer();"><span class="nav-icon">🗺️</span> Zone Map</a>
+      <a class="nav-item" data-view="analytics" onclick="switchView('analytics');toggleDrawer();"><span class="nav-icon">⚡</span> Energy &amp; Budget</a>
+      <a class="nav-item" data-view="analytics" onclick="switchView('analytics');toggleDrawer();"><span class="nav-icon">🛠️</span> Smart Assets</a>
+      <div class="nav-divider"></div>
+      <div class="nav-section-label">Operations</div>
+      <a class="nav-item" data-view="portal" onclick="switchView('portal');toggleDrawer();"><span class="nav-icon">🎫</span> Tickets &amp; Issues</a>
+      <a class="nav-item" onclick="openNotifDrawer();toggleDrawer();"><span class="nav-icon">🔔</span> Important Notices</a>
+      <a class="nav-item" onclick="citizenQuickAction('report');toggleDrawer();"><span class="nav-icon">📝</span> Report Issue</a>
+      <a class="nav-item" onclick="citizenQuickAction('track');toggleDrawer();"><span class="nav-icon">🔍</span> Track Ticket</a>
+      <a class="nav-item" onclick="citizenQuickAction('van');toggleDrawer();"><span class="nav-icon">🚛</span> Live Van ETA</a>
+      <a class="nav-item" onclick="citizenQuickAction('aqi');toggleDrawer();"><span class="nav-icon">🌬️</span> Area AQI</a>
+      <div class="nav-divider"></div>
+      <div class="nav-section-label">Account</div>
+      <a class="nav-item" onclick="logout();toggleDrawer();"><span class="nav-icon">🚪</span> Role / Logout</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="creator-card">
+        <div class="creator-avatar">PS</div>
+        <div>
+          <div class="creator-name">Prarabdha Saharkar</div>
+          <div class="creator-sub">Umred · Creator</div>
+        </div>
+      </div>
+      <div class="creator-credit">Designed &amp; Built by <strong>Prarabdha Saharkar</strong> <span class="umred-tag">The Boy from Umred</span></div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content" id="main-content">
   <!-- App Header -->
   <header class="app-header no-print">
     <div class="header-heritage-bg" aria-hidden="true">
@@ -617,13 +739,32 @@
   </div>
 
   </div>
+  <!-- Mobile Bottom Nav -->
+  <nav class="bottom-nav no-print" id="bottom-nav">
+    <div class="bottom-nav-item active" data-view="map" onclick="switchView('map')">
+      <span class="bn-icon">🏠</span><span>Home</span>
+    </div>
+    <div class="bottom-nav-item" data-view="map" onclick="switchView('map')">
+      <span class="bn-icon">🗺️</span><span>Map</span>
+    </div>
+    <div class="bottom-nav-item" data-view="portal" onclick="switchView('portal')">
+      <span class="bn-icon">🎫</span><span>Tickets</span>
+    </div>
+    <div class="bottom-nav-item" data-view="report" onclick="switchView('report')">
+      <span class="bn-icon">🖨️</span><span>Report</span>
+    </div>
+    <div class="bottom-nav-item" onclick="openNotifDrawer()">
+      <span class="bn-icon">🔔</span><span>Alerts</span>
+    </div>
+  </nav>
+
   <!-- Scripts -->
-  <script src="js/i18n.js?v=officials-glass1"></script>
-  <script src="js/auth.js?v=officials-glass1"></script>
-  <script src="js/app.js?v=officials-glass1"></script>
-  <script src="js/map.js?v=officials-glass1"></script>
-  <script src="js/portal.js?v=officials-glass1"></script>
-  <script src="js/analytics.js?v=officials-glass1"></script>
-  <script src="js/report.js?v=officials-glass1"></script>
+  <script src="js/i18n.js?v=bento-glass2027"></script>
+  <script src="js/auth.js?v=bento-glass2027"></script>
+  <script src="js/app.js?v=bento-glass2027"></script>
+  <script src="js/map.js?v=bento-glass2027"></script>
+  <script src="js/portal.js?v=bento-glass2027"></script>
+  <script src="js/analytics.js?v=bento-glass2027"></script>
+  <script src="js/report.js?v=bento-glass2027"></script>
 </body>
 </html>
