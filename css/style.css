@@ -924,6 +924,48 @@ input, select, textarea { font-size: 16px; }
   font-weight: 700;
 }
 
+/* ---------- Citizen Quick Action Tiles ---------- */
+.citizen-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin: 1rem 0 1.5rem;
+}
+@media (min-width: 1024px) {
+  .citizen-grid { grid-template-columns: repeat(4, 1fr); }
+}
+.citizen-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.25rem 0.75rem;
+  min-height: 96px;
+  cursor: pointer;
+  background: var(--glass-bg);
+  border: var(--glass-border);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-highlight);
+  border-radius: var(--radius);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+.citizen-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), 0 22px 46px rgba(0,0,0,0.42);
+}
+.citizen-icon { font-size: 1.6rem; line-height: 1; }
+.citizen-label { text-align: center; line-height: 1.2; }
+.citizen-hero { text-align: center; margin-bottom: 0.5rem; }
+.citizen-hero h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.25rem; }
+.citizen-hero p { font-size: 0.85rem; color: var(--text-secondary); }
+
 /* ---------- Responsive tweaks ---------- */
 @media (max-width: 430px) {
   .bento-grid.cols-4 { grid-template-columns: 1fr; }

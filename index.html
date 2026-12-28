@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Umred Model Smart Zone | Command Center</title>
-  <link rel="stylesheet" href="css/style.css?v=bento-glass2027">
+  <link rel="stylesheet" href="css/style.css?v=bento-fix2">
 </head>
 <body>
   <!-- Cosmic Aurora Backdrop -->
@@ -288,35 +288,24 @@
       </svg>
       <div class="heritage-border-art"></div>
     </div>
-    <div class="header-row-utility" style="position:relative; z-index:2;">
-      <div class="header-utility-left" style="justify-content:center;">
-        <div class="lang-toggle">
-          <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
-          <button class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">HI</button>
-          <button class="lang-btn" data-lang="mr" onclick="setLanguage('mr')">MR</button>
-        </div>
-        <button class="btn btn-sm kiosk-btn" onclick="toggleKioskMode()" title="Present / Kiosk Mode">
-          📽️ <span data-i18n="kioskBtn">Present</span>
-        </button>
-      </div>
-    </div>
+    <!-- EN | HI | MR now lives only in the mobile header / sidebar (no duplicate here) -->
     <div class="header-row-title" style="position:relative; z-index:2;">
       <h1 data-i18n="title" class="header-hero-title title-entrance">Umred Model Smart Zone</h1>
       <span class="title-light-beam" aria-hidden="true"></span>
       <p data-i18n="subtitle" class="header-hero-sub">Nagpur Road / Bypass &amp; Balaji Town Municipal Command Center</p>
     </div>
-    <div class="header-metrics-strip" style="position:relative; z-index:2;">
-      <span class="metric-item">Health: <strong id="header-health" style="color:#34D399;">94.2%</strong></span>
-      <span class="metric-divider"></span>
-      <span class="metric-item">Faults: <strong id="header-faults" style="color:#FB7185;">3</strong></span>
-      <span class="metric-divider"></span>
-      <span class="metric-item">Saved: <strong id="header-energy" style="color:#38BDF8;">412.5 kWh</strong></span>
+    <div class="header-metrics-strip" style="position:relative; z-index:2; display:inline-flex; align-items:center; gap:10px; padding:6px 16px; border-radius:999px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); font-variant-numeric:tabular-nums;">
+      <span class="metric-item" style="display:inline-flex; align-items:center; gap:4px; font-variant-numeric:tabular-nums;">Health: <strong id="header-health" style="color:#34D399;">94.2%</strong></span>
+      <span class="metric-divider" style="opacity:0.4;">·</span>
+      <span class="metric-item" style="display:inline-flex; align-items:center; gap:4px; font-variant-numeric:tabular-nums;">Faults: <strong id="header-faults" style="color:#FB7185;">3</strong></span>
+      <span class="metric-divider" style="opacity:0.4;">·</span>
+      <span class="metric-item" style="display:inline-flex; align-items:center; gap:4px; font-variant-numeric:tabular-nums;">Saved: <strong id="header-energy" style="color:#38BDF8;">412.5 kWh</strong></span>
     </div>
     <div class="header-row-utility" style="position:relative; z-index:2; margin-top:14px;">
-      <div class="header-badges-row" style="margin-top:0; margin-bottom:12px;">
-        <span class="brand-badge">PILOT 1 KM²</span>
-        <div id="role-badge" class="role-badge"></div>
-        <button class="btn btn-secondary btn-sm" onclick="logout()">Switch / Logout</button>
+      <div class="header-badges-row" style="margin-top:0; margin-bottom:12px; display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-items:center;">
+        <span class="brand-badge" style="display:inline-flex; align-items:center; gap:6px; padding:6px 14px; border-radius:999px; width:auto;">PILOT 1 KM²</span>
+        <div id="role-badge" class="role-badge" style="display:inline-flex; align-items:center; gap:6px; padding:6px 14px; border-radius:999px; width:auto; min-height:auto;"></div>
+        <button class="btn btn-secondary btn-sm" onclick="logout()" style="display:inline-flex; align-items:center; gap:6px; padding:6px 14px; border-radius:999px; min-height:auto; width:auto;">Switch / Logout</button>
       </div>
     </div>
     <div class="header-row-controls" style="position:relative; z-index:2; display:none;">
@@ -759,12 +748,12 @@
   </nav>
 
   <!-- Scripts -->
-  <script src="js/i18n.js?v=bento-glass2027"></script>
-  <script src="js/auth.js?v=bento-glass2027"></script>
-  <script src="js/app.js?v=bento-glass2027"></script>
-  <script src="js/map.js?v=bento-glass2027"></script>
-  <script src="js/portal.js?v=bento-glass2027"></script>
-  <script src="js/analytics.js?v=bento-glass2027"></script>
-  <script src="js/report.js?v=bento-glass2027"></script>
+  <script src="js/i18n.js?v=bento-fix2"></script>
+  <script src="js/auth.js?v=bento-fix2"></script>
+  <script src="js/app.js?v=bento-fix2"></script>
+  <script src="js/map.js?v=bento-fix2"></script>
+  <script src="js/portal.js?v=bento-fix2"></script>
+  <script src="js/analytics.js?v=bento-fix2"></script>
+  <script src="js/report.js?v=bento-fix2"></script>
 </body>
 </html>
