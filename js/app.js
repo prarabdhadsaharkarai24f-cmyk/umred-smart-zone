@@ -91,8 +91,7 @@ function renderCitizenMode() {
           </button>
         </div>
       </div>
-      <div style="font-size:1.55rem; font-weight:800; color:#F8FAFC; letter-spacing:-0.02em;">Umred Model Smart Zone</div>
-      <div style="font-size:0.8rem; color:rgba(248,250,252,0.7);">Nagpur Road / Bypass &amp; Balaji Town</div>
+      <div style="font-size:0.75rem; color:rgba(248,250,252,0.6); font-weight:600; letter-spacing:0.04em; text-transform:uppercase;">Umred Model Smart Zone • Live Command</div>
     </div>
 
     <div style="display:flex; gap:8px; overflow-x:auto; padding:0 0.5rem; margin-bottom:0.75rem; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;">
