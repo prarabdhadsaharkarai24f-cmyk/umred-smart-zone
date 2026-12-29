@@ -361,7 +361,10 @@ function openLedBoardModal() {
   }
 }
 function closeLedModal(e) {
-  if (e && e.target && e.target.id !== 'led-modal') return;
+  if (e) {
+    // Ignore clicks inside the modal card; only close on backdrop tap
+    if (e.target && e.target.id !== 'led-modal') return;
+  }
   const modal = document.getElementById('led-modal');
   if (modal) modal.style.display = 'none';
 }

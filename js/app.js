@@ -65,6 +65,10 @@ function getTownPulse() {
 function renderCitizenMode() {
   const area = document.getElementById('citizen-action-area');
   if (!area) return;
+  if (!appData) {
+    area.innerHTML = `<div class="glass-panel" style="padding:1rem;text-align:center;color:rgba(248,250,252,0.7);">Loading Umred Smart Grid…</div>`;
+    return;
+  }
   const alerts = appData.dailyAlerts || [];
   const unread = alerts.length;
   const sector = localStorage.getItem('umred_sector') || 'Balaji Town';
@@ -166,11 +170,6 @@ function renderCitizenMode() {
   `;
   renderBeforeAfter('ba-citizen');
   applyTranslations();
-  document.querySelectorAll('.luxury-tile').forEach(btn => {
-    btn.addEventListener('touchstart', () => btn.style.transform = 'scale(0.97)', {passive:true});
-    btn.addEventListener('touchend', () => btn.style.transform = '', {passive:true});
-    btn.addEventListener('touchcancel', () => btn.style.transform = '', {passive:true});
-  });
 }
 function renderBeforeAfter(id) {
   const el = document.getElementById(id);
@@ -713,12 +712,22 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 // Centralized Overlay & Touch-Freeze Fixer
 let _scrollY = 0;
+// Static modals defined in index.html must never be removed from the DOM.
+// Only dynamically-created overlays are eligible for removal.
+const STATIC_MODAL_IDS = new Set(['led-modal', 'ticket-confirm-modal']);
+
 function closeAllOverlays() {
   document.querySelectorAll('.modal-overlay, #story-overlay').forEach(el => {
+    // Hide immediately
     el.style.opacity = '0';
     el.style.pointerEvents = 'none';
     el.style.visibility = 'hidden';
-    setTimeout(() => { el.remove(); }, 320);
+    // Restore display for static modals so they can be reopened later
+    if (STATIC_MODAL_IDS.has(el.id)) {
+      el.style.display = 'none';
+    } else {
+      setTimeout(() => { el.remove(); }, 320);
+    }
   });
   document.body.classList.remove('modal-open');
   document.body.style.overflow = '';

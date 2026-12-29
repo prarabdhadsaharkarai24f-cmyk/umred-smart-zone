@@ -75,21 +75,114 @@ function collapseStaffLogin() {
   if (btn) btn.textContent = 'Sign In (Staff / Officials)';
 }
 function loginCitizen() {
+  playLoginTransition();
   setSession({ role: 'citizen', name: 'Citizen', at: new Date().toISOString() });
   auditLog('login', 'Citizen (no password)');
-  applyRoleUI();
+  setTimeout(() => applyRoleUI(), 1400);
 }
+
 function loginStaff(username, pin) {
   for (const [role, info] of Object.entries(ROLES)) {
     if (info.username && info.username === username && info.pin === pin) {
+      playLoginTransition();
       setSession({ role, name: username, at: new Date().toISOString() });
       auditLog('login', role);
-      applyRoleUI();
+      setTimeout(() => applyRoleUI(), 1400);
       return true;
     }
   }
   return false;
 }
+
+function playLoginTransition() {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const anims = [
+    () => sceneFortGateway(),
+    () => sceneHoloCity(),
+    () => sceneSanctuary(),
+    () => scenePortalWave(),
+    () => sceneConstellation(),
+    () => sceneShutter()
+  ];
+  // Pick a different animation than last
+  let idx = Math.floor(Math.random() * anims.length);
+  const last = parseInt(localStorage.getItem('lastLoginAnimIndex') || '-1', 10);
+  if (idx === last) idx = (idx + 1) % anims.length;
+  localStorage.setItem('lastLoginAnimIndex', String(idx));
+
+  const overlay = document.createElement('div');
+  overlay.className = 'login-transition';
+  overlay.id = 'login-transition';
+  const scene = document.createElement('div');
+  scene.className = 'scene';
+  overlay.appendChild(scene);
+  document.body.appendChild(overlay);
+
+  requestAnimationFrame(() => overlay.classList.add('active'));
+
+  if (reduce) {
+    scene.style.opacity = 0;
+    setTimeout(() => overlay.remove(), 600);
+    return;
+  }
+
+  anims[idx](scene);
+
+  setTimeout(() => {
+    overlay.classList.remove('active');
+    setTimeout(() => overlay.remove(), 600);
+  }, 1400);
+}
+
+function sceneFortGateway() {
+  const scene = document.querySelector('.login-transition .scene');
+  if (!scene) return;
+  scene.innerHTML = `<div class="fort-gateway"><div class="fort-sky"></div><div class="fort-arches"><div class="fort-arch open"><div class="fort-light glow"></div></div><div class="fort-arch open"><div class="fort-light glow"></div></div><div class="fort-arch open"><div class="fort-light glow"></div></div></div><div class="fort-dust"></div></div>`;
+}
+
+function sceneHoloCity() {
+  const scene = document.querySelector('.login-transition .scene');
+  if (!scene) return;
+  scene.innerHTML = `<div class="holo-grid"><div class="holo-canvas"><div class="holo-layer"></div><div class="holo-layer"></div><div class="holo-layer"></div><div class="holo-beacon"></div></div></div>`;
+}
+
+function sceneSanctuary() {
+  const scene = document.querySelector('.login-transition .scene');
+  if (!scene) return;
+  scene.innerHTML = `<div class="sanctuary-scene"><div class="sanctuary-sun"></div><div class="sanctuary-layers"><div class="sanctuary-layer"></div><div class="sanctuary-layer"></div><div class="sanctuary-layer"></div></div><div class="sanctuary-firefly" style="top:60%;left:30%;animation:firefly-dance 2s ease-in-out infinite;"></div><div class="sanctuary-firefly" style="top:45%;left:65%;animation:firefly-dance 2.4s ease-in-out 0.3s infinite;"></div></div>`;
+}
+
+function scenePortalWave() {
+  const scene = document.querySelector('.login-transition .scene');
+  if (!scene) return;
+  scene.innerHTML = `<div class="portal-wave-scene"><div class="portal-ripple"></div><div class="portal-ripple"></div><div class="portal-ripple"></div><div class="portal-sweep"></div></div>`;
+}
+
+function sceneConstellation() {
+  const scene = document.querySelector('.login-transition .scene');
+  if (!scene) return;
+  let html = '<div class="constellation-scene">';
+  const nodes = [
+    {top: '30%', left: '20%'}, {top: '50%', left: '40%'}, {top: '40%', left: '70%'},
+    {top: '70%', left: '30%'}, {top: '60%', left: '60%'}, {top: '25%', left: '55%'}
+  ];
+  nodes.forEach((n,i) => {
+    html += `<div class="constellation-node" style="top:${n.top};left:${n.left};animation:node-blink ${1.5+i*0.2}s ease-in-out infinite;"></div>`;
+  });
+  // connecting lines (approximate)
+  html += `<div class="constellation-line" style="top:30%;left:20%;width:200px;transform:rotate(30deg);"></div>`;
+  html += `<div class="constellation-line" style="top:50%;left:40%;width:250px;transform:rotate(10deg);"></div>`;
+  html += `<div class="constellation-line" style="top:40%;left:70%;width:180px;transform:rotate(160deg);"></div>`;
+  html += '</div>';
+  scene.innerHTML = html;
+}
+
+function sceneShutter() {
+  const scene = document.querySelector('.login-transition .scene');
+  if (!scene) return;
+  scene.innerHTML = `<div class="shutter-scene"><div class="shutter-facet"></div><div class="shutter-facet"></div><div class="shutter-facet"></div><div class="shutter-facet"></div><div class="shutter-facet"></div><div class="shutter-glint"></div></div>`;
+}
+// duplicate removed
 function logout() {
   const s = getSession();
   if (s) auditLog('logout', s.role);
