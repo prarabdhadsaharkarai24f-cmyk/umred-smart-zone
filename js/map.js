@@ -16,12 +16,12 @@ function initMapView() {
 }
 
 function renderMapView() {
-  if (!appData) return;
+  if (!_data()) return;
   const canvas = document.getElementById('node-grid-canvas');
   if (!canvas) return;
   canvas.innerHTML = '';
 
-  const { streetlights, sensors, aqiBoard, garbageVans } = appData.nodes;
+  const { streetlights, sensors, aqiBoard, garbageVans } = _data().nodes;
 
   // Filter streetlights
   let filteredLights = streetlights;
@@ -129,7 +129,7 @@ function renderMapView() {
 function renderSvgPins() {
   const pinsGroup = document.getElementById('svg-pins-group');
   const lightsGroup = document.getElementById('svg-lights-group');
-  if (!pinsGroup || !appData) return;
+  if (!pinsGroup || !_data()) return;
   pinsGroup.innerHTML = '';
   if (lightsGroup) lightsGroup.innerHTML = '';
 
@@ -143,9 +143,9 @@ function renderSvgPins() {
   };
 
   const allNodes = [];
-  appData.nodes.streetlights.forEach(s => allNodes.push({ ...s, type: 'light' }));
-  appData.nodes.sensors.forEach(s => allNodes.push({ ...s, type: 'sensor' }));
-  allNodes.push({ ...appData.nodes.aqiBoard, type: 'aqi' });
+  _data().nodes.streetlights.forEach(s => allNodes.push({ ...s, type: 'light' }));
+  _data().nodes.sensors.forEach(s => allNodes.push({ ...s, type: 'sensor' }));
+  allNodes.push({ ..._data().nodes.aqiBoard, type: 'aqi' });
 
   allNodes.forEach(node => {
     const coords = pinCoords[node.id] || { x: 450, y: 120 };
@@ -205,9 +205,9 @@ function renderSvgPins() {
 
 function renderVanPins() {
   const vansGroup = document.getElementById('svg-vans-group');
-  if (!vansGroup || !appData) return;
+  if (!vansGroup || !_data()) return;
   vansGroup.innerHTML = '';
-  appData.nodes.garbageVans.forEach((van, idx) => {
+  _data().nodes.garbageVans.forEach((van, idx) => {
     const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
     g.style.cursor = 'pointer';
     g.setAttribute('onclick', `focusNodeCard('${van.id}')`);
@@ -250,23 +250,23 @@ function startVanAnimation() {
 
 function renderRiskStrip() {
   const strip = document.getElementById('risk-strip');
-  if (!strip || !appData) return;
+  if (!strip || !_data()) return;
   const risks = [];
   // Drain overflow risk
-  const drainSensors = appData.nodes.sensors.filter(s => s.type === 'drain');
+  const drainSensors = _data().nodes.sensors.filter(s => s.type === 'drain');
   drainSensors.forEach(d => {
     if (d.value > 80) risks.push({ icon: '🌊', text: `${d.name}: High overflow risk (${d.value}% capacity)`, level: 'high' });
   });
   // AQI advisory
-  const aqi = appData.nodes.aqiBoard.aqi;
+  const aqi = _data().nodes.aqiBoard.aqi;
   if (aqi > 150) risks.push({ icon: '🌬️', text: `AQI ${aqi} — Dust advisory for Nagpur Road corridor`, level: 'medium' });
   else risks.push({ icon: '🌬️', text: `AQI ${aqi} — Air quality acceptable`, level: 'low' });
   // Energy peak dimming
-  const faultyLights = appData.nodes.streetlights.filter(s => s.fault).length;
+  const faultyLights = _data().nodes.streetlights.filter(s => s.fault).length;
   if (faultyLights > 0) risks.push({ icon: '⚡', text: `${faultyLights} streetlight fault(s) — energy peak dimming recommended`, level: 'medium' });
   else risks.push({ icon: '⚡', text: 'LED dimming at 40% — optimal energy savings active', level: 'low' });
   // Water tank
-  const lowTank = appData.nodes.sensors.find(s => s.type === 'water-tank' && s.value < 50);
+  const lowTank = _data().nodes.sensors.find(s => s.type === 'water-tank' && s.value < 50);
   if (lowTank) risks.push({ icon: '💧', text: `${lowTank.name}: Low level (${lowTank.value}%) — refill scheduled`, level: 'high' });
 
   strip.innerHTML = risks.map(r => `
@@ -279,9 +279,9 @@ function renderRiskStrip() {
 
 function renderMapSummary() {
   const summaryBox = document.getElementById('map-summary-stats');
-  if (!summaryBox || !appData) return;
-  const totalLights = appData.nodes.streetlights.length;
-  const activeFaults = appData.nodes.streetlights.filter(s => s.fault).length + appData.nodes.sensors.filter(s => s.status === 'warning').length;
+  if (!summaryBox || !_data()) return;
+  const totalLights = _data().nodes.streetlights.length;
+  const activeFaults = _data().nodes.streetlights.filter(s => s.fault).length + _data().nodes.sensors.filter(s => s.status === 'warning').length;
   summaryBox.innerHTML = `
     <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.875rem;"><span>Active Pilot Nodes:</span><strong>${totalLights} Streetlights, 4 Sensors, 2 Vans, 1 AQI Board</strong></div>
     <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.875rem; margin-top: 0.5rem;"><span>Corridor Coverage:</span><strong style="color: var(--accent-emerald);">Nagpur Road & Balaji Town (~1 km²)</strong></div>
@@ -306,7 +306,7 @@ function focusNodeCard(id) {
 
 // Node Controls
 function toggleLightFault(id) {
-  const sl = appData.nodes.streetlights.find(s => s.id === id);
+  const sl = _data().nodes.streetlights.find(s => s.id === id);
   if (sl) {
     sl.fault = !sl.fault;
     sl.status = sl.fault ? 'warning' : 'active';
@@ -322,7 +322,7 @@ function toggleLightFault(id) {
 }
 
 function cycleBrightness(id) {
-  const sl = appData.nodes.streetlights.find(s => s.id === id);
+  const sl = _data().nodes.streetlights.find(s => s.id === id);
   if (sl && !sl.fault) {
     if (sl.brightness === 100) sl.brightness = 50;
     else if (sl.brightness === 50) sl.brightness = 20;
@@ -334,7 +334,7 @@ function cycleBrightness(id) {
 }
 
 function simulateSensorSpike(id) {
-  const sens = appData.nodes.sensors.find(s => s.id === id);
+  const sens = _data().nodes.sensors.find(s => s.id === id);
   if (sens) {
     if (sens.value > 90) { sens.value = 45; sens.status = 'normal'; sens.alert = null; }
     else { sens.value = 95.5; sens.status = 'warning'; sens.alert = 'Simulated Over-Capacity Alert Triggered!'; }
@@ -347,10 +347,25 @@ function simulateSensorSpike(id) {
 }
 
 function recalculateFaults() {
-  const slFaults = appData.nodes.streetlights.filter(s => s.fault).length;
-  const sensFaults = appData.nodes.sensors.filter(s => s.status === 'warning').length;
-  appData.metrics.activeFaults = slFaults + sensFaults;
+  const slFaults = _data().nodes.streetlights.filter(s => s.fault).length;
+  const sensFaults = _data().nodes.sensors.filter(s => s.status === 'warning').length;
+  _data().metrics.activeFaults = slFaults + sensFaults;
 }
+
+// ---------- Shared data accessor ----------
+// _data() lives in js/app.js (loaded after map.js), so map.js must look it up lazily.
+function getUMRED_DATA() {
+  try {
+    if (typeof appData !== 'undefined' && appData) return appData;
+  } catch (e) {}
+  // Fallback to store data if available
+  try {
+    const s = window.Store;
+    if (s && s.state && s.state.tickets) return { tickets: s.state.tickets, metrics: s.state.energyStats, nodes: { aqiBoard: s.state.aqiZones && s.state.aqiZones[0], garbageVans: s.state.vans, sensors: s.state.sensors, streetlights: [] } };
+  } catch (e) {}
+  return null;
+}
+const _data = () => getUMRED_DATA();
 
 // LED Board Modal
 function openLedBoardModal() {
@@ -369,14 +384,16 @@ function closeLedModal(e) {
   if (modal) modal.style.display = 'none';
 }
 function updateLedBoard() {
-  if (!appData) return;
-  const a = appData.nodes.aqiBoard;
-  document.getElementById('led-aqi-val').textContent = a.aqi;
-  document.getElementById('led-aqi-cat').textContent = a.category.toUpperCase();
-  document.getElementById('led-temp').textContent = a.temperatureC + '°C';
-  document.getElementById('led-humidity').textContent = a.humidityPct + '%';
-  document.getElementById('led-van-eta').textContent = 'Van 101 — ' + (Math.floor(Math.random()*12)+3) + ' min';
+  const data = getUMRED_DATA();
+  if (!data || !data.nodes || !data.nodes.aqiBoard) return;
+  const a = data.nodes.aqiBoard;
+  const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  set('led-aqi-val', a.aqi);
+  set('led-aqi-cat', String(a.category || '').toUpperCase());
+  set('led-temp', a.temperatureC + '°C');
+  set('led-humidity', a.humidityPct + '%');
+  set('led-van-eta', 'Van 101 — ' + (Math.floor(Math.random()*12)+3) + ' min');
   const now = new Date();
-  document.getElementById('led-time').textContent = now.toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'});
+  set('led-time', now.toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'}));
 }
 setInterval(updateLedBoard, 30000);

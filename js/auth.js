@@ -1,5 +1,5 @@
 /* Role-based Login & Access Control — static, zero-cost */
-const AUTH_KEY = 'umred_session';
+// AUTH_KEY is declared in store.js (loaded first).
 
 const ROLES = {
   citizen: { label: 'Citizen', badge: '👤 Citizen', color: '#10b981' },

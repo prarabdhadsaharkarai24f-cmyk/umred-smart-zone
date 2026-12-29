@@ -2,6 +2,7 @@
    Umred Smart Zone — Reactive Store (Single Source of Truth)
    Designed & Built by Prarabdha Saharkar — The Boy from Umred
    ============================================================ */
+// STORAGE_VERSION — declared here (store loads first) so every module shares one value.
 const STORAGE_VERSION = 'umred_v3_stable';
 const AUTH_KEY = 'umred_session';
 

@@ -1,20 +1,41 @@
 /* Umred Smart Zone v2.0 - Main Controller & State Management */
-const STORAGE_VERSION = 'umred_v3_stable';
+// STORAGE_VERSION is declared in store.js (loaded first).
 let appData = null;
 let currentMode = localStorage.getItem('umred_mode') || 'command';
 
 async function loadData() {
-  const version = localStorage.getItem('umred_storage_version');
-  const local = localStorage.getItem('umred_smart_zone_data');
-  if (version === STORAGE_VERSION && local) {
-    try { appData = JSON.parse(local); return; } catch (e) { console.error(e); }
-  }
+  // 1. Try localStorage hydration
   try {
-    const response = await fetch('data/pilot-seed.json');
+    const version = localStorage.getItem('umred_storage_version');
+    const local = localStorage.getItem('umred_smart_zone_data');
+    if (version === STORAGE_VERSION && local) {
+      const parsed = JSON.parse(local);
+      if (parsed && typeof parsed === 'object') { appData = parsed; return; }
+    }
+  } catch (e) {
+    console.error('localStorage hydration failed, resetting', e);
+    localStorage.removeItem('umred_smart_zone_data');
+    localStorage.removeItem('umred_storage_version');
+  }
+  // 2. Try fetch seed
+  try {
+    const response = await fetch('./data/pilot-seed.json');
+    if (!response.ok) throw new Error('HTTP ' + response.status);
     appData = await response.json();
     localStorage.setItem('umred_storage_version', STORAGE_VERSION);
     saveData();
-  } catch (err) { console.error('Failed to load pilot seed data:', err); }
+    return;
+  } catch (err) {
+    console.error('Failed to load pilot seed data:', err);
+  }
+  // 3. Inline fallback seed
+  try {
+    appData = JSON.parse(window.__FALLBACK_SEED__ || '{}');
+  } catch (e) { appData = { metrics: { zoneHealthScore: 94.2, activeFaults: 3, energySavedTodayKwh: 412.5, grievanceResolutionRatePct: 91.6 }, nodes: { streetlights: [], sensors: [], aqiBoard: { id: 'AQI-UMR-01', location: 'Umred', aqi: 142, category: 'Moderate', pm25: 52.4, temperatureC: 26.5, humidityPct: 58 }, garbageVans: [] }, tickets: [], notices: [], dailyAlerts: [] };
+  }
+  if (!appData || !appData.metrics) {
+    appData = { metrics: { zoneHealthScore: 94.2, activeFaults: 3, energySavedTodayKwh: 412.5, grievanceResolutionRatePct: 91.6 }, nodes: { streetlights: [], sensors: [], aqiBoard: { id: 'AQI-UMR-01', location: 'Umred', aqi: 142, category: 'Moderate', pm25: 52.4, temperatureC: 26.5, humidityPct: 58 }, garbageVans: [] }, tickets: [], notices: [], dailyAlerts: [] };
+  }
 }
 
 function resetDemoData() {
@@ -674,19 +695,25 @@ function toggleKioskMode() {
   } else { clearInterval(kioskInterval); }
 }
 document.addEventListener('DOMContentLoaded', async () => {
-  await loadData();
-  initTabs();
-  updateHeaderMetrics();
-  initMapView();
-  initPortalView();
-  initAnalyticsView();
-  initReportView();
-  setAppMode(currentMode);
-  if (currentMode === 'command') renderMapView();
+  try {
+    await loadData();
+  } catch (e) {
+    console.error('loadData failed, falling back to seed', e);
+    localStorage.removeItem('umred_smart_zone_data');
+    localStorage.removeItem('umred_storage_version');
+  }
+  try { initTabs(); } catch (e) { console.error('initTabs', e); }
+  try { updateHeaderMetrics(); } catch (e) { console.error('updateHeaderMetrics', e); }
+  try { initMapView(); } catch (e) { console.error('initMapView', e); }
+  try { initPortalView(); } catch (e) { console.error('initPortalView', e); }
+  try { initAnalyticsView(); } catch (e) { console.error('initAnalyticsView', e); }
+  try { initReportView(); } catch (e) { console.error('initReportView', e); }
+  try { setAppMode(currentMode); } catch (e) { console.error('setAppMode', e); }
+  if (currentMode === 'command') { try { renderMapView(); } catch (e) { console.error('renderMapView', e); } }
   const savedLang = localStorage.getItem('umred_lang') || 'en';
-  if (typeof setLanguage === 'function') setLanguage(savedLang);
+  if (typeof setLanguage === 'function') { try { setLanguage(savedLang); } catch (e) { console.error('setLanguage', e); } }
 });
-// Splash screen controller
+// Splash screen controller — bulletproof failsafe
 (function() {
   const splash = document.getElementById('splash-screen');
   if (!splash) return;
@@ -703,9 +730,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     splash.style.opacity = '0';
     splash.style.transform = 'scale(1.04)';
     splash.style.pointerEvents = 'none';
-    setTimeout(() => splash.remove(), 420);
+    splash.style.visibility = 'hidden';
+    splash.style.display = 'none';
+    setTimeout(() => { try { splash.remove(); } catch (e) {} }, 420);
   }
-  setTimeout(closeSplash, 2600);
+  setTimeout(closeSplash, 1800); // guaranteed failsafe
   splash.addEventListener('click', closeSplash);
 })();
 
