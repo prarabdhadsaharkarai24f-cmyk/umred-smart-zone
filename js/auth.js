@@ -118,6 +118,11 @@ function applyRoleUI() {
     badge.style.background = info.color;
     badge.style.color = '#0f172a';
   }
+  // Sync sidebar role pill with active role
+  const sidebarRolePill = document.getElementById('sidebar-role-pill');
+  if (sidebarRolePill) {
+    sidebarRolePill.textContent = ROLES[s.role].label;
+  }
 
   // Mode handling: citizen role -> citizen mode only
   const modeToggle = document.querySelector('.mode-toggle-pill');

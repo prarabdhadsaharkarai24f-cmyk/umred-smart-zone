@@ -740,3 +740,41 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAllOv
   });
   obs.observe(document.body, { attributes: true, attributeFilter: ['class'] });
 })();
+
+/* ===== 2027 Bento Dashboard Helpers ===== */
+
+function switchView(viewName) {
+  // Update sidebar nav active state
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.querySelectorAll(`.nav-item[data-view="${viewName}"]`).forEach(n => n.classList.add('active'));
+
+  // Update bottom nav active state
+  document.querySelectorAll('.bottom-nav-item').forEach(n => n.classList.remove('active'));
+  document.querySelectorAll(`.bottom-nav-item[data-view="${viewName}"]`).forEach(n => n.classList.add('active'));
+
+  // Render the view
+  renderCurrentView(viewName);
+}
+
+function toggleDrawer() {
+  const drawer = document.getElementById('mobile-drawer');
+  const overlay = document.getElementById('drawer-overlay');
+  if (drawer) drawer.classList.toggle('open');
+  if (overlay) overlay.classList.toggle('open');
+}
+
+function animateCountUp(el, target, duration = 1200, suffix = '') {
+  if (!el) return;
+  const start = 0;
+  const startTime = performance.now();
+  const isFloat = String(target).includes('.');
+  function tick(now) {
+    const elapsed = now - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const value = start + (target - start) * eased;
+    el.textContent = (isFloat ? value.toFixed(1) : Math.round(value)) + suffix;
+    if (progress < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
