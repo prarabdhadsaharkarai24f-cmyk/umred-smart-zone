@@ -1581,3 +1581,17 @@ kpi-label, .kpi-label { font-size: 0.7rem; color: rgba(248,250,252,0.6); text-tr
   .bento-grid.cols-4 { grid-template-columns: repeat(2, 1fr); }
   .bento-grid.cols-3 { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* === Citizen Master Router === */
+.app-view { display: none; }
+.app-view.active { display: block; }
+.view-section.view-enter, .app-view.view-enter { animation: viewEnter 0.2s ease-out forwards; }
+@keyframes viewEnter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+html, body { overflow-x: hidden; }
+button, .btn, .citizen-card, .bottom-nav-item, .nav-item, .tab-btn {
+  appearance: none; -webkit-appearance: none; min-height: 44px;
+  cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+button:active, .btn:active, .citizen-card:active, .bottom-nav-item:active, .nav-item:active, .tab-btn:active {
+  transform: scale(0.96);
+}

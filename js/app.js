@@ -780,18 +780,41 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAllOv
 
 /* ===== 2027 Bento Dashboard Helpers ===== */
 
-function switchView(viewName) {
-  // Update sidebar nav active state
-  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-  document.querySelectorAll(`.nav-item[data-view="${viewName}"]`).forEach(n => n.classList.add('active'));
-
-  // Update bottom nav active state
-  document.querySelectorAll('.bottom-nav-item').forEach(n => n.classList.remove('active'));
-  document.querySelectorAll(`.bottom-nav-item[data-view="${viewName}"]`).forEach(n => n.classList.add('active'));
-
-  // Render the view
-  renderCurrentView(viewName);
+function openView(viewId) {
+  if (!viewId) return;
+  try { closeAllOverlays(); } catch (e) {}
+  // Hide every .app-view / .view-section container
+  document.querySelectorAll('.app-view, .view-section').forEach((sec) => { sec.style.display = 'none'; sec.classList.remove('active', 'view-enter'); });
+  // Reveal only #view-${viewId}
+  const target = document.getElementById(`view-${viewId}`) || document.getElementById(`${viewId}-view`);
+  if (!target) return;
+  target.style.display = 'block';
+  target.classList.add('active');
+  // GPU entrance
+  requestAnimationFrame(() => {
+    target.classList.add('view-enter');
+  });
+  // Reset scroll
+  window.scrollTo(0, 0);
+  try { document.getElementById('main-content').scrollTop = 0; } catch (e) {}
+  try { document.querySelector('.app-container').scrollTop = 0; } catch (e) {}
+  // Sync active state across desktop sidebar + bottom nav
+  document.querySelectorAll('.nav-item, .bottom-nav-item, .tab-btn').forEach((n) => n.classList.remove('active'));
+  document.querySelectorAll(`[data-view="${viewId}"]`).forEach((n) => n.classList.add('active'));
+  try { renderCurrentView(viewId); } catch (e) { console.error('renderCurrentView', e); }
 }
+
+function switchView(viewName) { openView(viewName); }
+
+// Event delegation: every [data-view] button opens its view
+document.addEventListener('click', (e) => {
+  const btn = e.target && e.target.closest ? e.target.closest('[data-view]') : null;
+  if (!btn) return;
+  const v = btn.getAttribute('data-view');
+  if (!v) return;
+  e.preventDefault();
+  openView(v);
+});
 
 function toggleDrawer() {
   const drawer = document.getElementById('mobile-drawer');
