@@ -201,8 +201,8 @@ function showTicketConfirmation(ticket) {
 
   content.innerHTML = `
     <div style="text-align:center; margin-bottom:1rem;">
-      <div style="font-size:1.5rem; font-weight:700; color:var(--accent-blue);">${ticket.id}</div>
-      <div style="font-size:0.85rem; color:var(--text-muted);">${ticket.category} — ${ticket.location}</div>
+      <div style="font-size:var(--fs-3); font-weight:700; color:var(--accent-blue);">${ticket.id}</div>
+      <div style="font-size:var(--fs-2); color:var(--text-muted);">${ticket.category} — ${ticket.location}</div>
       <div style="margin-top:0.5rem;">
         <span class="badge badge-open">${ticket.status}</span>
         <span class="badge badge-high">${ticket.priority}</span>
@@ -213,7 +213,7 @@ function showTicketConfirmation(ticket) {
       <canvas id="qr-canvas" width="160" height="160" style="border-radius:8px; border:1px solid var(--card-border);"></canvas>
     </div>
     <div style="display:flex; gap:0.5rem; justify-content:center; flex-wrap:wrap;">
-      <a href="${waUrl}" target="_blank" class="btn" style="font-size:0.8rem;">📱 Send on WhatsApp</a>
+      <a href="${waUrl}" target="_blank" class="btn" style="font-size:var(--fs-1);">📱 Send on WhatsApp</a>
     </div>
   `;
 
@@ -285,8 +285,8 @@ async function renderTicketsList() {
     else if (status === 'Resolved') badgeClass = 'badge-resolved';
     const tr = document.createElement('tr');
     tr.innerHTML = `
-      <td><strong>${id}</strong><br/><span style="font-size: 0.75rem; color: var(--text-muted);">${cat}</span></td>
-      <td>${title}<br/><span style="font-size: 0.75rem; color: var(--accent-blue);">📍 ${location}</span></td>
+      <td><strong>${id}</strong><br/><span style="font-size: var(--fs-1); color: var(--text-muted);">${cat}</span></td>
+      <td>${title}<br/><span style="font-size: var(--fs-1); color: var(--accent-blue);">📍 ${location}</span></td>
       <td>${dept}</td>
       <td><span class="badge ${badgeClass}">${status}</span></td>
       <td><button class="btn btn-secondary btn-sm" onclick="advanceTicketStatus('${id}')">Advance</button></td>

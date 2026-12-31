@@ -130,9 +130,9 @@
       <div style="background:var(--glass-bg-strong);border:1px solid var(--glass-border);backdrop-filter:var(--glass-blur-strong);-webkit-backdrop-filter:var(--glass-blur-strong);border-radius:24px;max-width:520px;width:92%;max-height:80vh;overflow:auto;position:relative;">
         <div style="padding:1rem 1.25rem;border-bottom:1px solid var(--glass-border);display:flex;justify-content:space-between;align-items:center;">
           <strong style="color:#F8FAFC;">⌘K Command Palette</strong>
-          <button onclick="closePalette()" style="background:none;border:none;color:rgba(248,250,252,0.7);cursor:pointer;font-size:1.2rem;">✕</button>
+          <button onclick="closePalette()" style="background:none;border:none;color:rgba(248,250,252,0.7);cursor:pointer;font-size:var(--fs-3);">✕</button>
         </div>
-        <input id="cmd-input" class="form-input" placeholder="Jump to view, ticket, or notice…" style="margin:1rem 1.25rem;font-size:16px;">
+        <input id="cmd-input" class="form-input" placeholder="Jump to view, ticket, or notice…" style="margin:1rem 1.25rem;font-size:var(--fs-2);">
         <div id="cmd-results" style="padding:0 1.25rem 1rem;"></div>
       </div>
     `;
@@ -169,8 +169,8 @@
     const term = (q || '').toLowerCase().trim();
     const matches = term ? PALETTE_ITEMS.filter(i => i.label.toLowerCase().includes(term)) : PALETTE_ITEMS.slice(0, 8);
     results.innerHTML = matches.map(i => `
-      <button class="cmd-item" type="button" data-view="${i.view || ''}" data-action="${i.action || ''}" style="display:flex;align-items:center;gap:10px;padding:0.75rem 1rem;width:100%;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,0.06);color:#F8FAFC;font-size:0.9rem;text-align:left;cursor:pointer;" onclick="handlePalettePick(this)">
-        <span style="font-size:1.2rem;width:28px;">${i.icon}</span>
+      <button class="cmd-item" type="button" data-view="${i.view || ''}" data-action="${i.action || ''}" style="display:flex;align-items:center;gap:10px;padding:0.75rem 1rem;width:100%;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,0.06);color:#F8FAFC;font-size:var(--fs-2);text-align:left;cursor:pointer;" onclick="handlePalettePick(this)">
+        <span style="font-size:var(--fs-3);width:28px;">${i.icon}</span>
         <span style="flex:1;">${i.label}</span>
       </button>
     `).join('');

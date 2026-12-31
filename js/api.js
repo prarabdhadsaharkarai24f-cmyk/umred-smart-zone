@@ -25,7 +25,7 @@
     if (!pill) {
       pill = document.createElement('span');
       pill.id = 'umred-status-pill';
-      pill.style.cssText = 'position:fixed;bottom:12px;right:12px;z-index:100000;padding:6px 12px;border-radius:999px;font-size:0.7rem;font-weight:800;letter-spacing:0.06em;border:1px solid rgba(255,255,255,0.14);backdrop-filter:blur(12px);white-space:nowrap;';
+      pill.style.cssText = 'position:fixed;bottom:12px;right:12px;z-index:100000;padding:6px 12px;border-radius:999px;font-size:var(--fs-1);font-weight:800;letter-spacing:0.06em;border:1px solid rgba(255,255,255,0.14);backdrop-filter:blur(12px);white-space:nowrap;';
       document.body.appendChild(pill);
     }
     pill.textContent = liveServer ? 'LIVE SERVER' : 'DEMO MODE';

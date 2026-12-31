@@ -42,7 +42,7 @@ async function renderAnalyticsView() {
       const div = document.createElement('div');
       div.style.marginBottom = '0.75rem';
       div.innerHTML = `
-        <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.25rem;">
+        <div style="display: flex; justify-content: space-between; font-size: var(--fs-2); margin-bottom: 0.25rem;">
           <span><strong>${dept}</strong> (${deptTickets.length})</span><span>${pct}% Resolved</span>
         </div>
         <div style="background: #0f172a; border-radius: 4px; height: 8px; overflow: hidden; border: 1px solid var(--card-border);">
@@ -69,7 +69,7 @@ async function renderAnalyticsView() {
       const tr = document.createElement('tr');
       tr.innerHTML = `
         <td><strong>${ticket.id}</strong></td>
-        <td>${ticket.title}<br/><span style="font-size: 0.75rem; color: var(--text-muted);">${ticket.location} — ${ticket.citizenName}</span></td>
+        <td>${ticket.title}<br/><span style="font-size: var(--fs-1); color: var(--text-muted);">${ticket.location} — ${ticket.citizenName}</span></td>
         <td>${ticket.department}</td>
         <td><span class="badge ${badgeClass}">${ticket.status}</span></td>
         <td>${ticket.priority === 'Critical' || ticket.priority === 'High' ? '<span class="badge badge-high">' + ticket.priority + '</span>' : 'Standard'}</td>

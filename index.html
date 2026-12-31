@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Umred Model Smart Zone | Command Center</title>
-  <link rel="stylesheet" href="css/style.css?v=spatial-redesign-v1">
+  <link rel="stylesheet" href="css/style.css?v=grid8-type4-v2">
 </head>
 <body>
   <!-- Pillar 2: Ambient background lighting (GPU-only) -->
@@ -30,12 +30,12 @@
       <div style="width:88px;height:88px;margin:0 auto 1rem;border-radius:50%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);display:flex;align-items:center;justify-content:center;box-shadow:0 0 32px rgba(45,212,191,0.35);animation:pulseRing 1.6s ease-out infinite;">
         <svg width="44" height="44" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 6v6c0 5 3.5 9.5 8 10 4.5-.5 8-5 8-10V6l-8-4z" stroke="#2DD4BF" stroke-width="1.6" fill="rgba(45,212,191,0.18)"/></svg>
       </div>
-      <h1 style="font-size:1.7rem;font-weight:700;color:#F8FAFC;letter-spacing:-0.02em;opacity:0;animation:fadeInUp 0.6s ease 0.5s forwards;">Umred Model Smart Zone</h1>
-      <p style="color:rgba(248,250,252,0.68);font-size:0.85rem;margin-top:0.25rem;opacity:0;animation:fadeInUp 0.6s ease 0.7s forwards;">Nagpur Road • Balaji Town • Giradkar Layout</p>
+      <h1 style="font-size:var(--fs-3);font-weight:700;color:#F8FAFC;letter-spacing:-0.02em;opacity:0;animation:fadeInUp 0.6s ease 0.5s forwards;">Umred Model Smart Zone</h1>
+      <p style="color:rgba(248,250,252,0.68);font-size:var(--fs-2);margin-top:0.25rem;opacity:0;animation:fadeInUp 0.6s ease 0.7s forwards;">Nagpur Road • Balaji Town • Giradkar Layout</p>
       <div style="margin:1.5rem auto 0;max-width:260px;height:3px;background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden;opacity:0;animation:fadeInUp 0.4s ease 1s forwards;">
         <div id="splash-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#E5C07B,#D9AE62);transition:width 1.1s linear;"></div>
       </div>
-      <div id="splash-status" style="margin-top:0.6rem;font-size:0.75rem;color:rgba(248,250,252,0.55);opacity:0;animation:fadeInUp 0.4s ease 1s forwards;">Connecting to Umred Smart Grid…</div>
+      <div id="splash-status" style="margin-top:0.6rem;font-size:var(--fs-1);color:rgba(248,250,252,0.55);opacity:0;animation:fadeInUp 0.4s ease 1s forwards;">Connecting to Umred Smart Grid…</div>
     </div>
     <style>
       @keyframes splashIn{from{opacity:0;transform:scale(0.96)}to{opacity:1;transform:scale(1)}}
@@ -53,12 +53,12 @@
         <div style="width:64px; height:64px; margin:0 auto 0.75rem; border-radius:50%; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); display:flex; align-items:center; justify-content:center; box-shadow:0 0 24px rgba(45,212,191,0.25);">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 6v6c0 5 3.5 9.5 8 10 4.5-.5 8-5 8-10V6l-8-4z" stroke="#2DD4BF" stroke-width="1.6" fill="rgba(45,212,191,0.12)"/></svg>
         </div>
-        <div style="display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; background:rgba(45,212,191,0.12); border:1px solid rgba(45,212,191,0.35); color:#2DD4BF; font-size:0.72rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.6rem;">
+        <div style="display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; background:rgba(45,212,191,0.12); border:1px solid rgba(45,212,191,0.35); color:#2DD4BF; font-size:var(--fs-1); font-weight:700; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.6rem;">
           <span style="width:6px;height:6px;border-radius:50%;background:#2DD4BF;box-shadow:0 0 8px #2DD4BF;"></span> UMRED • 1 KM² PILOT LIVE
         </div>
-        <h1 style="font-size:1.6rem; font-weight:700; color:#F8FAFC; letter-spacing:-0.02em; margin-bottom:0.25rem;">Umred Model Smart Zone</h1>
-        <p style="color:rgba(248,250,252,0.68); font-size:0.85rem;">Nagpur Road • Balaji Town • Giradkar Layout</p>
-        <div style="margin-top:0.75rem; display:flex; justify-content:center; gap:0.5rem; flex-wrap:wrap; font-size:0.75rem; color:rgba(248,250,252,0.68);">
+        <h1 style="font-size:var(--fs-3); font-weight:700; color:#F8FAFC; letter-spacing:-0.02em; margin-bottom:0.25rem;">Umred Model Smart Zone</h1>
+        <p style="color:rgba(248,250,252,0.68); font-size:var(--fs-2);">Nagpur Road • Balaji Town • Giradkar Layout</p>
+        <div style="margin-top:0.75rem; display:flex; justify-content:center; gap:0.5rem; flex-wrap:wrap; font-size:var(--fs-1); color:rgba(248,250,252,0.68);">
           <span>Zone Health: <strong style="color:#E5C07B; font-variant-numeric:tabular-nums;">94.2%</strong></span>
           <span>AQI: <strong style="color:#FBBF24; font-variant-numeric:tabular-nums;">142</strong></span>
           <span>Open Tickets: <strong style="color:#FB7185; font-variant-numeric:tabular-nums;">2</strong></span>
@@ -67,12 +67,12 @@
       <div class="login-card-luxury">
         <button class="btn-citizen-luxury" onclick="loginCitizen()">
           <span>Continue as Citizen</span>
-          <span style="font-size:0.75rem; opacity:0.85; font-weight:500;">Instant access • No password needed</span>
-          <span style="position:absolute; right:18px; top:50%; transform:translateY(-50%); font-size:1.2rem;">→</span>
+          <span style="font-size:var(--fs-1); opacity:0.85; font-weight:500;">Instant access • No password needed</span>
+          <span style="position:absolute; right:18px; top:50%; transform:translateY(-50%); font-size:var(--fs-3);">→</span>
         </button>
         <div style="margin:1.25rem 0; display:flex; align-items:center; gap:0.75rem;">
           <div style="flex:1; height:1px; background:rgba(255,255,255,0.12);"></div>
-          <span style="font-size:0.68rem; letter-spacing:0.12em; color:rgba(248,250,252,0.5); text-transform:uppercase; white-space:nowrap;">OR STAFF &amp; OFFICIAL ACCESS</span>
+          <span style="font-size:var(--fs-1); letter-spacing:0.12em; color:rgba(248,250,252,0.5); text-transform:uppercase; white-space:nowrap;">OR STAFF &amp; OFFICIAL ACCESS</span>
           <div style="flex:1; height:1px; background:rgba(255,255,255,0.12);"></div>
         </div>
         <div style="display:flex; flex-direction:column; gap:0.6rem;">
@@ -90,17 +90,17 @@
               <button class="btn-staff-luxury" onclick="doStaffLogin()" type="button" style="flex:1;">Login</button>
               <a class="btn-cancel-staff" href="#" onclick="toggleStaffLogin(); return false;">Cancel / Back</a>
             </div>
-            <div id="login-error" style="color:#FB7185; font-size:0.8rem; margin-top:0.25rem; display:none;">Invalid credentials</div>
+            <div id="login-error" style="color:#FB7185; font-size:var(--fs-1); margin-top:0.25rem; display:none;">Invalid credentials</div>
           </div>
           <div id="demo-creds" style="margin-top:1rem;"></div>
         </div>
       </div>
-      <div style="margin-top:1.25rem; color:rgba(248,250,252,0.5); font-size:0.75rem;">
+      <div style="margin-top:1.25rem; color:rgba(248,250,252,0.5); font-size:var(--fs-1);">
         Umred Municipal Pilot • EN / HI / MR Supported
         <div style="margin-top:0.5rem; display:inline-flex; gap:2px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:3px;">
-          <button class="lang-btn" data-lang="en" onclick="setLanguage('en')" style="background:transparent;border:none;color:rgba(255,255,255,0.72);padding:4px 8px;border-radius:8px;font-size:0.75rem;font-weight:600;cursor:pointer;">EN</button>
-          <button class="lang-btn" data-lang="hi" onclick="setLanguage('hi')" style="background:transparent;border:none;color:rgba(255,255,255,0.72);padding:4px 8px;border-radius:8px;font-size:0.75rem;font-weight:600;cursor:pointer;">HI</button>
-          <button class="lang-btn" data-lang="mr" onclick="setLanguage('mr')" style="background:transparent;border:none;color:rgba(255,255,255,0.72);padding:4px 8px;border-radius:8px;font-size:0.75rem;font-weight:600;cursor:pointer;">MR</button>
+          <button class="lang-btn" data-lang="en" onclick="setLanguage('en')" style="background:transparent;border:none;color:rgba(255,255,255,0.72);padding:4px 8px;border-radius:8px;font-size:var(--fs-1);font-weight:600;cursor:pointer;">EN</button>
+          <button class="lang-btn" data-lang="hi" onclick="setLanguage('hi')" style="background:transparent;border:none;color:rgba(255,255,255,0.72);padding:4px 8px;border-radius:8px;font-size:var(--fs-1);font-weight:600;cursor:pointer;">HI</button>
+          <button class="lang-btn" data-lang="mr" onclick="setLanguage('mr')" style="background:transparent;border:none;color:rgba(255,255,255,0.72);padding:4px 8px;border-radius:8px;font-size:var(--fs-1);font-weight:600;cursor:pointer;">MR</button>
         </div>
       </div>
     </div>
@@ -123,7 +123,7 @@
         <div class="sidebar-brand-text" style="white-space:nowrap;">Umred Smart</div>
         <div class="sidebar-brand-sub" style="white-space:nowrap;">Command Center</div>
       </div>
-      <span class="sidebar-pill" style="margin-left:auto; white-space:nowrap;">PILOT 1 KM²</span>
+      <span class="sidebar-pill sidebar-pill--stacked" style="white-space:nowrap;">PILOT 1 KM²</span>
     </div>
     <div class="sidebar-search">
       <span>🔍</span>
@@ -188,7 +188,7 @@
         <div class="sidebar-brand-text" style="white-space:nowrap;">Umred Smart</div>
         <div class="sidebar-brand-sub" style="white-space:nowrap;">Command Center</div>
       </div>
-      <span class="sidebar-pill" style="margin-left:auto; white-space:nowrap;">PILOT 1 KM²</span>
+      <span class="sidebar-pill sidebar-pill--stacked" style="white-space:nowrap;">PILOT 1 KM²</span>
     </div>
     <nav class="sidebar-nav" id="drawer-nav">
       <div class="nav-section-label">Overview</div>
@@ -330,7 +330,7 @@
 
   <!-- Navigation Tabs (Command Center only) -->
   <nav class="view-tabs no-print" id="command-tabs">
-    <button class="tab-btn active" data-view="map">
+    <button class="tab-btn active" data-view="map" aria-current="page">
       🗺️ <span data-i18n="tabMap">Corridor Map &amp; Nodes</span>
     </button>
     <button class="tab-btn" data-view="portal">
@@ -407,10 +407,10 @@
         <!-- Compact SVG Schematic Corridor Map -->
         <div class="card" style="background: #0b0f19; border-color: var(--card-border); padding: 1rem; margin-bottom: 1.5rem;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap:wrap; gap:0.5rem;">
-            <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase;" data-i18n="schematicMap">Umred Pilot Schematic Map (~1 km² Corridor)</span>
+            <span style="font-size: var(--fs-1); font-weight: 600; color: var(--text-muted); text-transform: uppercase;" data-i18n="schematicMap">Umred Pilot Schematic Map (~1 km² Corridor)</span>
             <div style="display:flex; gap:0.5rem;">
               <button class="btn btn-secondary btn-sm" onclick="openLedBoardModal()">📺 <span data-i18n="ledBoardBtn">Live LED Board</span></button>
-              <span style="font-size: 0.75rem; color: var(--accent-blue);" data-i18n="clickPinHint">Click any pin to locate &amp; inspect node</span>
+              <span style="font-size: var(--fs-1); color: var(--accent-blue);" data-i18n="clickPinHint">Click any pin to locate &amp; inspect node</span>
             </div>
           </div>
           <div style="width: 100%; overflow-x: auto;">
@@ -420,15 +420,15 @@
               <path d="M 50 120 L 850 120" stroke="#38bdf8" stroke-width="3" stroke-dasharray="8 6" opacity="0.6" id="road-path"/>
               <path d="M 300 30 L 300 210" stroke="#334155" stroke-width="16" stroke-linecap="round"/>
               <path d="M 650 30 L 650 210" stroke="#334155" stroke-width="16" stroke-linecap="round"/>
-              <text x="70" y="45" fill="#94a3b8" font-size="11" font-weight="700">NAGPUR ROAD / BYPASS CORRIDOR</text>
-              <text x="320" y="45" fill="#94a3b8" font-size="11" font-weight="700">BALAJI TOWN SECTOR</text>
-              <text x="670" y="45" fill="#94a3b8" font-size="11" font-weight="700">GIRADKAR LAYOUT</text>
+              <text x="70" y="45" fill="#94a3b8" font-size="12" font-weight="700">NAGPUR ROAD / BYPASS CORRIDOR</text>
+              <text x="320" y="45" fill="#94a3b8" font-size="12" font-weight="700">BALAJI TOWN SECTOR</text>
+              <text x="670" y="45" fill="#94a3b8" font-size="12" font-weight="700">GIRADKAR LAYOUT</text>
               <g id="svg-pins-group"></g>
               <g id="svg-vans-group"></g>
               <g id="svg-lights-group"></g>
             </svg>
           </div>
-          <div style="display: flex; gap: 1.5rem; justify-content: center; margin-top: 0.75rem; font-size: 0.75rem; color: var(--text-muted); flex-wrap:wrap;">
+          <div style="display: flex; gap: 1.5rem; justify-content: center; margin-top: 0.75rem; font-size: var(--fs-1); color: var(--text-muted); flex-wrap:wrap;">
             <span style="display: flex; align-items: center; gap: 0.35rem;"><span class="node-status-dot dot-active"></span> <span data-i18n="normal">Normal</span></span>
             <span style="display: flex; align-items: center; gap: 0.35rem;"><span class="node-status-dot dot-warning"></span> <span data-i18n="warning">Warning</span></span>
             <span style="display: flex; align-items: center; gap: 0.35rem;"><span class="node-status-dot dot-fault"></span> <span data-i18n="fault">Fault</span></span>
@@ -438,24 +438,24 @@
         <div class="corridor-grid">
           <div class="map-viewport">
             <div class="map-header-bar">
-              <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;" data-i18n="nodeFeed">ACTIVE NODE STATUS &amp; TELEMETRY FEED</span>
-              <span style="font-size: 0.75rem; color: var(--accent-emerald);">● <span data-i18n="livePolling">Real-Time IoT Polling Active</span></span>
+              <span style="font-size: var(--fs-2); color: var(--text-muted); font-weight: 600;" data-i18n="nodeFeed">ACTIVE NODE STATUS &amp; TELEMETRY FEED</span>
+              <span style="font-size: var(--fs-1); color: var(--accent-emerald);">● <span data-i18n="livePolling">Real-Time IoT Polling Active</span></span>
             </div>
             <div id="node-grid-canvas" class="node-grid-canvas"></div>
-            <div style="margin-top: 1rem; border-top: 1px solid #1e293b; padding-top: 0.75rem; font-size: 0.75rem; color: var(--text-muted);" data-i18n="nodeTip">
+            <div style="margin-top: 1rem; border-top: 1px solid #1e293b; padding-top: 0.75rem; font-size: var(--fs-1); color: var(--text-muted);" data-i18n="nodeTip">
               Tip: Click Simulate Fault or Dimmer on any node card to test real-time operator overrides. Changes persist in localStorage.
             </div>
           </div>
 
           <div class="control-sidebar">
             <div class="card" style="margin-bottom: 0;">
-              <h3 class="card-title" style="font-size: 0.95rem; margin-bottom: 0.75rem;" data-i18n="corridorSummary">⚡ Corridor Pilot Summary</h3>
+              <h3 class="card-title" style="font-size: var(--fs-2); margin-bottom: 0.75rem;" data-i18n="corridorSummary">⚡ Corridor Pilot Summary</h3>
               <div id="map-summary-stats" style="display: flex; flex-direction: column; gap: 0.5rem;"></div>
             </div>
 
             <div class="card" style="margin-bottom: 0;">
-              <h3 class="card-title" style="font-size: 0.95rem; margin-bottom: 0.75rem;" data-i18n="pitchHighlights">💡 Municipal Pitch Highlights</h3>
-              <ul style="font-size: 0.825rem; color: var(--text-muted); padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem;">
+              <h3 class="card-title" style="font-size: var(--fs-2); margin-bottom: 0.75rem;" data-i18n="pitchHighlights">💡 Municipal Pitch Highlights</h3>
+              <ul style="font-size: var(--fs-2); color: var(--text-muted); padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem;">
                 <li data-i18n="hl1">Zero license fees — open-source HTML/JS with optional lightweight SQLite backend.</li>
                 <li data-i18n="hl2">Instantly readable on projector screens and municipal tablets during council pitches.</li>
                 <li data-i18n="hl3">Fully standalone sample dataset works offline without external cloud dependencies.</li>
@@ -469,12 +469,12 @@
       <section id="portal-view" class="view-section">
         <div class="card-header">
           <h2 class="card-title" data-i18n="portalTitle">💬 Citizen WhatsApp-Style Complaint &amp; Grievance Portal</h2>
-          <span style="font-size: 0.8rem; color: var(--text-muted);" data-i18n="mobileIntake">Mobile-Friendly Intake &amp; Auto-Routing</span>
+          <span style="font-size: var(--fs-1); color: var(--text-muted);" data-i18n="mobileIntake">Mobile-Friendly Intake &amp; Auto-Routing</span>
         </div>
 
         <div class="portal-layout">
           <div class="card">
-            <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+            <h3 style="font-size: var(--fs-2); font-weight: 600; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
               📱 <span data-i18n="submitIssue">Submit New Citizen Issue</span>
             </h3>
             <form id="citizen-complaint-form">
@@ -508,7 +508,7 @@
                     🎤
                   </button>
                 </div>
-                <div id="voice-status" style="font-size:0.75rem; color:var(--accent-blue); margin-top:0.25rem; display:none;"></div>
+                <div id="voice-status" style="font-size:var(--fs-1); color:var(--accent-blue); margin-top:0.25rem; display:none;"></div>
               </div>
 
               <div class="form-group">
@@ -522,7 +522,7 @@
 
               <!-- Auto-Triage Preview -->
               <div id="autotriage-preview" class="autotriage-box" style="display:none;">
-                <div style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; margin-bottom:0.25rem;" data-i18n="autoTriage">Instant Auto-Triage</div>
+                <div style="font-size:var(--fs-1); color:var(--text-muted); text-transform:uppercase; margin-bottom:0.25rem;" data-i18n="autoTriage">Instant Auto-Triage</div>
                 <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
                   <span class="badge badge-progress" id="triage-dept">—</span>
                   <span class="badge badge-high" id="triage-severity">—</span>
@@ -549,8 +549,8 @@
 
           <div class="card">
             <div class="card-header">
-              <h3 style="font-size: 1rem; font-weight: 600;" data-i18n="liveTracker">📋 Live Grievance Status Tracker</h3>
-              <span style="font-size: 0.75rem; color: var(--text-muted);" data-i18n="autoGenId">Auto-generates Ticket ID</span>
+              <h3 style="font-size: var(--fs-2); font-weight: 600;" data-i18n="liveTracker">📋 Live Grievance Status Tracker</h3>
+              <span style="font-size: var(--fs-1); color: var(--text-muted);" data-i18n="autoGenId">Auto-generates Ticket ID</span>
             </div>
             <div class="table-container" style="max-height: 420px; overflow-y: auto;">
               <table class="data-table">
@@ -620,12 +620,12 @@
 
         <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 1.5rem;">
           <div class="card">
-            <h3 class="card-title" style="font-size: 0.95rem; margin-bottom: 1rem;" data-i18n="deptSla">🏢 Department SLA Performance</h3>
+            <h3 class="card-title" style="font-size: var(--fs-2); margin-bottom: 1rem;" data-i18n="deptSla">🏢 Department SLA Performance</h3>
             <div id="analytics-dept-breakdown"></div>
           </div>
 
           <div class="card">
-            <h3 class="card-title" style="font-size: 0.95rem; margin-bottom: 1rem;" data-i18n="filteredLedger">🔍 Filtered Grievance Ledger</h3>
+            <h3 class="card-title" style="font-size: var(--fs-2); margin-bottom: 1rem;" data-i18n="filteredLedger">🔍 Filtered Grievance Ledger</h3>
             <div class="table-container" style="max-height: 320px; overflow-y: auto;">
               <table class="data-table">
                 <thead>
@@ -645,7 +645,7 @@
 
         <!-- What-If Impact Simulator -->
         <div class="card" style="margin-top:1.5rem;">
-          <h3 class="card-title" style="font-size: 1rem; margin-bottom: 0.75rem;" data-i18n="whatIfTitle">📈 What-If Impact Simulator</h3>
+          <h3 class="card-title" style="font-size: var(--fs-2); margin-bottom: 0.75rem;" data-i18n="whatIfTitle">📈 What-If Impact Simulator</h3>
           <div class="simulator-grid">
             <div class="sim-control">
               <label data-i18n="ledDimming">Smart LED Dimming %</label>
@@ -756,15 +756,15 @@
   </nav>
 
   <!-- Scripts -->
-  <script src="js/store.js?v=spatial-redesign-v1"></script>
-  <script src="js/i18n.js?v=spatial-redesign-v1"></script>
-  <script src="js/auth.js?v=spatial-redesign-v1"></script>
-  <script src="js/app.js?v=spatial-redesign-v1"></script>
-  <script src="js/map.js?v=spatial-redesign-v1"></script>
-  <script src="js/portal.js?v=spatial-redesign-v1"></script>
-  <script src="js/api.js?v=spatial-redesign-v1"></script>
-  <script src="js/analytics.js?v=spatial-redesign-v1"></script>
-  <script src="js/report.js?v=spatial-redesign-v1"></script>
-  <script src="js/spatial-ui.js?v=spatial-redesign-v1"></script>
+  <script src="js/store.js?v=grid8-type4-v2"></script>
+  <script src="js/i18n.js?v=grid8-type4-v2"></script>
+  <script src="js/auth.js?v=grid8-type4-v2"></script>
+  <script src="js/app.js?v=grid8-type4-v2"></script>
+  <script src="js/map.js?v=grid8-type4-v2"></script>
+  <script src="js/portal.js?v=grid8-type4-v2"></script>
+  <script src="js/api.js?v=grid8-type4-v2"></script>
+  <script src="js/analytics.js?v=grid8-type4-v2"></script>
+  <script src="js/report.js?v=grid8-type4-v2"></script>
+  <script src="js/spatial-ui.js?v=grid8-type4-v2"></script>
 </body>
 </html>

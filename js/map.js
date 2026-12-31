@@ -39,16 +39,16 @@ function renderMapView() {
     card.innerHTML = `
       <div style="display: flex; justify-content: space-between; align-items: flex-start;">
         <div>
-          <span style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Smart Streetlight</span>
-          <h4 style="font-size: 0.95rem; font-weight: 600;">${sl.id}: ${sl.name}</h4>
+          <span style="font-size: var(--fs-1); color: var(--text-muted); text-transform: uppercase;">Smart Streetlight</span>
+          <h4 style="font-size: var(--fs-2); font-weight: 600;">${sl.id}: ${sl.name}</h4>
         </div>
         <span class="node-status-dot ${dotClass}" title="${sl.status}"></span>
       </div>
-      <div style="font-size: 0.8rem; color: var(--text-muted);">
+      <div style="font-size: var(--fs-1); color: var(--text-muted);">
         Sector: ${sl.sector}<br/>
         Brightness: <strong>${sl.brightness}%</strong> | Power: <strong>${sl.powerWatts}W</strong>
       </div>
-      ${sl.fault ? `<div style="font-size: 0.75rem; color: var(--accent-rose); font-weight: 600;">⚠️ Fault: ${sl.faultReason}</div>` : `<div style="font-size: 0.75rem; color: var(--accent-emerald);">Energy Saved: ${sl.energySavedPct}%</div>`}
+      ${sl.fault ? `<div style="font-size: var(--fs-1); color: var(--accent-rose); font-weight: 600;">⚠️ Fault: ${sl.faultReason}</div>` : `<div style="font-size: var(--fs-1); color: var(--accent-emerald);">Energy Saved: ${sl.energySavedPct}%</div>`}
       <div style="display: flex; gap: 0.5rem; margin-top: auto; padding-top: 0.5rem;">
         <button class="btn btn-secondary btn-sm" onclick="toggleLightFault('${sl.id}')">${sl.fault ? 'Clear Fault' : 'Simulate Fault'}</button>
         <button class="btn btn-secondary btn-sm" onclick="cycleBrightness('${sl.id}')">Dimmer</button>
@@ -68,13 +68,13 @@ function renderMapView() {
     card.innerHTML = `
       <div style="display: flex; justify-content: space-between; align-items: flex-start;">
         <div>
-          <span style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">${sens.type === 'water-tank' ? 'Water Tank Sensor' : 'Drain Level Sensor'}</span>
-          <h4 style="font-size: 0.95rem; font-weight: 600;">${sens.id}</h4>
+          <span style="font-size: var(--fs-1); color: var(--text-muted); text-transform: uppercase;">${sens.type === 'water-tank' ? 'Water Tank Sensor' : 'Drain Level Sensor'}</span>
+          <h4 style="font-size: var(--fs-2); font-weight: 600;">${sens.id}</h4>
         </div>
         <span class="node-status-dot ${dotClass}"></span>
       </div>
-      <div style="font-size: 0.8rem; color: var(--text-muted);">${sens.name}<br/>Level: <strong style="font-size: 1rem; color: var(--text-main);">${sens.value} ${sens.unit}</strong></div>
-      ${sens.alert ? `<div style="font-size: 0.75rem; color: var(--accent-amber); font-weight: 600;">⚠️ ${sens.alert}</div>` : `<div style="font-size: 0.75rem; color: var(--accent-emerald);">Status: Normal Operation</div>`}
+      <div style="font-size: var(--fs-1); color: var(--text-muted);">${sens.name}<br/>Level: <strong style="font-size: var(--fs-2); color: var(--text-main);">${sens.value} ${sens.unit}</strong></div>
+      ${sens.alert ? `<div style="font-size: var(--fs-1); color: var(--accent-amber); font-weight: 600;">⚠️ ${sens.alert}</div>` : `<div style="font-size: var(--fs-1); color: var(--accent-emerald);">Status: Normal Operation</div>`}
       <div style="display: flex; gap: 0.5rem; margin-top: auto; padding-top: 0.5rem;">
         <button class="btn btn-secondary btn-sm" onclick="simulateSensorSpike('${sens.id}')">Test Spike</button>
       </div>
@@ -90,13 +90,13 @@ function renderMapView() {
     aqiCard.innerHTML = `
       <div style="display: flex; justify-content: space-between; align-items: flex-start;">
         <div>
-          <span style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Public AQI LED Board</span>
-          <h4 style="font-size: 0.95rem; font-weight: 600;">${aqiBoard.id}</h4>
+          <span style="font-size: var(--fs-1); color: var(--text-muted); text-transform: uppercase;">Public AQI LED Board</span>
+          <h4 style="font-size: var(--fs-2); font-weight: 600;">${aqiBoard.id}</h4>
         </div>
         <span class="node-status-dot dot-active"></span>
       </div>
-      <div style="font-size: 0.8rem; color: var(--text-muted);">${aqiBoard.location}<br/>AQI Index: <strong style="font-size: 1.25rem; color: var(--accent-amber);">${aqiBoard.aqi} (${aqiBoard.category})</strong></div>
-      <div style="font-size: 0.75rem; color: var(--text-muted);">PM2.5: ${aqiBoard.pm25} µg/m³ | Temp: ${aqiBoard.temperatureC}°C</div>
+      <div style="font-size: var(--fs-1); color: var(--text-muted);">${aqiBoard.location}<br/>AQI Index: <strong style="font-size: var(--fs-3); color: var(--accent-amber);">${aqiBoard.aqi} (${aqiBoard.category})</strong></div>
+      <div style="font-size: var(--fs-1); color: var(--text-muted);">PM2.5: ${aqiBoard.pm25} µg/m³ | Temp: ${aqiBoard.temperatureC}°C</div>
     `;
     canvas.appendChild(aqiCard);
   }
@@ -109,13 +109,13 @@ function renderMapView() {
     card.innerHTML = `
       <div style="display: flex; justify-content: space-between; align-items: flex-start;">
         <div>
-          <span style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Garbage EV Van GPS</span>
-          <h4 style="font-size: 0.95rem; font-weight: 600;">${van.vehicleNumber}</h4>
+          <span style="font-size: var(--fs-1); color: var(--text-muted); text-transform: uppercase;">Garbage EV Van GPS</span>
+          <h4 style="font-size: var(--fs-2); font-weight: 600;">${van.vehicleNumber}</h4>
         </div>
         <span class="node-status-dot dot-active"></span>
       </div>
-      <div style="font-size: 0.8rem; color: var(--text-muted);">Driver: ${van.driverName}<br/>Route: ${van.route}<br/>Bin Load: <strong>${van.binLoadPct}% Full</strong></div>
-      <div style="font-size: 0.75rem; color: var(--accent-blue);">📍 ${van.location}</div>
+      <div style="font-size: var(--fs-1); color: var(--text-muted);">Driver: ${van.driverName}<br/>Route: ${van.route}<br/>Bin Load: <strong>${van.binLoadPct}% Full</strong></div>
+      <div style="font-size: var(--fs-1); color: var(--accent-blue);">📍 ${van.location}</div>
     `;
     canvas.appendChild(card);
   });
@@ -191,7 +191,7 @@ function renderSvgPins() {
 
     const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
     text.setAttribute('x', coords.x); text.setAttribute('y', coords.y - 14);
-    text.setAttribute('fill', '#f8fafc'); text.setAttribute('font-size', '9');
+    text.setAttribute('fill', '#f8fafc'); text.setAttribute('font-size', '12');
     text.setAttribute('font-weight', '600'); text.setAttribute('text-anchor', 'middle');
     text.textContent = node.id.replace('SENS-','').replace('AQI-','');
 
@@ -219,7 +219,7 @@ function renderVanPins() {
     rect.setAttribute('fill', '#38bdf8'); rect.setAttribute('stroke', '#ffffff'); rect.setAttribute('stroke-width', '1');
     const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
     text.setAttribute('x', x); text.setAttribute('y', y-12);
-    text.setAttribute('fill', '#38bdf8'); text.setAttribute('font-size', '9');
+    text.setAttribute('fill', '#38bdf8'); text.setAttribute('font-size', '12');
     text.setAttribute('font-weight', '600'); text.setAttribute('text-anchor', 'middle');
     text.textContent = van.vehicleNumber.split('-').pop();
     g.appendChild(rect); g.appendChild(text);
@@ -272,7 +272,7 @@ function renderRiskStrip() {
   strip.innerHTML = risks.map(r => `
     <div class="risk-card risk-${r.level}">
       <span>${r.icon}</span>
-      <span style="font-size:0.8rem;">${r.text}</span>
+      <span style="font-size:var(--fs-1);">${r.text}</span>
     </div>
   `).join('');
 }
@@ -283,9 +283,9 @@ function renderMapSummary() {
   const totalLights = _data().nodes.streetlights.length;
   const activeFaults = _data().nodes.streetlights.filter(s => s.fault).length + _data().nodes.sensors.filter(s => s.status === 'warning').length;
   summaryBox.innerHTML = `
-    <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.875rem;"><span>Active Pilot Nodes:</span><strong>${totalLights} Streetlights, 4 Sensors, 2 Vans, 1 AQI Board</strong></div>
-    <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.875rem; margin-top: 0.5rem;"><span>Corridor Coverage:</span><strong style="color: var(--accent-emerald);">Nagpur Road & Balaji Town (~1 km²)</strong></div>
-    <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.875rem; margin-top: 0.5rem;"><span>Current Faults / Alerts:</span><strong style="color: ${activeFaults > 0 ? 'var(--accent-rose)' : 'var(--accent-emerald)'};">${activeFaults} Active</strong></div>
+    <div style="display: flex; justify-content: space-between; align-items: center; font-size: var(--fs-2);"><span>Active Pilot Nodes:</span><strong>${totalLights} Streetlights, 4 Sensors, 2 Vans, 1 AQI Board</strong></div>
+    <div style="display: flex; justify-content: space-between; align-items: center; font-size: var(--fs-2); margin-top: 0.5rem;"><span>Corridor Coverage:</span><strong style="color: var(--accent-emerald);">Nagpur Road & Balaji Town (~1 km²)</strong></div>
+    <div style="display: flex; justify-content: space-between; align-items: center; font-size: var(--fs-2); margin-top: 0.5rem;"><span>Current Faults / Alerts:</span><strong style="color: ${activeFaults > 0 ? 'var(--accent-rose)' : 'var(--accent-emerald)'};">${activeFaults} Active</strong></div>
   `;
 }
 

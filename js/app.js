@@ -103,7 +103,7 @@ function renderCitizenMode() {
   area.innerHTML = `
     <div class="glass-panel" style="padding:1rem 1rem 0.75rem; margin-bottom:0.75rem; display:flex; flex-direction:column; gap:0.6rem;">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <div style="font-size:1.05rem; font-weight:700; color:#F8FAFC;">${tod.label}, Umred</div>
+        <div style="font-size:var(--fs-2); font-weight:700; color:#F8FAFC;">${tod.label}, Umred</div>
         <div class="citizen-utility-bar" style="display:flex; align-items:center; gap:8px;">
           <button class="citizen-bell-btn" id="citizen-bell-btn-rendered" onclick="ringBell()" aria-label="Notifications">
             🔔
@@ -112,77 +112,77 @@ function renderCitizenMode() {
           </button>
         </div>
       </div>
-      <div style="font-size:0.75rem; color:rgba(248,250,252,0.6); font-weight:600; letter-spacing:0.04em; text-transform:uppercase;">Umred Model Smart Zone • Live Command</div>
+      <div style="font-size:var(--fs-1); color:rgba(248,250,252,0.6); font-weight:600; letter-spacing:0.04em; text-transform:uppercase;">Umred Model Smart Zone • Live Command</div>
     </div>
 
     <div style="display:flex; gap:8px; overflow-x:auto; padding:0 0.5rem; margin-bottom:0.75rem; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;">
-      ${stories.map(s=>`<button onclick="openStory('${s}')" style="flex:0 0 auto; width:72px; height:72px; border-radius:50%; border:1px solid rgba(255,255,255,0.14); background:rgba(255,255,255,0.06); color:#F8FAFC; font-size:0.68rem; font-weight:700; cursor:pointer; scroll-snap-align: start; display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px; position:relative; overflow:hidden; box-shadow:0 4px 16px rgba(0,0,0,0.35); backdrop-filter:blur(8px);"><div style="font-size:1.3rem;">${s==='Water'?'💧':s==='Power'?'⚡':s==='Van Live'?'🚛':s==='AQI'?'🌬️':s==='Events'?'📅':'🏷️'}</div><span style="font-size:0.6rem; letter-spacing:0.02em;">${s}</span></button>`).join('')}
+      ${stories.map(s=>`<button onclick="openStory('${s}')" style="flex:0 0 auto; width:72px; height:72px; border-radius:50%; border:1px solid rgba(255,255,255,0.14); background:rgba(255,255,255,0.06); color:#F8FAFC; font-size:var(--fs-1); font-weight:700; cursor:pointer; scroll-snap-align: start; display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px; position:relative; overflow:hidden; box-shadow:0 4px 16px rgba(0,0,0,0.35); backdrop-filter:blur(8px);"><div style="font-size:var(--fs-3);">${s==='Water'?'💧':s==='Power'?'⚡':s==='Van Live'?'🚛':s==='AQI'?'🌬️':s==='Events'?'📅':'🏷️'}</div><span style="font-size:var(--fs-1); letter-spacing:0.02em;">${s}</span></button>`).join('')}
     </div>
 
 
     <div class="glass-panel" style="padding:0.85rem 1rem; margin-bottom:0.75rem;">
-      <div style="font-size:0.78rem; font-weight:700; letter-spacing:0.08em; color:rgba(248,250,252,0.7); text-transform:uppercase; margin-bottom:0.5rem;">Today at a Glance</div>
+      <div style="font-size:var(--fs-1); font-weight:700; letter-spacing:0.08em; color:rgba(248,250,252,0.7); text-transform:uppercase; margin-bottom:0.5rem;">Today at a Glance</div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
         <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.10);border-radius:14px;padding:0.75rem;">
-          <div style="font-size:0.72rem;color:#2DD4BF;font-weight:700;">Water Timing</div>
-          <div style="font-size:0.82rem;font-weight:700;color:#F8FAFC;margin-top:2px;">${timing.water||'—'}</div>
-          <div style="font-size:0.7rem;color:rgba(248,250,252,0.6);margin-top:2px;">Sector: ${sector}</div>
+          <div style="font-size:var(--fs-1);color:#2DD4BF;font-weight:700;">Water Timing</div>
+          <div style="font-size:var(--fs-2);font-weight:700;color:#F8FAFC;margin-top:2px;">${timing.water||'—'}</div>
+          <div style="font-size:var(--fs-1);color:rgba(248,250,252,0.6);margin-top:2px;">Sector: ${sector}</div>
         </div>
         <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.10);border-radius:14px;padding:0.75rem;">
-          <div style="font-size:0.72rem;color:#E5C07B;font-weight:700;">Power / Maintenance</div>
-          <div style="font-size:0.82rem;font-weight:700;color:#F8FAFC;margin-top:2px;">Stable</div>
-          <div style="font-size:0.7rem;color:rgba(248,250,252,0.6);margin-top:2px;">No outages today</div>
+          <div style="font-size:var(--fs-1);color:#E5C07B;font-weight:700;">Power / Maintenance</div>
+          <div style="font-size:var(--fs-2);font-weight:700;color:#F8FAFC;margin-top:2px;">Stable</div>
+          <div style="font-size:var(--fs-1);color:rgba(248,250,252,0.6);margin-top:2px;">No outages today</div>
         </div>
       </div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
         <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.10);border-radius:14px;padding:0.75rem;">
-          <div style="font-size:0.72rem;color:#2DD4BF;font-weight:700;">Office Hours</div>
-          <div style="font-size:0.82rem;font-weight:700;color:#F8FAFC;margin-top:2px;">Open till 2:00 PM</div>
-          <div style="font-size:0.7rem;color:rgba(248,250,252,0.6);margin-top:2px;">Nagar Parishad</div>
+          <div style="font-size:var(--fs-1);color:#2DD4BF;font-weight:700;">Office Hours</div>
+          <div style="font-size:var(--fs-2);font-weight:700;color:#F8FAFC;margin-top:2px;">Open till 2:00 PM</div>
+          <div style="font-size:var(--fs-1);color:rgba(248,250,252,0.6);margin-top:2px;">Nagar Parishad</div>
         </div>
         <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.10);border-radius:14px;padding:0.75rem;">
-          <div style="font-size:0.72rem;color:#E5C07B;font-weight:700;">Live AQI</div>
-          <div style="font-size:0.82rem;font-weight:700;color:#FBBF24;font-variant-numeric:tabular-nums;margin-top:2px;">${appData.nodes.aqiBoard.aqi}</div>
-          <div style="font-size:0.7rem;color:rgba(248,250,252,0.6);margin-top:2px;">${appData.nodes.aqiBoard.category}</div>
+          <div style="font-size:var(--fs-1);color:#E5C07B;font-weight:700;">Live AQI</div>
+          <div style="font-size:var(--fs-2);font-weight:700;color:#FBBF24;font-variant-numeric:tabular-nums;margin-top:2px;">${appData.nodes.aqiBoard.aqi}</div>
+          <div style="font-size:var(--fs-1);color:rgba(248,250,252,0.6);margin-top:2px;">${appData.nodes.aqiBoard.category}</div>
         </div>
       </div>
     </div>
 
     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:0.75rem;">
-      <button class="btn btn-staff-luxury" onclick="openHelplineDrawer()" style="background:rgba(45,212,191,0.12);border:1px solid rgba(45,212,191,0.35);color:#2DD4BF;font-weight:600;padding:0.55rem 0.9rem;min-height:44px;border-radius:12px;font-size:0.82rem;">📞 Helplines</button>
-      <button class="btn btn-staff-luxury" onclick="openServicesModal()" style="background:rgba(229,192,123,0.12);border:1px solid rgba(229,192,123,0.35);color:#E5C07B;font-weight:600;padding:0.55rem 0.9rem;min-height:44px;border-radius:12px;font-size:0.82rem;">📄 Quick Services</button>
-      <button class="btn btn-staff-luxury" onclick="openWhatsAppOptIn()" style="background:linear-gradient(135deg,#E5C07B,#D9AE62);color:#070C14;font-weight:700;padding:0.55rem 0.9rem;min-height:44px;border-radius:12px;font-size:0.82rem;">💬 WhatsApp Alerts</button>
-      <button class="btn btn-staff-luxury" onclick="openCitizenCard()" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);color:#F8FAFC;font-weight:600;padding:0.55rem 0.9rem;min-height:44px;border-radius:12px;font-size:0.82rem;">🪪 Citizen Card</button>
+      <button class="btn btn-staff-luxury" onclick="openHelplineDrawer()" style="background:rgba(45,212,191,0.12);border:1px solid rgba(45,212,191,0.35);color:#2DD4BF;font-weight:600;padding:0.55rem 0.9rem;min-height:44px;border-radius:12px;font-size:var(--fs-2);">📞 Helplines</button>
+      <button class="btn btn-staff-luxury" onclick="openServicesModal()" style="background:rgba(229,192,123,0.12);border:1px solid rgba(229,192,123,0.35);color:#E5C07B;font-weight:600;padding:0.55rem 0.9rem;min-height:44px;border-radius:12px;font-size:var(--fs-2);">📄 Quick Services</button>
+      <button class="btn btn-staff-luxury" onclick="openWhatsAppOptIn()" style="background:linear-gradient(135deg,#E5C07B,#D9AE62);color:#070C14;font-weight:700;padding:0.55rem 0.9rem;min-height:44px;border-radius:12px;font-size:var(--fs-2);">💬 WhatsApp Alerts</button>
+      <button class="btn btn-staff-luxury" onclick="openCitizenCard()" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);color:#F8FAFC;font-weight:600;padding:0.55rem 0.9rem;min-height:44px;border-radius:12px;font-size:var(--fs-2);">🪪 Citizen Card</button>
     </div>
 
     <div style="margin:0.75rem 0 0.4rem;">
-      <h4 style="font-size:0.8rem;font-weight:700;color:rgba(248,250,252,0.85);">Sector Leaderboard</h4>
+      <h4 style="font-size:var(--fs-1);font-weight:700;color:rgba(248,250,252,0.85);">Sector Leaderboard</h4>
       ${['Nagpur Road / Bypass','Balaji Town','Giradkar Layout'].map(sec => {
         const secTickets = (appData.tickets||[]).filter(t=> (t.location||'').includes(sec.split(' ')[0]));
         const resolved = secTickets.filter(t=>t.status==='Resolved').length;
         const pct = secTickets.length ? Math.round(resolved/secTickets.length*100) : 100;
-        return `<div style="margin-bottom:0.5rem;"><div style="display:flex;justify-content:space-between;font-size:0.78rem;color:#F8FAFC;"><span>${sec}</span><span style="font-variant-numeric:tabular-nums;color:#E5C07B;font-weight:700;">${pct}%</span></div><div style="background:rgba(255,255,255,0.08);border-radius:6px;height:6px;overflow:hidden;"><div style="background:linear-gradient(90deg,#E5C07B,#D9AE62);width:${pct}%;height:100%;"></div></div></div>`;
+        return `<div style="margin-bottom:0.5rem;"><div style="display:flex;justify-content:space-between;font-size:var(--fs-1);color:#F8FAFC;"><span>${sec}</span><span style="font-variant-numeric:tabular-nums;color:#E5C07B;font-weight:700;">${pct}%</span></div><div style="background:rgba(255,255,255,0.08);border-radius:6px;height:6px;overflow:hidden;"><div style="background:linear-gradient(90deg,#E5C07B,#D9AE62);width:${pct}%;height:100%;"></div></div></div>`;
       }).join('')}
     </div>
 
     <div style="margin-top:0.75rem;">
-      <h4 style="font-size:0.8rem;font-weight:700;color:rgba(248,250,252,0.85);margin-bottom:0.5rem;">Before vs After Smart Umred</h4>
+      <h4 style="font-size:var(--fs-1);font-weight:700;color:rgba(248,250,252,0.85);margin-bottom:0.5rem;">Before vs After Smart Umred</h4>
       <div id="ba-citizen"></div>
     </div>
 
     <div style="margin-top:0.75rem;">
-      <h4 style="font-size:0.8rem;font-weight:700;color:rgba(248,250,252,0.85);margin-bottom:0.75rem;">Umred Spotlight — Sponsored</h4>
+      <h4 style="font-size:var(--fs-1);font-weight:700;color:rgba(248,250,252,0.85);margin-bottom:0.75rem;">Umred Spotlight — Sponsored</h4>
       <div style="display:flex; gap:10px; overflow-x:auto; padding:0 0.5rem; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none;">
         ${activeAds.map(a=>`
           <div style="flex:0 0 auto; width:250px; scroll-snap-align: start; background:linear-gradient(135deg,#0a1324,#050911);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:0.6rem;overflow:hidden;position:relative;">
-            <div style="position:absolute;top:8px;left:8px;font-size:0.62rem;font-weight:800;letter-spacing:0.1em;color:#070C14;background:linear-gradient(135deg,#F3D99B,#D9AE62);padding:2px 8px;border-radius:6px;">SPONSORED</div>
-            <div style="height:90px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);margin-bottom:0.6rem;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">${a.type==='video'?'🎬':'📄'}</div>
-            <div style="font-weight:700;color:#F8FAFC;font-size:0.88rem;line-height:1.15;">${a.title}</div>
-            <div style="font-size:0.72rem;color:rgba(248,250,252,0.65);margin-top:3px;line-height:1.3;">${a.offer}</div>
-            <div style="font-size:0.68rem;color:#2DD4BF;font-weight:700;margin-top:4px;">${a.location}</div>
+            <div style="position:absolute;top:8px;left:8px;font-size:var(--fs-1);font-weight:800;letter-spacing:0.1em;color:#070C14;background:linear-gradient(135deg,#F3D99B,#D9AE62);padding:2px 8px;border-radius:6px;">SPONSORED</div>
+            <div style="height:90px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);margin-bottom:0.6rem;display:flex;align-items:center;justify-content:center;font-size:var(--fs-3);">${a.type==='video'?'🎬':'📄'}</div>
+            <div style="font-weight:700;color:#F8FAFC;font-size:var(--fs-2);line-height:1.15;">${a.title}</div>
+            <div style="font-size:var(--fs-1);color:rgba(248,250,252,0.65);margin-top:3px;line-height:1.3;">${a.offer}</div>
+            <div style="font-size:var(--fs-1);color:#2DD4BF;font-weight:700;margin-top:4px;">${a.location}</div>
             <div style="margin-top:0.6rem;display:flex;gap:6px;">
-              <a href="tel:${a.call}" class="btn btn-staff-luxury" style="flex:1;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);color:#F8FAFC;font-size:0.72rem;padding:6px 8px;border-radius:8px;text-align:center;">Call Now</a>
-              <a href="https://wa.me/${a.whatsapp}" class="btn btn-staff-luxury" style="flex:1;background:rgba(45,212,191,0.12);border:1px solid rgba(45,212,191,0.35);color:#2DD4BF;font-size:0.72rem;padding:6px 8px;border-radius:8px;text-align:center;">WhatsApp</a>
+              <a href="tel:${a.call}" class="btn btn-staff-luxury" style="flex:1;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);color:#F8FAFC;font-size:var(--fs-1);padding:6px 8px;border-radius:8px;text-align:center;">Call Now</a>
+              <a href="https://wa.me/${a.whatsapp}" class="btn btn-staff-luxury" style="flex:1;background:rgba(45,212,191,0.12);border:1px solid rgba(45,212,191,0.35);color:#2DD4BF;font-size:var(--fs-1);padding:6px 8px;border-radius:8px;text-align:center;">WhatsApp</a>
             </div>
           </div>`).join('')}
       </div>
@@ -214,7 +214,7 @@ function openStory(key) {
   overlay.className='modal-overlay';
   overlay.id='story-overlay';
   overlay.style.display='flex';
-  overlay.innerHTML=`<div style="padding:1rem;color:#fff;display:flex;justify-content:space-between;align-items:flex-start;"><button onclick="closeStory()" style="background:none;border:none;color:#fff;font-size:1.2rem;cursor:pointer;">✕</button><a id="story-share" class="btn btn-sm" target="_blank" style="font-size:0.75rem;padding:4px 8px;">Share</a></div><div style="flex:1;display:flex;align-items:center;justify-content:center;padding:1rem;"><div id="story-card" style="background:linear-gradient(135deg,#E5C07B,#D9AE62);color:#070C14;border-radius:18px;padding:1.5rem;max-width:340px;width:100%;text-align:center;min-height:240px;display:flex;flex-direction:column;justify-content:center;font-weight:600;"></div></div><div style="padding:1rem;display:flex;gap:0.6rem;justify-content:center;"><button class="btn btn-secondary btn-sm" onclick="prevStory()" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.2);">Prev</button><button class="btn btn-secondary btn-sm" onclick="nextStory()" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.2);">Next</button></div>`;
+  overlay.innerHTML=`<div style="padding:1rem;color:#fff;display:flex;justify-content:space-between;align-items:flex-start;"><button onclick="closeStory()" style="background:none;border:none;color:#fff;font-size:var(--fs-3);cursor:pointer;">✕</button><a id="story-share" class="btn btn-sm" target="_blank" style="font-size:var(--fs-1);padding:4px 8px;">Share</a></div><div style="flex:1;display:flex;align-items:center;justify-content:center;padding:1rem;"><div id="story-card" style="background:linear-gradient(135deg,#E5C07B,#D9AE62);color:#070C14;border-radius:18px;padding:1.5rem;max-width:340px;width:100%;text-align:center;min-height:240px;display:flex;flex-direction:column;justify-content:center;font-weight:600;"></div></div><div style="padding:1rem;display:flex;gap:0.6rem;justify-content:center;"><button class="btn btn-secondary btn-sm" onclick="prevStory()" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.2);">Prev</button><button class="btn btn-secondary btn-sm" onclick="nextStory()" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.2);">Next</button></div>`;
   document.body.appendChild(overlay);
   document.body.classList.add('modal-open');
   renderStory();
@@ -222,7 +222,7 @@ function openStory(key) {
 function renderStory() {
   const s=storySlides[storyIdx];
   const card=document.getElementById('story-card');
-  if (card) card.innerHTML=`<div style="font-size:1.2rem;font-weight:700;margin-bottom:0.5rem;">${s.title}</div><div style="font-size:0.9rem;opacity:0.95;">${s.text}</div>`;
+  if (card) card.innerHTML=`<div style="font-size:var(--fs-3);font-weight:700;margin-bottom:0.5rem;">${s.title}</div><div style="font-size:var(--fs-2);opacity:0.95;">${s.text}</div>`;
   const share=document.getElementById('story-share');
   if (share) share.href=`https://wa.me/?text=${encodeURIComponent(s.title+': '+s.text)}`;
 }
@@ -303,16 +303,16 @@ function openNotifDrawer() {
   const alertHtml = alerts.map(a => {
     const ts = new Date(a.timestamp).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
     const prioColor = a.priority === 'Urgent' ? '#FB7185' : a.priority === 'Notice' ? '#38BDF8' : '#E5C07B';
-    return `<div style="padding:0.9rem; border-bottom:1px solid var(--card-border); background:rgba(255,255,255,0.03);"><div style="display:flex; justify-content:space-between; align-items:flex-start;"><strong style="color:#F8FAFC; font-size:0.9rem;">${a.title}</strong><span style="font-size:0.68rem; padding:2px 8px; border-radius:6px; border:1px solid rgba(255,255,255,0.2); color:${prioColor}; text-transform:uppercase; font-weight:700; letter-spacing:0.03em;">${a.priority}</span></div><span style="font-size:0.72rem; color:rgba(255,255,255,0.55); margin-top:3px; display:block;">${ts}</span><span style="font-size:0.9rem; color:#F8FAFC; margin-top:5px; display:block; line-height:1.4;">${a.message}</span></div>`;
+    return `<div style="padding:0.9rem; border-bottom:1px solid var(--card-border); background:rgba(255,255,255,0.03);"><div style="display:flex; justify-content:space-between; align-items:flex-start;"><strong style="color:#F8FAFC; font-size:var(--fs-2);">${a.title}</strong><span style="font-size:var(--fs-1); padding:2px 8px; border-radius:6px; border:1px solid rgba(255,255,255,0.2); color:${prioColor}; text-transform:uppercase; font-weight:700; letter-spacing:0.03em;">${a.priority}</span></div><span style="font-size:var(--fs-1); color:rgba(255,255,255,0.55); margin-top:3px; display:block;">${ts}</span><span style="font-size:var(--fs-2); color:#F8FAFC; margin-top:5px; display:block; line-height:1.4;">${a.message}</span></div>`;
   }).join('');
   const noticeHtml = notices.map(n => {
     const prioColor = n.urgent ? '#FB7185' : '#38BDF8';
-    return `<div style="padding:0.9rem; border-bottom:1px solid var(--card-border); background:rgba(255,255,255,0.02);"><div style="display:flex; justify-content:space-between; align-items:flex-start;"><strong style="color:#F8FAFC; font-size:0.9rem;">${n.title}</strong><span style="font-size:0.68rem; padding:2px 8px; border-radius:6px; border:1px solid rgba(255,255,255,0.2); color:${prioColor}; text-transform:uppercase; font-weight:700; letter-spacing:0.03em;">${n.urgent ? 'Urgent' : 'Notice'}</span></div><span style="font-size:0.72rem; color:rgba(255,255,255,0.55); margin-top:3px; display:block;">${n.date}</span><span style="font-size:0.9rem; color:#F8FAFC; margin-top:5px; display:block; line-height:1.4;">${n.tag ? n.tag + ': ' : ''}${n.title}</span></div>`;
+    return `<div style="padding:0.9rem; border-bottom:1px solid var(--card-border); background:rgba(255,255,255,0.02);"><div style="display:flex; justify-content:space-between; align-items:flex-start;"><strong style="color:#F8FAFC; font-size:var(--fs-2);">${n.title}</strong><span style="font-size:var(--fs-1); padding:2px 8px; border-radius:6px; border:1px solid rgba(255,255,255,0.2); color:${prioColor}; text-transform:uppercase; font-weight:700; letter-spacing:0.03em;">${n.urgent ? 'Urgent' : 'Notice'}</span></div><span style="font-size:var(--fs-1); color:rgba(255,255,255,0.55); margin-top:3px; display:block;">${n.date}</span><span style="font-size:var(--fs-2); color:#F8FAFC; margin-top:5px; display:block; line-height:1.4;">${n.tag ? n.tag + ': ' : ''}${n.title}</span></div>`;
   }).join('');
   const div = document.createElement('div');
   div.className='modal-overlay';
   div.style.display='flex';
-  div.innerHTML = `<div style="background:var(--glass-bg-strong);border:1px solid var(--glass-border);border-radius:22px;max-width:420px;width:92%;max-height:80vh;overflow:auto;-webkit-overflow-scrolling:touch;"><div style="padding:1rem 1.25rem;border-bottom:1px solid var(--glass-border);display:flex;justify-content:space-between;align-items:center;"><strong style="color:#F8FAFC;">Important Notices &amp; Alerts</strong><span style="width:8px;height:8px;background:#FBBF24;border-radius:50%;box-shadow:0 0 10px #FBBF24;"></span><button onclick="closeAllOverlays()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:1.2rem;">✕</button></div>${alertHtml}${noticeHtml}<div style="padding:1rem 1.25rem;"><button class="btn btn-secondary btn-sm" onclick="closeAllOverlays()" style="background:rgba(255,255,255,0.08);color:#2DD4BF;border-color:rgba(45,212,191,0.35);width:100%;min-height:44px;">Done</button></div></div>`;
+  div.innerHTML = `<div style="background:var(--glass-bg-strong);border:1px solid var(--glass-border);border-radius:22px;max-width:420px;width:92%;max-height:80vh;overflow:auto;-webkit-overflow-scrolling:touch;"><div style="padding:1rem 1.25rem;border-bottom:1px solid var(--glass-border);display:flex;justify-content:space-between;align-items:center;"><strong style="color:#F8FAFC;">Important Notices &amp; Alerts</strong><span style="width:8px;height:8px;background:#FBBF24;border-radius:50%;box-shadow:0 0 10px #FBBF24;"></span><button onclick="closeAllOverlays()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:var(--fs-3);">✕</button></div>${alertHtml}${noticeHtml}<div style="padding:1rem 1.25rem;"><button class="btn btn-secondary btn-sm" onclick="closeAllOverlays()" style="background:rgba(255,255,255,0.08);color:#2DD4BF;border-color:rgba(45,212,191,0.35);width:100%;min-height:44px;">Done</button></div></div>`;
   document.body.appendChild(div);
   document.body.classList.add('modal-open');
 }
@@ -321,16 +321,16 @@ function openHelplineDrawer() {
   const div = document.createElement('div');
   div.className='modal-overlay';
   div.style.display='flex';
-  div.innerHTML = `<div style="background:var(--glass-bg-strong);border:1px solid var(--glass-border);border-radius:22px;max-width:420px;width:92%;"><div style="padding:1rem 1.25rem;border-bottom:1px solid var(--glass-border);display:flex;justify-content:space-between;align-items:center;"><strong style="color:#F8FAFC;">Emergency &amp; Civic Helplines</strong><button onclick="closeAllOverlays()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:1.2rem;">✕</button></div>${list}</div>`;
+  div.innerHTML = `<div style="background:var(--glass-bg-strong);border:1px solid var(--glass-border);border-radius:22px;max-width:420px;width:92%;"><div style="padding:1rem 1.25rem;border-bottom:1px solid var(--glass-border);display:flex;justify-content:space-between;align-items:center;"><strong style="color:#F8FAFC;">Emergency &amp; Civic Helplines</strong><button onclick="closeAllOverlays()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:var(--fs-3);">✕</button></div>${list}</div>`;
   document.body.appendChild(div);
   document.body.classList.add('modal-open');
 }
 function openServicesModal() {
-  const list = (appData.documentGuides||[]).map(g => `<div style="padding:0.75rem; border-bottom:1px solid var(--glass-border); background:rgba(255,255,255,0.03);"><strong style="color:#F8FAFC;">${g.title}</strong><br/><span style="font-size:0.8rem; color:rgba(248,250,252,0.75);">Docs: ${g.docs.join(', ')}</span><br/><span style="font-size:0.8rem; color:#E5C07B;">Fee: ${g.fee}</span> <span style="font-size:0.8rem; color:rgba(45,212,191,0.9);">${g.counter}</span></div>`).join('');
+  const list = (appData.documentGuides||[]).map(g => `<div style="padding:0.75rem; border-bottom:1px solid var(--glass-border); background:rgba(255,255,255,0.03);"><strong style="color:#F8FAFC;">${g.title}</strong><br/><span style="font-size:var(--fs-1); color:rgba(248,250,252,0.75);">Docs: ${g.docs.join(', ')}</span><br/><span style="font-size:var(--fs-1); color:#E5C07B;">Fee: ${g.fee}</span> <span style="font-size:var(--fs-1); color:rgba(45,212,191,0.9);">${g.counter}</span></div>`).join('');
   const div = document.createElement('div');
   div.className='modal-overlay';
   div.style.display='flex';
-  div.innerHTML = `<div style="background:var(--glass-bg-strong);border:1px solid var(--glass-border);border-radius:22px;max-width:420px;width:92%;"><div style="padding:1rem 1.25rem;border-bottom:1px solid var(--glass-border);display:flex;justify-content:space-between;align-items:center;"><strong style="color:#F8FAFC;">Quick Services &amp; Document Checklist</strong><button onclick="closeAllOverlays()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:1.2rem;">✕</button></div>${list}</div>`;
+  div.innerHTML = `<div style="background:var(--glass-bg-strong);border:1px solid var(--glass-border);border-radius:22px;max-width:420px;width:92%;"><div style="padding:1rem 1.25rem;border-bottom:1px solid var(--glass-border);display:flex;justify-content:space-between;align-items:center;"><strong style="color:#F8FAFC;">Quick Services &amp; Document Checklist</strong><button onclick="closeAllOverlays()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:var(--fs-3);">✕</button></div>${list}</div>`;
   document.body.appendChild(div);
   document.body.classList.add('modal-open');
 }
@@ -338,7 +338,7 @@ function openWhatsAppOptIn() {
   const div = document.createElement('div');
   div.className='modal-overlay';
   div.style.display='flex';
-  div.innerHTML = `<div style="background:var(--glass-bg-strong);border:1px solid var(--glass-border);border-radius:22px;max-width:420px;width:92%;padding:1.25rem;"><h3 style="color:#F8FAFC;margin-bottom:0.75rem;">Get Daily Alerts on WhatsApp</h3><input id="wa-phone" class="form-input" placeholder="10-digit mobile" style="margin:0.5rem 0;"><div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.75rem;"><label style="font-size:0.8rem;color:rgba(248,250,252,0.85);cursor:pointer;"><input type="checkbox" checked style="accent-color:#E5C07B;"> Power Cuts</label><label style="font-size:0.8rem;color:rgba(248,250,252,0.85);cursor:pointer;"><input type="checkbox" checked style="accent-color:#E5C07B;"> Water Timings</label><label style="font-size:0.8rem;color:rgba(248,250,252,0.85);cursor:pointer;"><input type="checkbox" style="accent-color:#E5C07B;"> Office Hours</label><label style="font-size:0.8rem;color:rgba(248,250,252,0.85);cursor:pointer;"><input type="checkbox" style="accent-color:#E5C07B;"> Events</label></div><button class="btn btn-staff-luxury" onclick="saveWaOptIn()" style="width:100%; background:linear-gradient(135deg,#E5C07B,#D9AE62);color:#070C14;font-weight:700;">Subscribe</button><div id="wa-confirm" style="display:none;margin-top:0.5rem;color:#2DD4BF;font-weight:600;">Subscribed for Daily Alerts ✅</div></div>`;
+  div.innerHTML = `<div style="background:var(--glass-bg-strong);border:1px solid var(--glass-border);border-radius:22px;max-width:420px;width:92%;padding:1.25rem;"><h3 style="color:#F8FAFC;margin-bottom:0.75rem;">Get Daily Alerts on WhatsApp</h3><input id="wa-phone" class="form-input" placeholder="10-digit mobile" style="margin:0.5rem 0;"><div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.75rem;"><label style="font-size:var(--fs-1);color:rgba(248,250,252,0.85);cursor:pointer;"><input type="checkbox" checked style="accent-color:#E5C07B;"> Power Cuts</label><label style="font-size:var(--fs-1);color:rgba(248,250,252,0.85);cursor:pointer;"><input type="checkbox" checked style="accent-color:#E5C07B;"> Water Timings</label><label style="font-size:var(--fs-1);color:rgba(248,250,252,0.85);cursor:pointer;"><input type="checkbox" style="accent-color:#E5C07B;"> Office Hours</label><label style="font-size:var(--fs-1);color:rgba(248,250,252,0.85);cursor:pointer;"><input type="checkbox" style="accent-color:#E5C07B;"> Events</label></div><button class="btn btn-staff-luxury" onclick="saveWaOptIn()" style="width:100%; background:linear-gradient(135deg,#E5C07B,#D9AE62);color:#070C14;font-weight:700;">Subscribe</button><div id="wa-confirm" style="display:none;margin-top:0.5rem;color:#2DD4BF;font-weight:600;">Subscribed for Daily Alerts ✅</div></div>`;
   document.body.appendChild(div);
   document.body.classList.add('modal-open');
 }
@@ -369,20 +369,20 @@ function citizenQuickAction(action) {
     </div>
   `;
   if (action === 'report') {
-    area.innerHTML = navBar + `<p style="color:var(--text-muted); font-size:0.9rem;">Switch to <strong>Command Center → Citizen Portal</strong> tab to submit a detailed report with voice, photo, and instant auto-triage.</p>`;
+    area.innerHTML = navBar + `<p style="color:var(--text-muted); font-size:var(--fs-2);">Switch to <strong>Command Center → Citizen Portal</strong> tab to submit a detailed report with voice, photo, and instant auto-triage.</p>`;
   } else if (action === 'track') {
     const tickets = appData.tickets.slice(0, 5);
     area.innerHTML = navBar + `<h4 style="margin-bottom:0.75rem;">Recent Tickets</h4>` + tickets.map(t =>
-      `<div style="padding:0.5rem; border-bottom:1px solid var(--card-border); font-size:0.85rem;"><strong>${t.id}</strong> — ${t.title} <span class="badge ${t.status==='Resolved'?'badge-resolved':t.status==='In Progress'?'badge-progress':'badge-open'}">${t.status}</span></div>`
+      `<div style="padding:0.5rem; border-bottom:1px solid var(--card-border); font-size:var(--fs-2);"><strong>${t.id}</strong> — ${t.title} <span class="badge ${t.status==='Resolved'?'badge-resolved':t.status==='In Progress'?'badge-progress':'badge-open'}">${t.status}</span></div>`
     ).join('');
   } else if (action === 'van') {
     const vans = appData.nodes.garbageVans;
     area.innerHTML = navBar + `<h4 style="margin-bottom:0.75rem;">🚛 Live Garbage Van ETA</h4>` + vans.map(v =>
-      `<div style="padding:0.5rem; border-bottom:1px solid var(--card-border); font-size:0.85rem;"><strong>${v.vehicleNumber}</strong> — ${v.driverName}<br/>📍 ${v.location} | Bin: ${v.binLoadPct}% | ETA: ~${Math.floor(Math.random()*12)+3} min</div>`
+      `<div style="padding:0.5rem; border-bottom:1px solid var(--card-border); font-size:var(--fs-2);"><strong>${v.vehicleNumber}</strong> — ${v.driverName}<br/>📍 ${v.location} | Bin: ${v.binLoadPct}% | ETA: ~${Math.floor(Math.random()*12)+3} min</div>`
     ).join('');
   } else if (action === 'aqi') {
     const a = appData.nodes.aqiBoard;
-    area.innerHTML = navBar + `<h4 style="margin-bottom:0.75rem;">🌬️ Area Air Quality</h4><div style="font-size:2rem; font-weight:700; color:var(--accent-amber);">${a.aqi}</div><div style="color:var(--text-muted);">${a.category} — ${a.location}</div><div style="font-size:0.85rem; margin-top:0.5rem;">PM2.5: ${a.pm25} µg/m³ | Temp: ${a.temperatureC}°C | Humidity: ${a.humidityPct}%</div>`;
+    area.innerHTML = navBar + `<h4 style="margin-bottom:0.75rem;">🌬️ Area Air Quality</h4><div style="font-size:var(--fs-4); font-weight:700; color:var(--accent-amber);">${a.aqi}</div><div style="color:var(--text-muted);">${a.category} — ${a.location}</div><div style="font-size:var(--fs-2); margin-top:0.5rem;">PM2.5: ${a.pm25} µg/m³ | Temp: ${a.temperatureC}°C | Humidity: ${a.humidityPct}%</div>`;
   }
   applyTranslations();
 }
@@ -431,7 +431,7 @@ function renderFieldOfficialView() {
   section.innerHTML = `
     <div class="card-header no-print">
       <h2 class="card-title" data-i18n="fieldDashboard">🛠️ Field Official Dashboard</h2>
-      <span style="font-size:0.8rem; color:var(--text-muted);">Assigned tickets &amp; field actions</span>
+      <span style="font-size:var(--fs-1); color:var(--text-muted);">Assigned tickets &amp; field actions</span>
     </div>
 
     <!-- KPI Strip: 2x2 mobile, 4-across desktop -->
@@ -494,16 +494,16 @@ function renderFieldTaskCards(tickets) {
       <div class="task-card">
         <div style="display:flex; justify-content:space-between; align-items:flex-start;">
           <div>
-            <strong style="color:var(--text-main); font-size:0.95rem;">${t.id}</strong>
+            <strong style="color:var(--text-main); font-size:var(--fs-2);">${t.id}</strong>
             <span class="priority-badge" style="background:rgba(251,113,133,0.15); color:${priorityColor}; border:1px solid rgba(251,113,133,0.3);">${t.priority}</span>
             <span class="sla-badge">${slaBadge}</span>
             <span class="sector-tag">${sectorTag}</span>
           </div>
         </div>
         <div style="margin:0.6rem 0;">
-          <div style="font-size:0.82rem; color:var(--text-main); line-height:1.4;">${t.title}</div>
-          <div style="font-size:0.72rem; color:var(--text-muted); margin-top:2px;">📍 ${t.location}</div>
-          <div style="font-size:0.72rem; color:var(--text-muted);">Reported by ${t.citizenName}</div>
+          <div style="font-size:var(--fs-2); color:var(--text-main); line-height:1.4;">${t.title}</div>
+          <div style="font-size:var(--fs-1); color:var(--text-muted); margin-top:2px;">📍 ${t.location}</div>
+          <div style="font-size:var(--fs-1); color:var(--text-muted);">Reported by ${t.citizenName}</div>
         </div>
         <div style="display:flex; flex-direction:column; gap:0.5rem; margin-top:auto;">
           <button class="action-btn btn-start" onclick="startFieldTask('${t.id}')">
@@ -573,9 +573,9 @@ async function addFieldNote(ticketId) {
     <div style="background:var(--glass-bg-strong); border:1px solid var(--glass-border); border-radius:var(--radius); max-width:420px; width:92%; padding:1.25rem; display:flex; flex-direction:column; gap:0.75rem;">
       <div style="display:flex; justify-content:space-between; align-items:center;">
         <strong style="color:var(--text-main);">Add Field Note / Photo</strong>
-        <button onclick="closeAllOverlays()" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:1.2rem;">✕</button>
+        <button onclick="closeAllOverlays()" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:var(--fs-3);">✕</button>
       </div>
-      <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;">Ticket ${ticketId}</div>
+      <div style="font-size:var(--fs-1);color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;">Ticket ${ticketId}</div>
       <textarea id="field-note-text" class="form-input" rows="3" placeholder="Add a field note (work done, parts used, observations)..."></textarea>
       <div style="display:flex; gap:0.5rem; margin-bottom:0.5rem;">
         <input type="file" id="field-note-photo" accept="image/*" class="form-input" style="padding:0.4rem;">
@@ -634,7 +634,7 @@ function renderCommissionerView() {
   section.innerHTML = `
     <div class="card-header no-print">
       <h2 class="card-title" data-i18n="commissionerDashboard">🏛️ Commissioner Dashboard</h2>
-      <span style="font-size:0.8rem; color:var(--text-muted);">Executive oversight — Umred Pilot Zone</span>
+      <span style="font-size:var(--fs-1); color:var(--text-muted);">Executive oversight — Umred Pilot Zone</span>
     </div>
 
     <!-- Executive KPI Cards -->
@@ -660,8 +660,8 @@ function renderCommissionerView() {
     <!-- Dept Breakdown -->
     <div style="display:flex; flex-direction:column; gap:0.75rem; margin-bottom:1.5rem;">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <strong style="color:var(--text-main); font-size:1rem;" data-i18n="deptBreakdown">Department Breakdown</strong>
-        <span style="font-size:0.75rem; color:var(--text-muted);">SLA watch</span>
+        <strong style="color:var(--text-main); font-size:var(--fs-2);" data-i18n="deptBreakdown">Department Breakdown</strong>
+        <span style="font-size:var(--fs-1); color:var(--text-muted);">SLA watch</span>
       </div>
       ${depts.map(dept => {
         const deptTickets = tickets.filter(t => t.department === dept);
@@ -674,7 +674,7 @@ function renderCommissionerView() {
               <span style="font-weight:700; color:var(--accent-blue);">${pct}%</span>
             </div>
             <div class="sla-bar"><div class="sla-bar-fill" style="width:${pct}%;"></div></div>
-            <div style="font-size:0.7rem; color:var(--text-muted); margin-top:0.25rem;">${pct === 100 ? 'All resolved' : deptResolved + ' resolved'}</div>
+            <div style="font-size:var(--fs-1); color:var(--text-muted); margin-top:0.25rem;">${pct === 100 ? 'All resolved' : deptResolved + ' resolved'}</div>
           </div>
         `;
       }).join('')}
@@ -682,7 +682,7 @@ function renderCommissionerView() {
 
     <!-- SLA Watch List -->
     <div class="sla-watch-list">
-      <strong style="color:var(--text-main); font-size:1rem;" data-i18n="slaWatchList">SLA Watch List — Escalations</strong>
+      <strong style="color:var(--text-main); font-size:var(--fs-2);" data-i18n="slaWatchList">SLA Watch List — Escalations</strong>
       ${watchList.length ? watchList.map(t => {
         const prioClass = t.priority === 'Critical' ? 'critical' : t.priority === 'High' ? 'high' : t.priority === 'Medium' ? 'medium' : 'low';
         return `
@@ -692,7 +692,7 @@ function renderCommissionerView() {
               <div class="item-sla">${t.slaWindow || 'Standard'}</div>
               <div class="item-status" style="color:var(--text-muted);">${t.status} • ${t.department}</div>
             </div>
-            <div style="font-size:0.7rem; color:var(--text-muted); white-space:nowrap;">${t.location}</div>
+            <div style="font-size:var(--fs-1); color:var(--text-muted); white-space:nowrap;">${t.location}</div>
           </div>
         `;
       }).join('') : `<div class="glass-panel" style="padding:1rem; text-align:center; color:var(--text-muted);">No escalation items pending.</div>`}

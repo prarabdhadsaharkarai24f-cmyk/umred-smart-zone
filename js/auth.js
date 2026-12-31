@@ -292,7 +292,7 @@ function renderDemoCreds() {
   if (!box) return;
   box.innerHTML = `
     <details style="margin-top:0.75rem;">
-      <summary style="cursor:pointer; font-size:0.8rem; color:var(--text-muted);">Demo Credentials</summary>
+      <summary style="cursor:pointer; font-size:var(--fs-1); color:var(--text-muted);">Demo Credentials</summary>
       <div style="display:flex; flex-direction:column; gap:0.4rem; margin-top:0.5rem;">
         <button class="btn btn-secondary btn-sm" onclick="fillCreds('official','umred2026')">Field Official</button>
         <button class="btn btn-secondary btn-sm" onclick="fillCreds('commissioner','council2026')">Higher Official</button>
