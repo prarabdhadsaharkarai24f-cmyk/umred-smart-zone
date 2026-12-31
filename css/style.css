@@ -1942,4 +1942,4 @@ html, body { overflow-x: hidden !important; }
 .header-hero-sub {
   text-align: center;
 }
-.header-metrics-strip { margin: var(--s-1) auto; }
+.header-metrics-strip { margin: var(--s-2) auto; display: table; }

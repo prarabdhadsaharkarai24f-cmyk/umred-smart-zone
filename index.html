@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Umred Model Smart Zone | Command Center</title>
-  <link rel="stylesheet" href="css/style.css?v=grid8-type4-v2">
+  <link rel="stylesheet" href="css/style.css?v=grid8-final">
 </head>
 <body>
   <!-- Pillar 2: Ambient background lighting (GPU-only) -->
@@ -133,7 +133,7 @@
     <nav class="sidebar-nav" id="sidebar-nav">
       <div class="nav-section-label">Overview</div>
       <a class="nav-item active" data-view="map" onclick="switchView('map')"><span class="nav-icon">🏠</span> Home / Live Dashboard</a>
-      <a class="nav-item" data-view="map" onclick="switchView('map')"><span class="nav-icon">🗺️</span> Zone Map</a>
+      <a class="nav-item" onclick="switchView('map')"><span class="nav-icon">🗺️</span> Zone Map</a>
       <a class="nav-item" data-view="analytics" onclick="switchView('analytics')"><span class="nav-icon">⚡</span> Energy &amp; Budget</a>
       <a class="nav-item" data-view="analytics" onclick="switchView('analytics')"><span class="nav-icon">🛠️</span> Smart Assets</a>
 
@@ -193,7 +193,7 @@
     <nav class="sidebar-nav" id="drawer-nav">
       <div class="nav-section-label">Overview</div>
       <a class="nav-item active" data-view="map" onclick="switchView('map');toggleDrawer();"><span class="nav-icon">🏠</span> Home / Live Dashboard</a>
-      <a class="nav-item" data-view="map" onclick="switchView('map');toggleDrawer();"><span class="nav-icon">🗺️</span> Zone Map</a>
+      <a class="nav-item" onclick="switchView('map');toggleDrawer();"><span class="nav-icon">🗺️</span> Zone Map</a>
       <a class="nav-item" data-view="analytics" onclick="switchView('analytics');toggleDrawer();"><span class="nav-icon">⚡</span> Energy &amp; Budget</a>
       <a class="nav-item" data-view="analytics" onclick="switchView('analytics');toggleDrawer();"><span class="nav-icon">🛠️</span> Smart Assets</a>
       <div class="nav-divider"></div>
@@ -302,7 +302,7 @@
       <span class="title-light-beam" aria-hidden="true"></span>
       <p data-i18n="subtitle" class="header-hero-sub">Nagpur Road / Bypass &amp; Balaji Town Municipal Command Center</p>
     </div>
-    <div class="header-metrics-strip" style="position:relative; z-index:2; display:inline-flex; align-items:center; gap:10px; padding:6px 16px; border-radius:999px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); font-variant-numeric:tabular-nums;">
+    <div class="header-metrics-strip" style="position:relative; z-index:2; display:table; margin:var(--s-2) auto; align-items:center; gap:10px; padding:6px 16px; border-radius:999px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); font-variant-numeric:tabular-nums;">
       <span class="metric-item" style="display:inline-flex; align-items:center; gap:4px; font-variant-numeric:tabular-nums;">Health: <strong id="header-health" style="color:#34D399;">94.2%</strong></span>
       <span class="metric-divider" style="opacity:0.4;">·</span>
       <span class="metric-item" style="display:inline-flex; align-items:center; gap:4px; font-variant-numeric:tabular-nums;">Faults: <strong id="header-faults" style="color:#FB7185;">3</strong></span>
@@ -756,15 +756,15 @@
   </nav>
 
   <!-- Scripts -->
-  <script src="js/store.js?v=grid8-type4-v2"></script>
-  <script src="js/i18n.js?v=grid8-type4-v2"></script>
-  <script src="js/auth.js?v=grid8-type4-v2"></script>
-  <script src="js/app.js?v=grid8-type4-v2"></script>
-  <script src="js/map.js?v=grid8-type4-v2"></script>
-  <script src="js/portal.js?v=grid8-type4-v2"></script>
-  <script src="js/api.js?v=grid8-type4-v2"></script>
-  <script src="js/analytics.js?v=grid8-type4-v2"></script>
-  <script src="js/report.js?v=grid8-type4-v2"></script>
-  <script src="js/spatial-ui.js?v=grid8-type4-v2"></script>
+  <script src="js/store.js?v=grid8-final"></script>
+  <script src="js/i18n.js?v=grid8-final"></script>
+  <script src="js/auth.js?v=grid8-final"></script>
+  <script src="js/app.js?v=grid8-final"></script>
+  <script src="js/map.js?v=grid8-final"></script>
+  <script src="js/portal.js?v=grid8-final"></script>
+  <script src="js/api.js?v=grid8-final"></script>
+  <script src="js/analytics.js?v=grid8-final"></script>
+  <script src="js/report.js?v=grid8-final"></script>
+  <script src="js/spatial-ui.js?v=grid8-final"></script>
 </body>
 </html>
