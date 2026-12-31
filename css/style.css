@@ -1595,3 +1595,268 @@ button, .btn, .citizen-card, .bottom-nav-item, .nav-item, .tab-btn {
 button:active, .btn:active, .citizen-card:active, .bottom-nav-item:active, .nav-item:active, .tab-btn:active {
   transform: scale(0.96);
 }
+
+/* ============================================================
+   Spatial Redesign — 7 UI Pillars (glass depth, ambient light,
+   kinetic type, scrollytelling, intent-adaptive, oversized type)
+   ============================================================ */
+
+/* ---------- 1. Three-tier glass surface tokens ---------- */
+:root {
+  --glass-base: linear-gradient(155deg, rgba(255,255,255,0.055) 0%, rgba(255,255,255,0.016) 100%);
+  --glass-elevated: linear-gradient(155deg, rgba(255,255,255,0.095) 0%, rgba(255,255,255,0.03) 100%);
+  --glass-overlay: linear-gradient(155deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.05) 100%);
+  --glass-specular: rgba(255,255,255,0.16);
+  --glass-elev-shadow: 0 18px 40px rgba(0,0,0,0.38), 0 2px 8px rgba(0,0,0,0.22);
+  --glass-blur-base: blur(14px) saturate(150%);
+  --glass-blur-elev: blur(22px) saturate(165%);
+  --glass-blur-overlay: blur(32px) saturate(180%);
+}
+
+.glass-base {
+  background: var(--glass-base);
+  border: 1px solid var(--glass-specular);
+  backdrop-filter: var(--glass-blur-base);
+  -webkit-backdrop-filter: var(--glass-blur-base);
+  box-shadow: var(--glass-elev-shadow);
+}
+.glass-elevated {
+  background: var(--glass-elevated);
+  border: 1px solid var(--glass-specular);
+  backdrop-filter: var(--glass-blur-elev);
+  -webkit-backdrop-filter: var(--glass-blur-elev);
+  box-shadow: var(--glass-elev-shadow);
+}
+.glass-overlay {
+  background: var(--glass-overlay);
+  border: 1px solid var(--glass-specular);
+  backdrop-filter: var(--glass-blur-overlay);
+  -webkit-backdrop-filter: var(--glass-blur-overlay);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 4px 12px rgba(0,0,0,0.25);
+}
+
+/* Directional specular top-edge (apply to cards) */
+.glass-specular-top::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.16), transparent);
+  pointer-events: none;
+}
+
+/* Solid fallback when backdrop-filter unsupported */
+@supports not (backdrop-filter: blur(1px)) {
+  .glass-base, .glass-elevated, .glass-overlay,
+  .glass-bento, .card, .glass-panel {
+    background: rgba(15,17,32,0.92) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+/* ---------- 2. Ambient background lighting (GPU-only) ---------- */
+.ambient-light-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.ambient-pool {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  will-change: transform, opacity;
+  mix-blend-mode: screen;
+  opacity: 0.55;
+  animation: ambient-drift 38s ease-in-out infinite alternate;
+}
+.ambient-pool.gold { background: radial-gradient(circle, rgba(229,192,123,0.22) 0%, transparent 65%); }
+.ambient-pool.teal { background: radial-gradient(circle, rgba(45,212,191,0.18) 0%, transparent 65%); }
+.ambient-pool.indigo { background: radial-gradient(circle, rgba(99,102,241,0.20) 0%, transparent 65%); }
+.ambient-pool.p1 { width: 55vw; height: 55vw; top: -15vw; left: -10vw; }
+.ambient-pool.p2 { width: 48vw; height: 48vw; bottom: -12vw; right: -8vw; animation-delay: -12s; }
+.ambient-pool.p3 { width: 42vw; height: 42vw; top: 40%; left: 35%; animation-delay: -24s; }
+@keyframes ambient-drift {
+  0%   { transform: translate(0,0) scale(1); }
+  50%  { transform: translate(3vw, 2vw) scale(1.06); }
+  100% { transform: translate(-2vw, 4vw) scale(0.96); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ambient-pool { animation: none !important; }
+}
+
+/* ---------- 3. Immersive navigation ---------- */
+nav, .sidebar-nav, .drawer-nav { scroll-behavior: smooth; }
+.nav-item[aria-current="page"],
+.bottom-nav-item[aria-current="page"],
+.tab-btn[aria-current="page"] {
+  background: linear-gradient(90deg, rgba(129,140,248,0.28), rgba(168,85,247,0.14));
+  border-color: rgba(129,140,248,0.35);
+  color: #fff;
+  font-weight: 600;
+}
+/* Focus rings (Champagne Gold) */
+:focus-visible {
+  outline: 2px solid #E5C07B !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 4px rgba(229,192,123,0.25) !important;
+  border-radius: 8px;
+}
+button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid #E5C07B !important;
+  outline-offset: 2px !important;
+}
+
+/* Safe-area floating bottom pill (iPhone) */
+@media (max-width: 1023px) {
+  .bottom-nav {
+    bottom: env(safe-area-inset-bottom, 0);
+    margin-bottom: 0;
+    border-radius: 24px 24px 0 0;
+  }
+  .mobile-header {
+    top: env(safe-area-inset-top, 0);
+  }
+  main.main-content, main.app-container {
+    padding-bottom: calc(100px + env(safe-area-inset-bottom));
+  }
+}
+
+/* ---------- 4. Kinetic typography ---------- */
+.kinetic-reveal {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.kinetic-reveal .kinetic-inner {
+  display: inline-block;
+  transform: translateY(110%);
+  opacity: 0;
+  animation: kinetic-slide 0.42s cubic-bezier(0.22,1,0.36,1) forwards;
+}
+@keyframes kinetic-slide {
+  to { transform: translateY(0); opacity: 1; }
+}
+.kinetic-count {
+  font-variant-numeric: tabular-nums;
+  transition: transform 0.22s cubic-bezier(0.22,1,0.36,1), opacity 0.22s;
+}
+.kinetic-count.bump { transform: scale(1.08); opacity: 0.85; }
+
+/* ---------- 6. Intent-adaptive: contextual next-step bar ---------- */
+.next-step-bar {
+  position: fixed;
+  bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%) translateY(120%);
+  z-index: 9999;
+  background: var(--glass-overlay);
+  border: 1px solid var(--glass-specular);
+  backdrop-filter: var(--glass-blur-overlay);
+  -webkit-backdrop-filter: var(--glass-blur-overlay);
+  border-radius: 16px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #F8FAFC;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+  transition: transform 0.35s cubic-bezier(0.22,1,0.36,1), opacity 0.35s;
+  opacity: 0;
+  pointer-events: none;
+  max-width: 92vw;
+}
+.next-step-bar.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+.next-step-bar .ns-btn {
+  background: linear-gradient(135deg, #E5C07B, #D9AE62);
+  color: #070C14;
+  border: none;
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-weight: 700;
+  font-size: 0.78rem;
+  cursor: pointer;
+  min-height: 36px;
+}
+
+/* Toast preview (non-blocking) */
+.toast-preview {
+  position: fixed;
+  top: calc(16px + env(safe-area-inset-top, 0px));
+  right: 16px;
+  z-index: 100001;
+  background: var(--glass-overlay);
+  border: 1px solid var(--glass-specular);
+  backdrop-filter: var(--glass-blur-overlay);
+  -webkit-backdrop-filter: var(--glass-blur-overlay);
+  border-radius: 14px;
+  padding: 12px 16px;
+  font-size: 0.85rem;
+  color: #F8FAFC;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+  transform: translateX(120%);
+  opacity: 0;
+  transition: transform 0.35s cubic-bezier(0.22,1,0.36,1), opacity 0.35s;
+  max-width: 320px;
+}
+.toast-preview.show { transform: translateX(0); opacity: 1; }
+.toast-preview .tp-title { font-weight: 700; color: #E5C07B; margin-bottom: 2px; }
+
+/* ---------- 7. Oversized scroll type ---------- */
+.display-xxl {
+  font-size: clamp(2.4rem, 7vw, 6.2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  font-variant-numeric: tabular-nums;
+}
+.display-monumental {
+  font-size: clamp(3rem, 12vw, 9rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  opacity: 0.06;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+}
+@media (max-width: 430px) {
+  .display-monumental { font-size: clamp(2.6rem, 18vw, 5rem); }
+}
+
+/* ---------- 5. Scrollytelling reveal utilities ---------- */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(24px) scale(0.985);
+  transition: opacity 0.5s cubic-bezier(0.22,1,0.36,1), transform 0.5s cubic-bezier(0.22,1,0.36,1);
+  will-change: transform, opacity;
+}
+.scroll-reveal.in-view {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.scroll-parallax {
+  transform: translate3d(0, calc(var(--scroll-progress, 0) * -30px), 0);
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .scroll-parallax { transform: none !important; }
+  .kinetic-reveal .kinetic-inner { transform: none !important; opacity: 1 !important; animation: none !important; }
+}
+
+/* Prevent horizontal overflow from oversized type */
+html, body { overflow-x: hidden !important; }

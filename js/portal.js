@@ -110,7 +110,7 @@ function clearPhoto() {
   document.getElementById('photo-preview').style.display = 'none';
 }
 
-function submitCitizenTicket() {
+async function submitCitizenTicket() {
   const category = document.getElementById('complaint-category').value || selectedCategory;
   const location = document.getElementById('complaint-location').value;
   const title = document.getElementById('complaint-description').value;
@@ -125,33 +125,61 @@ function submitCitizenTicket() {
   let department = 'Electrical';
   if (category === 'Drainage') department = 'Water/Drainage';
   else if (category === 'Garbage') department = 'Sanitation';
-  else if (category === 'Road Patch' || category === 'Water Supply') department = 'Roads & Civil';
+  else if (category === 'Road Patch') department = 'Roads & Civil';
   if (category === 'Water Supply') department = 'Water/Drainage';
 
-  // Auto-triage severity
   let severity = 'Normal';
   let sla = '48h';
-  if (category === 'Water Supply' || title.toLowerCase().includes('overflow') || title.toLowerCase().includes('emergency')) { severity = 'Critical'; sla = '4-6h'; }
-  else if (category === 'Drainage' || title.toLowerCase().includes('broken')) { severity = 'High'; sla = '12h'; }
+  const t = title.toLowerCase();
+  if (category === 'Water Supply' || t.includes('overflow') || t.includes('emergency')) { severity = 'Critical'; sla = '4-6h'; }
+  else if (category === 'Drainage' || t.includes('broken')) { severity = 'High'; sla = '12h'; }
   else if (category === 'Garbage') { severity = 'Normal'; sla = '24h'; }
 
-  const randomIdNum = Math.floor(1000 + Math.random() * 9000);
-  const ticketId = `UMR-2026-${randomIdNum}`;
+  // Submit to the real backend
+  try {
+    const fd = new FormData();
+    fd.append('category', category);
+    fd.append('sector', location);
+    fd.append('description', title);
+    fd.append('reporter_name', `${citizenName} (${phone})`);
+    fd.append('priority', severity);
+    const fileInput = document.getElementById('complaint-photo');
+    if (fileInput && fileInput.files && fileInput.files[0]) fd.append('photo', fileInput.files[0]);
+    if (window.UMRED_API) {
+      const saved = await window.UMRED_API.api('/api/tickets', { method: 'POST', body: fd });
+      if (saved && typeof window.refreshTickets === 'function') window.refreshTickets();
+      renderTicketsList();
+      // Reset form
+      document.getElementById('citizen-complaint-form').reset();
+      document.getElementById('complaint-category').value = 'Streetlight';
+      selectedCategory = 'Streetlight';
+      document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('selected'));
+      document.querySelector('.cat-pill[data-cat="Streetlight"]').classList.add('selected');
+      clearPhoto();
+      document.getElementById('autotriage-preview').style.display = 'none';
+      showTicketConfirmation(saved);
+      if (typeof awardPoints === 'function') awardPoints(10, 'First Reporter');
+      return;
+    }
+  } catch (err) {
+    console.error('Ticket submission failed:', err);
+    alert('Could not submit ticket to the server: ' + (err.message || 'offline'));
+    return;
+  }
 
+  // Offline fallback: persist locally (demo mode)
   const newTicket = {
-    id: ticketId,
+    id: 'UMR-2026-' + String(Math.floor(1000 + Math.random() * 9000)),
     category, department, title, location, citizenName, phone,
     status: 'Open', priority: severity, slaWindow: sla,
     date: new Date().toISOString(),
     notes: 'Auto-routed via Citizen Web Portal.',
     photo: photoDataUrl
   };
-
-  appData.tickets.unshift(newTicket);
-  saveData();
+  if (window.Store) { window.Store.addTicket(newTicket); }
+  else { appData.tickets.unshift(newTicket); saveData(); }
   if (typeof awardPoints === 'function') awardPoints(10, 'First Reporter');
 
-  // Reset form
   document.getElementById('citizen-complaint-form').reset();
   document.getElementById('complaint-category').value = 'Streetlight';
   selectedCategory = 'Streetlight';
@@ -159,8 +187,6 @@ function submitCitizenTicket() {
   document.querySelector('.cat-pill[data-cat="Streetlight"]').classList.add('selected');
   clearPhoto();
   document.getElementById('autotriage-preview').style.display = 'none';
-
-  // Show confirmation modal with QR code
   showTicketConfirmation(newTicket);
   renderTicketsList();
 }
@@ -234,26 +260,42 @@ function closeTicketModal() {
   if (modal) modal.style.display = 'none';
 }
 
-function renderTicketsList() {
-  if (!appData) return;
+async function renderTicketsList() {
   const tbody = document.getElementById('portal-tickets-tbody');
   if (!tbody) return;
+  let tickets = [];
+  try {
+    if (window.UMRED_API && window.UMRED_API.isLive && window.UMRED_API.isLive()) {
+      tickets = await window.UMRED_API.api('/api/tickets');
+    }
+  } catch (e) { console.warn('tickets fetch failed', e); }
+  if (!tickets.length && window.Store && window.Store.state && window.Store.state.tickets) tickets = window.Store.state.tickets;
+  if (!tickets.length && appData && appData.tickets) tickets = appData.tickets;
+  if (appData) appData.tickets = tickets;
   tbody.innerHTML = '';
-  appData.tickets.forEach(ticket => {
+  tickets.forEach(ticket => {
+    const id = ticket.ticketCode || ticket.id;
+    const status = ticket.status;
+    const title = ticket.description || ticket.title;
+    const location = ticket.sector || ticket.location;
+    const dept = ticket.department || ticket.category;
+    const cat = ticket.category;
     let badgeClass = 'badge-open';
-    if (ticket.status === 'In Progress') badgeClass = 'badge-progress';
-    else if (ticket.status === 'Resolved') badgeClass = 'badge-resolved';
+    if (status === 'In Progress') badgeClass = 'badge-progress';
+    else if (status === 'Resolved') badgeClass = 'badge-resolved';
     const tr = document.createElement('tr');
     tr.innerHTML = `
-      <td><strong>${ticket.id}</strong><br/><span style="font-size: 0.75rem; color: var(--text-muted);">${ticket.category}</span></td>
-      <td>${ticket.title}<br/><span style="font-size: 0.75rem; color: var(--accent-blue);">📍 ${ticket.location}</span></td>
-      <td>${ticket.department}</td>
-      <td><span class="badge ${badgeClass}">${ticket.status}</span></td>
-      <td><button class="btn btn-secondary btn-sm" onclick="advanceTicketStatus('${ticket.id}')">Advance</button></td>
+      <td><strong>${id}</strong><br/><span style="font-size: 0.75rem; color: var(--text-muted);">${cat}</span></td>
+      <td>${title}<br/><span style="font-size: 0.75rem; color: var(--accent-blue);">📍 ${location}</span></td>
+      <td>${dept}</td>
+      <td><span class="badge ${badgeClass}">${status}</span></td>
+      <td><button class="btn btn-secondary btn-sm" onclick="advanceTicketStatus('${id}')">Advance</button></td>
     `;
     tbody.appendChild(tr);
   });
 }
+
+window.refreshTickets = function () { renderTicketsList(); };
 
 function advanceTicketStatus(ticketId) {
   const ticket = appData.tickets.find(t => t.id === ticketId);

@@ -530,26 +530,39 @@ function renderFieldTaskCards(tickets) {
   });
 }
 
-function startFieldTask(ticketId) {
+async function startFieldTask(ticketId) {
+  try {
+    if (window.UMRED_API && window.UMRED_API.isLive && window.UMRED_API.isLive()) {
+      await window.UMRED_API.api(`/api/tickets/${ticketId}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ status: 'In Progress' }),
+      });
+    }
+  } catch (e) { console.error('startFieldTask failed', e); }
   const t = appData.tickets.find(t => t.id === ticketId);
-  if (t && t.status === 'Open') {
-    t.status = 'In Progress';
-    saveData();
-    renderFieldOfficialView();
-  }
+  if (t && t.status === 'Open') { t.status = 'In Progress'; saveData(); }
+  renderFieldOfficialView();
 }
 
-function resolveFieldTask(ticketId) {
+async function resolveFieldTask(ticketId) {
+  try {
+    if (window.UMRED_API && window.UMRED_API.isLive && window.UMRED_API.isLive()) {
+      await window.UMRED_API.api(`/api/tickets/${ticketId}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ status: 'Resolved' }),
+      });
+    }
+  } catch (e) { console.error('resolveFieldTask failed', e); }
   const t = appData.tickets.find(t => t.id === ticketId);
   if (t) {
     t.status = 'Resolved';
     t.resolvedDate = new Date().toISOString();
     saveData();
-    renderFieldOfficialView();
   }
+  renderFieldOfficialView();
 }
 
-function addFieldNote(ticketId) {
+async function addFieldNote(ticketId) {
   const t = appData.tickets.find(t => t.id === ticketId);
   if (!t) return;
 
@@ -577,15 +590,21 @@ function addFieldNote(ticketId) {
   document.body.classList.add('modal-open');
 }
 
-function saveFieldNote(ticketId) {
+async function saveFieldNote(ticketId) {
   const text = document.getElementById('field-note-text')?.value.trim();
-  const photoInput = document.getElementById('field-note-photo')?.files?.[0];
   if (!text) return;
-
+  try {
+    if (window.UMRED_API && window.UMRED_API.isLive && window.UMRED_API.isLive()) {
+      await window.UMRED_API.api(`/api/tickets/${ticketId}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ field_notes: text }),
+      });
+    }
+  } catch (e) { console.error('saveFieldNote failed', e); }
   const t = appData.tickets.find(t => t.id === ticketId);
   if (t) {
     if (!t.fieldNotes) t.fieldNotes = [];
-    t.fieldNotes.push({ text, at: new Date().toISOString(), photo: photoDataUrl || null });
+    t.fieldNotes.push({ text, at: new Date().toISOString() });
     saveData();
   }
   closeAllOverlays();

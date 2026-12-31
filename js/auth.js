@@ -74,14 +74,37 @@ function collapseStaffLogin() {
   setTimeout(() => { box.style.display = 'none'; }, 300);
   if (btn) btn.textContent = 'Sign In (Staff / Officials)';
 }
-function loginCitizen() {
+async function loginCitizen() {
+  try {
+    if (window.UMRED_API) {
+      const data = await window.UMRED_API.login('citizen', 'citizen');
+      if (data && data.token && window.UMRED_API.setToken) window.UMRED_API.setToken(data.token);
+    }
+  } catch (e) { console.warn('citizen backend login failed, continuing locally', e); }
   playLoginTransition();
   setSession({ role: 'citizen', name: 'Citizen', at: new Date().toISOString() });
   auditLog('login', 'Citizen (no password)');
   setTimeout(() => applyRoleUI(), 1400);
 }
 
-function loginStaff(username, pin) {
+async function loginStaff(username, pin) {
+  const map = { official: 'field', commissioner: 'commissioner', admin: 'developer' };
+  const backendUser = map[username] || username;
+  try {
+    if (window.UMRED_API) {
+      const data = await window.UMRED_API.login(backendUser, pin);
+      if (data && data.token) {
+        window.UMRED_API.setToken(data.token);
+        const roleMap = { field: 'official', higher: 'commissioner', developer: 'admin' };
+        const role = roleMap[data.role] || data.role;
+        playLoginTransition();
+        setSession({ role, name: data.name || username, at: new Date().toISOString(), token: data.token });
+        auditLog('login', role);
+        setTimeout(() => applyRoleUI(), 1400);
+        return true;
+      }
+    }
+  } catch (e) { console.warn('backend login failed, trying local fallback', e); }
   for (const [role, info] of Object.entries(ROLES)) {
     if (info.username && info.username === username && info.pin === pin) {
       playLoginTransition();

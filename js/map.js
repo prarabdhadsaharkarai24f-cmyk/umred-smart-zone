@@ -305,14 +305,28 @@ function focusNodeCard(id) {
 }
 
 // Node Controls
-function toggleLightFault(id) {
+async function toggleLightFault(id) {
   const sl = _data().nodes.streetlights.find(s => s.id === id);
   if (sl) {
-    sl.fault = !sl.fault;
-    sl.status = sl.fault ? 'warning' : 'active';
-    sl.brightness = sl.fault ? 0 : 80;
-    sl.powerWatts = sl.fault ? 0 : 120;
-    sl.faultReason = sl.fault ? 'Simulated Manual Override Fault' : null;
+    const targetFault = !sl.fault;
+    try {
+      if (window.UMRED_API && window.UMRED_API.isLive && window.UMRED_API.isLive()) {
+        const asset = await window.UMRED_API.api('/api/assets');
+        const row = asset.find(a => a.code === id);
+        if (row && window.UMRED_API.api) {
+          await window.UMRED_API.api(`/api/assets/${row.id}`, {
+            method: 'PATCH',
+            body: JSON.stringify({ status: targetFault ? 'fault' : 'active', health_pct: targetFault ? 60 : 95 }),
+          });
+          if (typeof window.refreshAssets === 'function') window.refreshAssets();
+        }
+      }
+    } catch (e) { console.error('toggleLightFault failed', e); }
+    sl.fault = targetFault;
+    sl.status = targetFault ? 'warning' : 'active';
+    sl.brightness = targetFault ? 0 : 80;
+    sl.powerWatts = targetFault ? 0 : 120;
+    sl.faultReason = targetFault ? 'Simulated Manual Override Fault' : null;
     recalculateFaults();
     saveData();
     renderMapView();
@@ -321,22 +335,46 @@ function toggleLightFault(id) {
   }
 }
 
-function cycleBrightness(id) {
+async function cycleBrightness(id) {
   const sl = _data().nodes.streetlights.find(s => s.id === id);
   if (sl && !sl.fault) {
-    if (sl.brightness === 100) sl.brightness = 50;
-    else if (sl.brightness === 50) sl.brightness = 20;
-    else sl.brightness = 100;
-    sl.powerWatts = Math.round(150 * (sl.brightness / 100));
+    let newBright;
+    if (sl.brightness === 100) newBright = 50;
+    else if (sl.brightness === 50) newBright = 20;
+    else newBright = 100;
+    const watts = Math.round(150 * (newBright / 100));
+    try {
+      if (window.UMRED_API && window.UMRED_API.isLive && window.UMRED_API.isLive()) {
+        const asset = await window.UMRED_API.api('/api/assets');
+        const row = asset.find(a => a.code === id);
+        if (row && window.UMRED_API.api) {
+          await window.UMRED_API.api(`/api/assets/${row.id}`, { method: 'PATCH', body: JSON.stringify({ power_kw: watts / 1000, status: 'active' }) });
+          if (typeof window.refreshAssets === 'function') window.refreshAssets();
+        }
+      }
+    } catch (e) { console.error('cycleBrightness failed', e); }
+    sl.brightness = newBright;
+    sl.powerWatts = watts;
     saveData();
     renderMapView();
   }
 }
 
-function simulateSensorSpike(id) {
+async function simulateSensorSpike(id) {
   const sens = _data().nodes.sensors.find(s => s.id === id);
   if (sens) {
-    if (sens.value > 90) { sens.value = 45; sens.status = 'normal'; sens.alert = null; }
+    const spike = sens.value > 90;
+    try {
+      if (window.UMRED_API && window.UMRED_API.isLive && window.UMRED_API.isLive()) {
+        const asset = await window.UMRED_API.api('/api/assets');
+        const row = asset.find(a => a.code === id);
+        if (row && window.UMRED_API.api) {
+          await window.UMRED_API.api(`/api/assets/${row.id}`, { method: 'PATCH', body: JSON.stringify({ status: spike ? 'normal' : 'warning', health_pct: spike ? 95 : 70 }) });
+          if (typeof window.refreshAssets === 'function') window.refreshAssets();
+        }
+      }
+    } catch (e) { console.error('simulateSensorSpike failed', e); }
+    if (spike) { sens.value = 45; sens.status = 'normal'; sens.alert = null; }
     else { sens.value = 95.5; sens.status = 'warning'; sens.alert = 'Simulated Over-Capacity Alert Triggered!'; }
     recalculateFaults();
     saveData();

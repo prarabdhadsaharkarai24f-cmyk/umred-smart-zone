@@ -11,7 +11,20 @@ function initAnalyticsView() {
   updateSimulator();
 }
 
-function renderAnalyticsView() {
+async function renderAnalyticsView() {
+  try {
+    if (window.UMRED_API && window.UMRED_API.isLive && window.UMRED_API.isLive()) {
+      const s = await window.UMRED_API.api('/api/analytics/summary');
+      if (s) {
+        const h = document.getElementById('analytics-health-score');
+        const r = document.getElementById('analytics-resolution-rate');
+        const o = document.getElementById('analytics-open-tickets');
+        if (h) h.textContent = `${s.zoneHealth}%`;
+        if (r) r.textContent = `${s.resolvedCount && s.activeTickets + s.resolvedCount ? Math.round((s.resolvedCount / (s.activeTickets + s.resolvedCount)) * 100) : 0}%`;
+        if (o) o.textContent = s.activeTickets;
+      }
+    }
+  } catch (e) { /* fall back */ }
   if (!appData) return;
   document.getElementById('analytics-health-score').textContent = `${appData.metrics.zoneHealthScore}%`;
   document.getElementById('analytics-resolution-rate').textContent = `${appData.metrics.grievanceResolutionRatePct}%`;
