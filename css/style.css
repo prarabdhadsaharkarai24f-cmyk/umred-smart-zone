@@ -5,30 +5,30 @@
    ============================================================ */
 
 :root {
-  /* ---------- Official Municipal Color Palette ---------- */
-  --mun-navy-deep: #0F294A;
-  --mun-navy-light: #163A66;
-  --saffron-gold: #D97706;
-  --civic-emerald: #059669;
-  --civic-blue: #0284C7;
-  --alert-crimson: #DC2626;
+  /* ---------- Dark Liquid-Glass Palette ---------- */
+  --mun-navy-deep: #050B18;
+  --mun-navy-light: #0A1428;
+  --saffron-gold: #F59E0B;
+  --civic-emerald: #10B981;
+  --civic-blue: #0EA5E9;
+  --alert-crimson: #EF4444;
 
-  /* ---------- Text & Canvas ---------- */
-  --bg-canvas: #EEF2F7;
-  --text-main: #0F172A;
-  --text-secondary: #475569;
-  --text-muted: #64748B;
+  /* ---------- Text & Canvas (Dark Mode) ---------- */
+  --bg-canvas: #050B18;
+  --text-main: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
   --white: #FFFFFF;
 
-  /* ---------- Frosted Light-Glass Surfaces ---------- */
-  --glass-base: rgba(255, 255, 255, 0.84);
-  --glass-elevated: rgba(255, 255, 255, 0.90);
-  --glass-overlay: rgba(255, 255, 255, 0.94);
-  --glass-border: 1px solid rgba(15, 41, 74, 0.10);
-  --glass-specular: rgba(15, 41, 74, 0.12);
-  --glass-blur: blur(16px) saturate(180%);
-  --glass-shadow: 0 8px 24px rgba(15, 41, 74, 0.06);
-  --glass-elev-shadow: 0 12px 32px rgba(15, 41, 74, 0.12);
+  /* ---------- Frosted Dark-Glass Surfaces ---------- */
+  --glass-base: rgba(15, 23, 42, 0.6);
+  --glass-elevated: rgba(30, 41, 59, 0.7);
+  --glass-overlay: rgba(51, 65, 85, 0.8);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+  --glass-specular: rgba(255, 255, 255, 0.08);
+  --glass-blur: blur(24px) saturate(200%);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --glass-elev-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
 
   /* ---------- Legacy surface tokens (kept for backward compat) ---------- */
   --glass-bg: var(--glass-base);
@@ -81,15 +81,18 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* ---------- Subtle Ambient Light (official) ---------- */
-.ambient-light-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+/* ---------- Subtle Ambient Light (Liquid Dark) ---------- */
+.ambient-light-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: #050B18; }
 .ambient-pool {
-  position: absolute; border-radius: 50%; filter: blur(120px); will-change: transform, opacity;
-  mix-blend-mode: multiply; opacity: 0.4; animation: ambient-drift 40s ease-in-out infinite alternate;
+  position: absolute; border-radius: 50%; filter: blur(140px); will-change: transform, opacity;
+  mix-blend-mode: screen; opacity: 0.3; animation: ambient-drift 40s ease-in-out infinite alternate;
 }
-.ambient-pool.p1 { width: 60vw; height: 60vw; top: -10vw; left: -10vw; background: radial-gradient(circle, rgba(15, 41, 74, 0.08) 0%, transparent 70%); }
-.ambient-pool.p2 { width: 50vw; height: 50vw; bottom: -5vw; right: -5vw; background: radial-gradient(circle, rgba(217, 119, 6, 0.06) 0%, transparent 70%); animation-delay: -10s; }
-.ambient-pool.p3 { width: 40vw; height: 40vw; top: 40%; left: 35%; background: radial-gradient(circle, rgba(5, 150, 105, 0.05) 0%, transparent 70%); animation-delay: -20s; }
+.ambient-pool.gold { background: radial-gradient(circle, rgba(245, 158, 11, 0.15) 0%, transparent 65%); }
+.ambient-pool.teal { background: radial-gradient(circle, rgba(16, 185, 129, 0.12) 0%, transparent 65%); }
+.ambient-pool.indigo { background: radial-gradient(circle, rgba(14, 165, 233, 0.1) 0%, transparent 65%); }
+.ambient-pool.p1 { width: 70vw; height: 70vw; top: -10vw; left: -10vw; }
+.ambient-pool.p2 { width: 60vw; height: 60vw; bottom: -5vw; right: -5vw; animation-delay: -15s; }
+.ambient-pool.p3 { width: 50vw; height: 50vw; top: 40%; left: 35%; animation-delay: -30s; }
 
 @keyframes ambient-drift {
   0% { transform: translate(0,0) scale(1); }
@@ -720,37 +723,37 @@ button:active, .btn:active, .citizen-card:active, .bottom-nav-item:active, .nav-
    Official Nagar Parishad — 3-tier glass surface tokens
    ============================================================ */
 :root {
-  --glass-base: rgba(255, 255, 255, 0.84);
-  --glass-elevated: rgba(255, 255, 255, 0.90);
-  --glass-overlay: rgba(255, 255, 255, 0.94);
-  --glass-specular: rgba(15, 41, 74, 0.12);
-  --glass-elev-shadow: 0 12px 32px rgba(15, 41, 74, 0.12);
-  --glass-blur-base: blur(16px) saturate(180%);
-  --glass-blur-elev: blur(22px) saturate(200%);
-  --glass-blur-overlay: blur(32px) saturate(220%);
+  --glass-base: rgba(15, 23, 42, 0.6);
+  --glass-elevated: rgba(30, 41, 59, 0.7);
+  --glass-overlay: rgba(51, 65, 85, 0.8);
+  --glass-specular: rgba(255, 255, 255, 0.08);
+  --glass-elev-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+  --glass-blur-base: blur(24px) saturate(200%);
+  --glass-blur-elev: blur(32px) saturate(220%);
+  --glass-blur-overlay: blur(48px) saturate(240%);
 }
 
 .glass-base { background: var(--glass-base); border: 1px solid var(--glass-specular); backdrop-filter: var(--glass-blur-base); -webkit-backdrop-filter: var(--glass-blur-base); box-shadow: var(--glass-elev-shadow); }
 .glass-elevated { background: var(--glass-elevated); border: 1px solid var(--glass-specular); backdrop-filter: var(--glass-blur-elev); -webkit-backdrop-filter: var(--glass-blur-elev); box-shadow: var(--glass-elev-shadow); }
-.glass-overlay { background: var(--glass-overlay); border: 1px solid var(--glass-specular); backdrop-filter: var(--glass-blur-overlay); -webkit-backdrop-filter: var(--glass-blur-overlay); box-shadow: 0 12px 32px rgba(15, 41, 74, 0.14), 0 4px 12px rgba(15, 41, 74, 0.10); }
+.glass-overlay { background: var(--glass-overlay); border: 1px solid var(--glass-specular); backdrop-filter: var(--glass-blur-overlay); -webkit-backdrop-filter: var(--glass-blur-overlay); box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5), 0 4px 12px rgba(0, 0, 0, 0.3); }
 
-.glass-specular-top::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent); pointer-events: none; }
+.glass-specular-top::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); pointer-events: none; }
 
 @supports not (backdrop-filter: blur(1px)) {
   .glass-base, .glass-elevated, .glass-overlay, .glass-bento, .card, .glass-panel {
-    background: rgba(255, 255, 255, 0.96) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+    background: rgba(15, 23, 42, 0.92) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
   }
 }
 
-/* ---------- 2. Ambient background lighting (official) ---------- */
+/* ---------- 2. Ambient background lighting (liquid dark) ---------- */
 .ambient-light-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-.ambient-pool { position: absolute; border-radius: 50%; filter: blur(120px); will-change: transform, opacity; mix-blend-mode: multiply; opacity: 0.4; animation: ambient-drift 40s ease-in-out infinite alternate; }
-.ambient-pool.gold { background: radial-gradient(circle, rgba(217, 119, 6, 0.07) 0%, transparent 65%); }
-.ambient-pool.teal { background: radial-gradient(circle, rgba(5, 150, 105, 0.06) 0%, transparent 65%); }
-.ambient-pool.indigo { background: radial-gradient(circle, rgba(15, 41, 74, 0.06) 0%, transparent 65%); }
-.ambient-pool.p1 { width: 55vw; height: 55vw; top: -15vw; left: -10vw; }
-.ambient-pool.p2 { width: 48vw; height: 48vw; bottom: -12vw; right: -8vw; animation-delay: -12s; }
-.ambient-pool.p3 { width: 42vw; height: 42vw; top: 40%; left: 35%; animation-delay: -24s; }
+.ambient-pool { position: absolute; border-radius: 50%; filter: blur(140px); will-change: transform, opacity; mix-blend-mode: screen; opacity: 0.3; animation: ambient-drift 40s ease-in-out infinite alternate; }
+.ambient-pool.gold { background: radial-gradient(circle, rgba(245, 158, 11, 0.15) 0%, transparent 65%); }
+.ambient-pool.teal { background: radial-gradient(circle, rgba(16, 185, 129, 0.12) 0%, transparent 65%); }
+.ambient-pool.indigo { background: radial-gradient(circle, rgba(14, 165, 233, 0.1) 0%, transparent 65%); }
+.ambient-pool.p1 { width: 70vw; height: 70vw; top: -15vw; left: -10vw; }
+.ambient-pool.p2 { width: 60vw; height: 60vw; bottom: -12vw; right: -8vw; animation-delay: -15s; }
+.ambient-pool.p3 { width: 50vw; height: 50vw; top: 40%; left: 35%; animation-delay: -30s; }
 @keyframes ambient-drift { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(3vw, 2vw) scale(1.06); } 100% { transform: translate(-2vw, 4vw) scale(0.96); } }
 @media (prefers-reduced-motion: reduce) { .ambient-pool { animation: none !important; } }
 
